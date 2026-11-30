@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2223823_apollo_0_appointment</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Apollo - Enforce 3-Strike Prepayment Policy</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+	//Description - The 3-Strike Rule: Some patients repeatedly book slots and never show up. The system checks the patient's record: if they have 3 or more No Shows in the past 90 days, they are blocked from reserving any future appointment unless they pay 100% upfront.
+
+    // 1. NEVER block Emergency Care ('3' = Emergency)
+    if (String(current.getValue('appointment_type')) === '3') {
+        return;
+    }
+
+    var patientId = current.getValue('patient');
+    if (!patientId) return;
+
+    // 2. Count No-Shows ('8') in the last 90 days
+    var ninetyDaysAgo = new GlideDateTime();
+    ninetyDaysAgo.addDaysLocalTime(-90);
+
+    var noShowGa = new GlideAggregate('x_2223823_apollo_0_appointment');
+    noShowGa.addQuery('patient', patientId);
+    noShowGa.addQuery('status', '8'); // '8' = No Show
+    noShowGa.addQuery('sys_created_on', '>=', ninetyDaysAgo.getValue());
+    noShowGa.addAggregate('COUNT');
+    noShowGa.query();
+
+    var noShowCount = 0;
+    if (noShowGa.next()) {
+        noShowCount = parseInt(noShowGa.getAggregate('COUNT') || '0', 10);
+    }
+
+    // 3. If 3 or more No-Shows, require invoice to be paid before booking
+    if (noShowCount >= 3) {
+        var isPrepaid = false;
+        if (!current.invoice.nil() && current.invoice.status == 'paid') {
+            isPrepaid = true;
+        }
+
+        if (!isPrepaid) {
+            gs.addErrorMessage('Policy Notice: Patient has 3 or more unattended appointments in the last 90 days. 100% advance prepayment is required to book non-emergency appointments.');
+            current.setAbortAction(true);
+        }
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>ritesh.jangid</sys_created_by>
+        <sys_created_on>2026-11-27 08:29:29</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>bc2f417d47b01f10273a565a516d43a4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Apollo - Enforce 3-Strike Prepayment Policy</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_bc2f417d47b01f10273a565a516d43a4</sys_update_name>
+        <sys_updated_by>ritesh.jangid</sys_updated_by>
+        <sys_updated_on>2026-11-27 08:29:29</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=bc2f417d47b01f10273a565a516d43a4"/>
+</record_update>

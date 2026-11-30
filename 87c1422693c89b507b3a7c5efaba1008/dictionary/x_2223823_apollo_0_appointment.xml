@@ -72,7 +72,7 @@
         <index name="index4">
             <element name="patient"/>
         </index>
-        <index name="index5">
+        <index name="index6">
             <element name="start_time"/>
         </index>
     </element>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2223823_apollo_0.AppointmentDisruptionManager</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>AppointmentDisruptionManager</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var AppointmentDisruptionManager = Class.create();
+AppointmentDisruptionManager.prototype = {
+    initialize: function() {},
+
+    /**
+     * Triggered when doctor takes leave or medical equipment breaks down
+     * @param {string} doctorId - sys_id of doctor
+     * @param {string} triggerCode - '1' = Doctor leave, '3' = Equipment conflict
+     * @param {string} notes - Description of disruption
+     */
+    handleDoctorDisruption: function(doctorId, triggerCode, notes) {
+        var nowGdt = new GlideDateTime();
+
+        // Find active future appointments for this doctor
+        var apptGr = new GlideRecord('x_2223823_apollo_0_appointment');
+        apptGr.addQuery('doctor', doctorId);
+        apptGr.addQuery('status', 'IN', '2,3'); // Scheduled or Confirmed
+        apptGr.addQuery('start_time', '>=', nowGdt.getValue());
+        apptGr.query();
+
+        while (apptGr.next()) {
+            var startGdt = new GlideDateTime(apptGr.getValue('start_time'));
+            var hoursLeft = (startGdt.getNumericValue() - nowGdt.getNumericValue()) / (1000 * 60 * 60);
+
+            // 1. NEVER auto-cancel. Always move to Needs Rescheduling ('10')
+            apptGr.setValue('status', '10'); // '10' = Needs Rescheduling
+            apptGr.setValue('cancellation_reason', 'Disruption: ' + notes);
+
+            // 2. Generate 3 alternate slots (Day +1, Day +2, Day +3 at same hour)
+            var opt1 = new GlideDateTime(startGdt); opt1.addDaysLocalTime(1);
+            var opt2 = new GlideDateTime(startGdt); opt2.addDaysLocalTime(2);
+            var opt3 = new GlideDateTime(startGdt); opt3.addDaysLocalTime(3);
+
+            // 3. Create Reschedule Offer record
+            var offerGr = new GlideRecord('x_2223823_apollo_0_reschedule_offer');
+            offerGr.initialize();
+            offerGr.setValue('appointment', apptGr.getUniqueValue());
+            offerGr.setValue('patient', apptGr.getValue('patient'));
+            offerGr.setValue('hospital', apptGr.getValue('hospital'));
+            offerGr.setValue('booking_type', 'appointment');
+            offerGr.setValue('trigger', triggerCode || '1');
+            offerGr.setValue('offered_on', nowGdt.getValue());
+            offerGr.setValue('option_1_start', opt1.getValue());
+            offerGr.setValue('option_2_start', opt2.getValue());
+            offerGr.setValue('option_3_start', opt3.getValue());
+
+            // 4. Within 24 hours? -> Auto-assign best slot (Option 1)
+            if (hoursLeft <= 24) {
+                offerGr.setValue('status', '4'); // '4' = Auto-assigned
+                offerGr.setValue('selected_start', opt1.getValue());
+                offerGr.setValue('responded_on', nowGdt.getValue());
+
+                // Auto-confirm appointment to Option 1
+                apptGr.setValue('start_time', opt1.getValue());
+                apptGr.setValue('status', '3'); // '3' = Confirmed
+                gs.info('Apollo Disruption: Slot ' + opt1.getValue() + ' auto-assigned for appointment ' + apptGr.getValue('number'));
+            } else {
+                offerGr.setValue('status', '1'); // '1' = Offered (waiting for patient decision)
+            }
+
+            offerGr.insert();
+            apptGr.update();
+
+            // 5. Fire notification event
+            gs.eventQueue('x_2223823_apollo_0.reschedule_offer', apptGr, apptGr.patient.email.toString(), '');
+        }
+    },
+
+    type: 'AppointmentDisruptionManager'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>ritesh.jangid</sys_created_by>
+        <sys_created_on>2026-11-27 09:10:17</sys_created_on>
+        <sys_id>f0399d3547341f10273a565a516d43c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AppointmentDisruptionManager</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_include_f0399d3547341f10273a565a516d43c2</sys_update_name>
+        <sys_updated_by>ritesh.jangid</sys_updated_by>
+        <sys_updated_on>2026-11-27 09:10:17</sys_updated_on>
+    </sys_script_include>
+</record_update>

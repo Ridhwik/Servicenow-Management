@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2223823_apollo_0_appointment</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_2223823_apollo_0_appointment">statusCHANGESTO7^ORstatusCHANGESTO8^EQ<item display_value="Cancelled" endquery="false" field="status" goto="false" newquery="false" operator="CHANGESTO" or="false" value="7"/>
+            <item display_value="No Show" endquery="false" field="status" goto="false" newquery="false" operator="CHANGESTO" or="true" value="8"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Apollo - Appointment Automated Refund Trigger</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+    var status = String(current.getValue('status'));
+
+    // Rule 1: No Show ('8') -> Strictly NO refund
+    if (status === '8') {
+        current.setValue('refund_status', 'not_eligible');
+        gs.addInfoMessage('No-Show recorded. Under hospital policy, booking charges are non-refundable.');
+        return;
+    }
+
+    // Rule 2: Cancelled ('7') -> Check refund eligibility
+    if (status === '7') {
+        var isHospitalCancelled = (current.getValue('cancelled_by') === '2'); // '2' = Hospital
+        var eligibleForFullRefund = false;
+
+        if (isHospitalCancelled) {
+            eligibleForFullRefund = true; // Always 100% refund if hospital cancels
+        } else if (!previous.start_time.nil()) {
+            var nowGdt = new GlideDateTime();
+            var slotGdt = new GlideDateTime(previous.start_time.getValue());
+            var hoursLeft = (slotGdt.getNumericValue() - nowGdt.getNumericValue()) / (1000 * 60 * 60);
+            if (hoursLeft >= 4) {
+                eligibleForFullRefund = true; // Patient cancelled >= 4 hrs ahead
+            }
+        }
+
+        if (eligibleForFullRefund && !current.invoice.nil()) {
+            // Find successful payment record
+            var payGr = new GlideRecord('x_2223823_apollo_0_payment');
+            payGr.addQuery('invoice', current.getValue('invoice'));
+            payGr.addQuery('status', 'succeeded');
+            payGr.addQuery('kind', 'payment');
+            payGr.query();
+
+            if (payGr.next()) {
+                var refundGr = new GlideRecord('x_2223823_apollo_0_payment');
+                refundGr.initialize();
+                refundGr.setValue('kind', 'refund');
+                refundGr.setValue('mode', payGr.getValue('mode')); // Original payment method
+                refundGr.setValue('amount', payGr.getValue('amount'));
+                refundGr.setValue('hospital', current.getValue('hospital'));
+                refundGr.setValue('patient', current.getValue('patient'));
+                refundGr.setValue('invoice', current.getValue('invoice'));
+                refundGr.setValue('original_payment', payGr.getUniqueValue());
+                refundGr.setValue('status', 'succeeded');
+                refundGr.insert();
+
+                gs.addInfoMessage('Full refund of ₹' + payGr.getValue('amount') + ' credited back to ' + payGr.mode.getDisplayValue() + '.');
+            }
+        }
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>ritesh.jangid</sys_created_by>
+        <sys_created_on>2026-11-27 07:16:32</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>bcfeb4f947301f10273a565a516d43f5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Apollo - Appointment Automated Refund Trigger</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_bcfeb4f947301f10273a565a516d43f5</sys_update_name>
+        <sys_updated_by>ritesh.jangid</sys_updated_by>
+        <sys_updated_on>2026-11-27 07:16:32</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=bcfeb4f947301f10273a565a516d43f5"/>
+</record_update>
