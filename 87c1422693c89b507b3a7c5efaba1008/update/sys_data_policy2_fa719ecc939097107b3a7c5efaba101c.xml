@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_data_policy2">
     <sys_data_policy2 action="INSERT_OR_UPDATE">
-        <active>true</active>
+        <active>false</active>
         <apply_import_set>true</apply_import_set>
         <apply_soap>true</apply_soap>
         <conditions table="x_2223823_apollo_0_appointment">mode=2^status=3^EQ<item display_value="Video" endquery="false" field="mode" goto="false" newquery="false" operator="=" or="false" value="2"/>
@@ -20,14 +20,14 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>fa719ecc939097107b3a7c5efaba101c</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>DP-07 Mandatory Meeting Link</sys_name>
         <sys_overrides/>
         <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
         <sys_policy/>
         <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
         <sys_update_name>sys_data_policy2_fa719ecc939097107b3a7c5efaba101c</sys_update_name>
-        <sys_updated_by>vikas.singh</sys_updated_by>
-        <sys_updated_on>2026-10-29 07:18:58</sys_updated_on>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-26 07:21:47</sys_updated_on>
     </sys_data_policy2>
 </record_update>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2223823_apollo_0.ApolloGoogleMeetService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Generates Google Meet video consultation links via Google Calendar API.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>ApolloGoogleMeetService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ApolloGoogleMeetService = Class.create();
+ApolloGoogleMeetService.prototype = {
+
+    initialize: function() {
+        this.SCOPE = 'x_2223823_apollo_0';
+        this.REST_MESSAGE = 'x_2223823_apollo_0.Apollo Google Meet API';
+        this.REST_METHOD = 'Create Meet Event';
+    },
+
+    /**
+     * Generates a Google Meet video conference link for an Appointment record.
+     * Uses Google Calendar API with conferenceDataVersion=1 to schedule
+     * the consultation and return the meeting URL.
+     * 
+     * @param {GlideRecord} aptGr - Appointment GlideRecord
+     * @returns {Object} { success: Boolean, meeting_link: String, message: String }
+     */
+    generateMeetingForAppointment: function(aptGr) {
+        try {
+            if (!aptGr || !aptGr.isValidRecord()) {
+                return { success: false, message: 'Invalid appointment record.' };
+            }
+
+            var aptNum = aptGr.getValue('number') || 'APT';
+            var aptSysId = aptGr.getUniqueValue();
+            var startTimeVal = aptGr.getValue('start_time');
+            var endTimeVal = aptGr.getValue('end_time');
+
+            if (!startTimeVal) {
+                return { success: false, message: 'Start time is required to schedule a Google Meet consultation.' };
+            }
+
+            // Convert ServiceNow GlideDateTime to RFC3339 format for Google Calendar API
+            var startGdt = new GlideDateTime(startTimeVal);
+            var startIso = startGdt.getValue().replace(' ', 'T') + 'Z';
+
+            // Ensure end time is strictly after start time (at least 30 minutes)
+            var endGdt;
+            if (endTimeVal) {
+                endGdt = new GlideDateTime(endTimeVal);
+                // If end time is within 60 seconds of start time, force standard 30 min duration
+                if (endGdt.getNumericValue() <= startGdt.getNumericValue() + (60 * 1000)) {
+                    endGdt = new GlideDateTime(startGdt);
+                    endGdt.addSeconds(30 * 60);
+                }
+            } else {
+                endGdt = new GlideDateTime(startGdt);
+                endGdt.addSeconds(30 * 60); // 30 min default
+            }
+            var endIso = endGdt.getValue().replace(' ', 'T') + 'Z';
+
+            // Doctor and Patient details
+            var doctorName = aptGr.getDisplayValue('doctor') || 'Apollo Doctor';
+            var patientName = aptGr.getDisplayValue('patient') || 'Apollo Patient';
+            var reason = aptGr.getValue('reason') || 'Telehealth Video Consultation';
+
+            var summary = 'Apollo Video Consultation - ' + aptNum;
+            var description = 'Apollo Hospitals Telehealth Consultation\n' +
+                              'Doctor: ' + doctorName + '\n' +
+                              'Patient: ' + patientName + '\n' +
+                              'Reason: ' + reason + '\n' +
+                              'Appointment Number: ' + aptNum;
+
+            var uniqueRequestId = gs.generateGUID();
+
+            // Construct 100% valid JSON payload
+            var eventPayload = {
+                summary: summary,
+                description: description,
+                start: {
+                    dateTime: startIso
+                },
+                end: {
+                    dateTime: endIso
+                },
+                conferenceData: {
+                    createRequest: {
+                        requestId: uniqueRequestId,
+                        conferenceSolutionKey: {
+                            type: 'hangoutsMeet'
+                        }
+                    }
+                }
+            };
+
+            // Execute Outbound REST Message
+            var rm = new sn_ws.RESTMessageV2(this.REST_MESSAGE, this.REST_METHOD);
+            // Set body using JSON.stringify to guarantee proper escaping
+            rm.setRequestBody(JSON.stringify(eventPayload));
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestHeader('Accept', 'application/json');
+
+            var response = rm.execute();
+            var statusCode = response.getStatusCode();
+            var responseBody = response.getBody();
+
+            if (response.haveError() && !responseBody) {
+                var errMsg = response.getErrorMessage();
+                gs.error('[ApolloGoogleMeet] REST Call Error: ' + errMsg);
+                return { 
+                    success: false, 
+                    message: 'Google Meet API connection failed: ' + errMsg 
+                };
+            }
+
+            if (statusCode >= 200 && statusCode < 300) {
+                var result = JSON.parse(responseBody);
+                var meetUrl = result.hangoutLink;
+
+                // Check conferenceData entryPoints
+                if (!meetUrl && result.conferenceData && result.conferenceData.entryPoints) {
+                    for (var i = 0; i < result.conferenceData.entryPoints.length; i++) {
+                        var ep = result.conferenceData.entryPoints[i];
+                        if (ep.entryPointType === 'video' && ep.uri) {
+                            meetUrl = ep.uri;
+                            break;
+                        }
+                    }
+                }
+
+                if (meetUrl) {
+                    gs.info('[ApolloGoogleMeet] Successfully created Google Meet link for ' + aptNum + ': ' + meetUrl);
+                    return {
+                        success: true,
+                        meeting_link: meetUrl,
+                        event_id: result.id,
+                        message: 'Google Meet conference created successfully.'
+                    };
+                } else {
+                    gs.warn('[ApolloGoogleMeet] Event created but no conferenceData/hangoutLink found in response: ' + responseBody);
+                    return {
+                        success: false,
+                        message: 'Google Calendar event was created, but Google Meet conference link was not returned.'
+                    };
+                }
+            } else {
+                gs.error('[ApolloGoogleMeet] Google API HTTP ' + statusCode + ': ' + responseBody);
+                var detail = '';
+                try {
+                    var errObj = JSON.parse(responseBody);
+                    if (errObj.error) {
+                        detail = errObj.error.message || '';
+                        if (errObj.error.errors && errObj.error.errors.length > 0) {
+                            var firstErr = errObj.error.errors[0];
+                            if (firstErr.message && firstErr.message !== detail) {
+                                detail += ' (' + firstErr.message + ')';
+                            }
+                        }
+                    }
+                } catch (e) {
+                    detail = responseBody;
+                }
+                return {
+                    success: false,
+                    status_code: statusCode,
+                    message: detail || 'Bad Request (' + statusCode + ')'
+                };
+            }
+
+        } catch (ex) {
+            gs.error('[ApolloGoogleMeet] Exception in generateMeetingForAppointment: ' + ex.message);
+            return { success: false, message: 'Exception: ' + ex.message };
+        }
+    },
+
+    type: 'ApolloGoogleMeetService'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-26 06:33:30</sys_created_on>
+        <sys_id>84ebaf9d47745b10273a565a516d4333</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>ApolloGoogleMeetService</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_include_84ebaf9d47745b10273a565a516d4333</sys_update_name>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-26 07:25:46</sys_updated_on>
+    </sys_script_include>
+</record_update>
