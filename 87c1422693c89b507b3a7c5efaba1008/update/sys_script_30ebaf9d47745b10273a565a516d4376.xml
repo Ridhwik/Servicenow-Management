@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2223823_apollo_0_appointment</collection>
+        <condition>current.mode == '2' &amp;&amp; current.meeting_link.nil() &amp;&amp; !current.start_time.nil()</condition>
+        <description>Populates meeting_link with Google Meet URL when Mode = Video (2).</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Apollo - Create Google Meet Link</name>
+        <order>150</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[/**
+ * Business Rule: Apollo - Create Google Meet Link
+ * Table: x_2223823_apollo_0_appointment
+ * When: before
+ * Order: 150
+ * Insert: true
+ * Update: true
+ * Condition: current.mode == '2' && current.meeting_link.nil() && !current.start_time.nil()
+ * 
+ * Automatically calls Google Meet integration when an appointment is booked
+ * with Mode = Video (2), and populates the generated meeting URL into meeting_link.
+ */
+(function executeRule(current, previous /*null when async*/) {
+
+    // Only execute if Mode is Video (value: 2) and meeting_link is not already set
+    if (String(current.getValue('mode')) !== '2' || !current.meeting_link.nil()) {
+        return;
+    }
+
+    try {
+        var meetService = new x_2223823_apollo_0.ApolloGoogleMeetService();
+        var result = meetService.generateMeetingForAppointment(current);
+
+        if (result && result.success && result.meeting_link) {
+            current.setValue('meeting_link', result.meeting_link);
+            gs.addInfoMessage('Apollo Telehealth: Google Meet consultation link generated successfully.');
+        } else {
+            var msg = (result && result.message) ? result.message : 'Unknown integration error.';
+            gs.addErrorMessage('Apollo Telehealth: Could not generate Google Meet link. ' + msg);
+            gs.warn('[ApolloGoogleMeet BR] ' + msg);
+        }
+
+    } catch (e) {
+        gs.error('[ApolloGoogleMeet BR] Execution error: ' + e.message);
+        gs.addErrorMessage('Apollo Telehealth: Google Meet integration error: ' + e.message);
+    }
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-26 06:33:32</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>30ebaf9d47745b10273a565a516d4376</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Apollo - Create Google Meet Link</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_30ebaf9d47745b10273a565a516d4376</sys_update_name>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-26 06:33:32</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=30ebaf9d47745b10273a565a516d4376"/>
+</record_update>
