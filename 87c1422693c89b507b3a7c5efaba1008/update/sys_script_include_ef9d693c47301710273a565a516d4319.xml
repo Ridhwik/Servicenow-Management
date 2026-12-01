@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2223823_apollo_0.RescheduleService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>RescheduleService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var RescheduleService = Class.create();
+RescheduleService.prototype = {
+    initialize: function () {
+        this.SCOPE = 'x_2223823_apollo_0';
+        this.T = {
+            appt:   this.SCOPE + '_appointment',
+            offer:  this.SCOPE + '_reschedule_offer',
+            doctor: this.SCOPE + '_doctor'
+        };
+        // LLD 8.3 item 6 (open): coordinator group proposed as Patient Services Desk. Change it with this system property.
+        this.COORDINATOR_GROUP = gs.getProperty(this.SCOPE + '.coordinator_group', 'Patient Services Desk');
+        this.AUTO_HOURS = 24;                                   // FL-03 step 7
+        // BR-07: "Search has a maximum range system property" (name and default are my choice) and the video window
+        this.SEARCH_DAYS = parseInt(gs.getProperty(this.SCOPE + '.slot_search_days', '30'), 10);
+        this.VIDEO_DAYS = parseInt(gs.getProperty(this.SCOPE + '.video_booking_window_days',
+            gs.getProperty('video_booking_window_days', '7')), 10);
+        // LLD BR-07: spans and leave days are in the HOSPITAL's time zone, not the logged-in user's.
+        // The LLD gives the hospital no time zone field, so this property holds its offset from UTC in minutes (India = 330).
+        this.UTC_OFFSET_MIN = parseInt(gs.getProperty(this.SCOPE + '.hospital_utc_offset_minutes', '330'), 10);
+    },
+
+    // ---- hospital-local days, as UTC milliseconds ----
+    // 00:00:00 of a 'yyyy-MM-dd' hospital date
+    _dayStartMs: function (dateStr) {
+        var p = String(dateStr).substring(0, 10).split('-');
+        return Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)) - this.UTC_OFFSET_MIN * 60000;
+    },
+    // 23:59:59 of that hospital date
+    _dayEndMs: function (dateStr) { return this._dayStartMs(dateStr) + 86400000 - 1000; },
+    // today's date in the hospital, 'yyyy-MM-dd'
+    _hospitalToday: function (nowMs) {
+        var d = new Date(nowMs + this.UTC_OFFSET_MIN * 60000);
+        var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+        return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+    },
+    _gdt: function (ms) { var g = new GlideDateTime(); g.setNumericValue(ms); return g; },
+
+    // ---- Step 1: Count. The doctor's Scheduled and Confirmed appointments inside the leave dates ----
+    affectedQuery: function (req) {
+        var from = this._gdt(this._dayStartMs(req.getValue('start_date')));     // first leave day, 00:00 hospital time
+        var to = this._gdt(this._dayEndMs(req.getValue('end_date')));           // last leave day, 23:59:59 hospital time
+        var a = new GlideRecord(this.T.appt);
+        a.addQuery('doctor', req.getValue('doctor'));
+        a.addQuery('status', 'IN', this._choice(this.T.appt, 'status', 'Scheduled') + ',' + this._choice(this.T.appt, 'status', 'Confirmed'));
+        a.addQuery('start_time', '>=', from.getValue());
+        a.addQuery('start_time', '<=', to.getValue());
+        return a;
+    },
+
+    countAffected: function (req) {
+        var a = this.affectedQuery(req);
+        a.query();
+        return a.getRowCount();
+    },
+
+    // ---- Step 2: Mark. Each affected appointment goes to Needs Rescheduling. Never cancelled. ----
+    startForLeave: function (req) {
+        var a = this.affectedQuery(req);
+        a.query();
+        var moved = 0, failed = 0;
+        while (a.next()) {
+            var r = this.startFor(a, 'Doctor leave');
+            if (r.ok) { moved++; } else { failed++; gs.warn('FL-03: appointment ' + a.getValue('number') + ' not moved: ' + r.message); }
+        }
+        return { moved: moved, failed: failed };
+    },
+
+    // Entry point for every trigger: move the appointment to Needs Rescheduling and create the offer
+    startFor: function (appt, triggerLabel) {
+        var v = this._choice(this.T.appt, 'status', 'Needs Rescheduling');
+        if (!v) { return this._fail('Appointment status "Needs Rescheduling" is not in the choice list.'); }
+        appt.setValue('status', v);
+        if (!appt.update()) { return this._fail('The appointment could not be saved.'); }
+        this.createOffer(appt, triggerLabel);
+        return { ok: true };
+    },
+
+    // ---- Step 3: Offer. Booking type Appointment, up to three alternatives, status Offered ----
+    createOffer: function (appt, triggerLabel) {
+        var offeredValue = this._choice(this.T.offer, 'status', 'Offered');
+        var open = new GlideRecord(this.T.offer);
+        open.addQuery('appointment', appt.getUniqueValue());
+        open.addQuery('status', offeredValue);
+        open.query();
+        if (open.next()) { return open.getUniqueValue(); }          // one open offer per appointment
+
+        var alts = this._alternatives(appt, 3, null);
+
+        var o = new GlideRecord(this.T.offer);
+        o.initialize();
+        this._set(o, 'booking_type', this._choice(this.T.offer, 'booking_type', 'Appointment'));
+        this._set(o, 'appointment', appt.getUniqueValue());
+        this._set(o, 'patient', appt.getValue('patient'));
+        this._set(o, 'hospital', appt.getValue('hospital'));
+        this._set(o, 'trigger', this._choice(this.T.offer, 'trigger', triggerLabel));
+        for (var i = 0; i < 3; i++) {
+            if (alts[i]) { this._set(o, 'option_' + (i + 1) + '_start', String(alts[i].start)); }
+        }
+        this._set(o, 'status', offeredValue);                       // offered_on is set by the rule in section 4
+        var id = o.insert();
+        if (!id) { gs.error('FL-03: the Reschedule Offer for ' + appt.getValue('number') + ' could not be saved.'); return null; }
+
+        if (!alts.length) { this._followUp(appt, o, 'No alternative window was found.'); return id; }       // Step 8
+
+        // Step 7: an appointment that starts within 24 hours is picked at creation
+        var now = new GlideDateTime();
+        var start = new GlideDateTime(appt.getValue('start_time'));
+        if ((start.getNumericValue() - now.getNumericValue()) <= this.AUTO_HOURS * 3600 * 1000) { this.autoPick(o); }
+        return id;
+    },
+
+    // ---- Step 7: Auto-assign. Nobody answered and the appointment starts within 24 hours ----
+    // Tries the three options in order. Setting the status to Auto-assigned runs the rule in section 4,
+    // which applies the outcome and refuses a time that is no longer free.
+    autoPick: function (offer) {
+        var id = offer.getUniqueValue();
+        for (var i = 1; i <= 3; i++) {
+            var o = new GlideRecord(this.T.offer);
+            if (!o.get(id)) { return this._fail('The offer was not found.'); }
+            if (this._norm(o.getDisplayValue('status')) != 'offered') { return { ok: true }; }   // someone answered meanwhile
+            var s = o.getValue('option_' + i + '_start');
+            if (!s) { continue; }
+            o.setValue('selected_start', s);
+            o.setValue('status', this._choice(this.T.offer, 'status', 'Auto-assigned'));
+            if (o.update()) { return { ok: true }; }
+        }
+        var fresh = new GlideRecord(this.T.offer);
+        fresh.get(id);
+        this._followUp(fresh.appointment.getRefRecord(), fresh, 'No alternative window was still free for the auto-assign.');   // Step 8
+        return this._fail('No remaining alternative was free.');
+    },
+
+    // Job: open appointment offers whose appointment starts within the next 24 hours
+    autoPickDue: function () {
+        var now = new GlideDateTime();
+        var limit = new GlideDateTime();
+        limit.addSeconds(this.AUTO_HOURS * 3600);
+        var o = new GlideRecord(this.T.offer);
+        o.addQuery('status', this._choice(this.T.offer, 'status', 'Offered'));
+        if (o.isValidField('booking_type')) { o.addQuery('booking_type', this._choice(this.T.offer, 'booking_type', 'Appointment')); }
+        o.addQuery('appointment.start_time', '>=', now.getValue());
+        o.addQuery('appointment.start_time', '<=', limit.getValue());
+        o.query();
+        while (o.next()) { this.autoPick(o); }
+    },
+
+    // ---- Steps 6 and 9: apply the outcome of the offer status to the appointment ----
+    // Called by the rule in section 4 when the offer leaves Offered. Returns { ok, message }.
+    applyOutcome: function (offer) {
+        var appt = offer.appointment.getRefRecord();
+        if (!appt.isValidRecord()) { return this._fail('This offer has no appointment.'); }
+        if (this._norm(appt.getDisplayValue('status')) != 'needs rescheduling') {
+            return this._fail('The appointment is not waiting for rescheduling.');
+        }
+        var to = this._norm(offer.getDisplayValue('status'));
+
+        // A cancel with refund moves the appointment to Cancelled by Hospital (the refund itself is FL-05)
+        if (to == 'cancelled with refund') {
+            appt.setValue('cancelled_by', this._choice(this.T.appt, 'cancelled_by', 'Hospital'));
+            appt.setValue('cancellation_reason', 'Cancelled by the patient after a reschedule offer. Full refund.');
+            appt.setValue('status', this._choice(this.T.appt, 'status', 'Cancelled'));
+            return appt.update() ? { ok: true } : this._fail('The appointment could not be cancelled.');
+        }
+
+        // Accepted, Own slot proposed, Auto-assigned: new time, back to Confirmed, choice recorded on the offer
+        var startValue, w;
+        if (to == 'own slot proposed') {
+            startValue = offer.getValue('patient_proposed_start');
+            if (!startValue) { return this._fail('Enter the proposed date and time first.'); }
+            offer.setValue('selected_start', startValue);
+            w = { start: startValue };                               // BR-06 refuses a clash when the appointment is saved
+        } else {
+            startValue = offer.getValue('selected_start');
+            if (!startValue) { return this._fail('Choose one of the offered times first.'); }
+            if (!this._isOption(offer, startValue)) { return this._fail('Choose one of the three offered times.'); }
+            w = this._resolveWindow(appt, startValue, offer.getUniqueValue());   // a chosen time must still be free
+            if (!w) { return this._fail('That time is no longer free. Please choose another option.'); }
+        }
+
+        var start = new GlideDateTime(String(w.start));
+        var end = new GlideDateTime(start);
+        end.addSeconds((parseInt(appt.getValue('duration_minutes'), 10) || 0) * 60);
+        appt.setValue('start_time', start);
+        appt.setValue('end_time', end);
+        if (w.doctor && w.doctor != appt.getValue('doctor')) { appt.setValue('doctor', w.doctor); }
+        if (w.hospital && w.hospital != appt.getValue('hospital')) { appt.setValue('hospital', w.hospital); }
+        appt.setValue('status', this._choice(this.T.appt, 'status', 'Confirmed'));
+        if (!appt.update()) { return this._fail('That time could not be booked. It may have been taken.'); }
+        return { ok: true };
+    },
+
+    // ---- Step 8: No alternative. The appointment stays in Needs Rescheduling; follow-up task for the coordinator ----
+    _followUp: function (appt, offer, why) {
+        var dup = new GlideRecord('task');
+        dup.addQuery('description', 'CONTAINS', offer.getUniqueValue());
+        dup.addActiveQuery();
+        dup.query();
+        if (dup.hasNext()) { return; }                               // one task per offer
+
+        var equipment = this._norm(offer.getDisplayValue('trigger')) == 'equipment conflict';
+        var g = new GlideRecord('sys_user_group');
+        g.addQuery('name', this.COORDINATOR_GROUP);
+        g.query();
+        var hasGroup = g.next();
+
+        var t = new GlideRecord('task');
+        t.initialize();
+        t.setValue('short_description', 'Reschedule needed: appointment ' + appt.getValue('number'));
+        var line = why + ' Reschedule offer ' + offer.getUniqueValue() + '. The appointment stays in Needs Rescheduling.';
+        if (equipment) { line += ' Contact the patient within 2 hours.'; }
+        t.setValue('description', line);
+        if (hasGroup) { t.setValue('assignment_group', g.getUniqueValue()); }
+        else { gs.error('FL-03: coordinator group "' + this.COORDINATOR_GROUP + '" not found. The task is unassigned.'); }
+        t.insert();
+
+        // the coordinator is notified when the trigger was an equipment conflict
+        if (equipment && hasGroup) {
+            var ids = [];
+            var m = new GlideRecord('sys_user_grmember');
+            m.addQuery('group', g.getUniqueValue());
+            m.query();
+            while (m.next()) { ids.push(m.getValue('user')); }
+            if (ids.length) { gs.eventQueue(this.SCOPE + '.reschedule_followup', offer, ids.join(','), appt.getValue('number')); }
+        }
+    },
+
+    _isOption: function (offer, startValue) {
+        var want = new GlideDateTime(String(startValue)).getNumericValue();
+        for (var i = 1; i <= 3; i++) {
+            var s = offer.getValue('option_' + i + '_start');
+            if (s && new GlideDateTime(s).getNumericValue() == want) { return true; }
+        }
+        return false;
+    },
+
+    // a chosen time must still be free: find it again among the windows that are free now.
+    // The offer holds only starts, so the first window with that start is used (same doctor first).
+    _resolveWindow: function (appt, startValue, ownOfferId) {
+        var want = new GlideDateTime(String(startValue)).getNumericValue();
+        var list = this._alternatives(appt, 500, ownOfferId);
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].startMs == want) { return list[i]; }
+        }
+        return null;
+    },
+
+    // ---- The alternatives (FL-03 step 3, doctor unavailability) ----
+    // Returns up to `count` windows { start, end, doctor, hospital, startMs }:
+    // the same doctor first, then other doctors with the same specialty (same hospital first, then other hospitals).
+    // ownOfferId: this patient's own open offer, whose windows are not held against them.
+    _alternatives: function (appt, count, ownOfferId) {
+        var doctorId = appt.getValue('doctor');
+        var d = new GlideRecord(this.T.doctor);
+        if (!d.get(doctorId)) { return []; }
+        var video = this._norm(appt.getDisplayValue('mode')) == 'video';
+        var held = this._heldStarts(ownOfferId);
+
+        var out = this._windows(d, video, held);                      // 1. same doctor
+
+        if (out.length < count) {                                     // 2. same specialty
+            var sameHosp = [], otherHosp = [];
+            var q = new GlideRecord(this.T.doctor);
+            q.addQuery('specialty', d.getValue('specialty'));
+            q.addQuery('sys_id', '!=', doctorId);
+            q.query();
+            while (q.next()) {
+                var ws = this._windows(q, video, held);
+                for (var i = 0; i < ws.length; i++) {
+                    if (ws[i].hospital == appt.getValue('hospital')) { sameHosp.push(ws[i]); } else { otherHosp.push(ws[i]); }
+                }
+            }
+            var byStart = function (a1, b1) { return a1.startMs - b1.startMs; };
+            sameHosp.sort(byStart);
+            otherHosp.sort(byStart);
+            out = out.concat(sameHosp, otherHosp);
+        }
+        return out.slice(0, count);
+    },
+
+    // Bookable windows of one doctor, earliest first (BR-07 rules)
+    _windows: function (doc, video, held) {
+        var out = [];
+        if (doc.getDisplayValue('status') != 'Active') { return out; }                       // On Leave or Inactive: none
+        if (!this._isTrue(doc.getValue(video ? 'video_enabled' : 'opd_enabled'))) { return out; }
+        var scheduleId = doc.getValue(video ? 'video_schedule' : 'opd_schedule');
+        var durMs = (parseInt(doc.getValue(video ? 'video_duration' : 'opd_duration'), 10) || 0) * 60000;
+        if (!scheduleId || !durMs) { return out; }
+
+        var now = new GlideDateTime();
+        var nowMs = now.getNumericValue();
+        var days = video ? Math.min(this.SEARCH_DAYS, this.VIDEO_DAYS) : this.SEARCH_DAYS;
+        var toGdt = new GlideDateTime();
+        toGdt.addSeconds(days * 86400);
+        // read spans from midnight so a span that began earlier today is cut from its true start
+        var fromGdt = this._gdt(this._dayStartMs(this._hospitalToday(nowMs)));
+
+        var spans = [];
+        var map = new GlideSchedule(scheduleId).getTimeMap(fromGdt, toGdt);
+        while (map.hasNext()) {
+            var sp = map.next();
+            spans.push([this._ms(sp.getStart()), this._ms(sp.getEnd())]);
+        }
+
+        var busy = this._busy(doc.getUniqueValue(), fromGdt, toGdt, nowMs);
+        var leaves = this._approvedRanges(doc.getUniqueValue(), 'Leave', fromGdt);
+        var covers = this._approvedRanges(doc.getUniqueValue(), 'Cover', fromGdt);
+        var primary = doc.getValue('primary_hospital');
+
+        for (var s = 0; s < spans.length; s++) {
+            for (var t = spans[s][0]; t + durMs <= spans[s][1]; t += durMs) {     // a shorter leftover is dropped
+                var e = t + durMs;
+                if (t < nowMs || t > toGdt.getNumericValue()) { continue; }
+                if (this._overlaps(busy, t, e) || this._overlaps(leaves, t, e)) { continue; }
+                if (held[t]) { continue; }                                         // held by an open offer for someone else
+                var hosp = primary;
+                for (var c = 0; c < covers.length; c++) {
+                    if (t >= covers[c].s && t <= covers[c].e) { hosp = covers[c].hospital; }
+                }
+                var st = new GlideDateTime(); st.setNumericValue(t);
+                var en = new GlideDateTime(); en.setNumericValue(e);
+                out.push({ start: st.getValue(), end: en.getValue(), doctor: doc.getUniqueValue(), hospital: hosp, startMs: t });
+            }
+        }
+        out.sort(function (a1, b1) { return a1.startMs - b1.startMs; });
+        return out;
+    },
+
+    // Active appointments of the doctor: Scheduled, Confirmed, Checked-In, In Consultation, and Requested while its hold lasts
+    _busy: function (doctorId, fromGdt, toGdt, nowMs) {
+        var vals = [];
+        var labels = ['Requested', 'Scheduled', 'Confirmed', 'Checked-In', 'In Consultation'];
+        for (var i = 0; i < labels.length; i++) { vals.push(this._choice(this.T.appt, 'status', labels[i])); }
+        var requested = vals[0];
+        var a = new GlideRecord(this.T.appt);
+        a.addQuery('doctor', doctorId);
+        a.addQuery('status', 'IN', vals.join(','));
+        a.addQuery('end_time', '>=', fromGdt.getValue());
+        a.addQuery('start_time', '<=', toGdt.getValue());
+        a.query();
+        var out = [];
+        while (a.next()) {
+            if (a.getValue('status') == requested) {
+                var h = a.getValue('hold_expires_at');
+                if (!h || new GlideDateTime(h).getNumericValue() <= nowMs) { continue; }   // an expired hold counts as free
+            }
+            out.push({ s: new GlideDateTime(a.getValue('start_time')).getNumericValue(),
+                       e: new GlideDateTime(a.getValue('end_time')).getNumericValue() });
+        }
+        return out;
+    },
+
+    // Approved Leave or Cover requests of the doctor that are not over yet: whole days from start_date to end_date
+    _approvedRanges: function (doctorId, typeLabel, fromGdt) {
+        var r = new GlideRecord(this.SCOPE + '_doctor_request');
+        r.addQuery('doctor', doctorId);
+        r.addQuery('request_type', this._choice(this.SCOPE + '_doctor_request', 'request_type', typeLabel));
+        r.addQuery('status', this._choice(this.SCOPE + '_doctor_request', 'status', 'Approved'));
+        r.addQuery('end_date', '>=', fromGdt.getValue().substring(0, 10));
+        r.query();
+        var out = [];
+        while (r.next()) {
+            out.push({ s: this._dayStartMs(r.getValue('start_date')), e: this._dayEndMs(r.getValue('end_date')), hospital: r.getValue('hospital') });
+        }
+        return out;
+    },
+
+    // starts held by open Reschedule Offers of other patients (the Hold, FL-03 step 4)
+    _heldStarts: function (ownOfferId) {
+        var held = {};
+        var o = new GlideRecord(this.T.offer);
+        o.addQuery('status', this._choice(this.T.offer, 'status', 'Offered'));
+        if (ownOfferId) { o.addQuery('sys_id', '!=', ownOfferId); }
+        o.query();
+        while (o.next()) {
+            for (var i = 1; i <= 3; i++) {
+                var v = o.getValue('option_' + i + '_start');
+                if (v) { held[new GlideDateTime(v).getNumericValue()] = true; }
+            }
+        }
+        return held;
+    },
+
+    _overlaps: function (ranges, t, e) {
+        for (var i = 0; i < ranges.length; i++) {
+            if (t < ranges[i].e && e > ranges[i].s) { return true; }          // adjacent windows do not overlap
+        }
+        return false;
+    },
+
+    // milliseconds from a GlideDateTime, a schedule span end point, or a string
+    _ms: function (x) {
+        if (x === null || x === undefined) { return 0; }
+        if (typeof x.getMS === 'function') { return x.getMS(); }
+        if (typeof x.getNumericValue === 'function') { return x.getNumericValue(); }
+        if (typeof x.getGlideDateTime === 'function') { return x.getGlideDateTime().getNumericValue(); }
+        return new GlideDateTime(String(x)).getNumericValue();
+    },
+
+    _isTrue: function (v) { return v === true || v == '1' || v == 'true'; },
+
+    _set: function (gr, field, value) {
+        if (gr.isValidField(field)) { gr.setValue(field, value); }
+        else { gs.warn('FL-03: field ' + field + ' not found on ' + gr.getTableName()); }
+    },
+
+    // sets the first of these fields that exists (the response date is called responded_on or respond_on)
+    setFirstField: function (gr, fields, value) {
+        for (var i = 0; i < fields.length; i++) {
+            if (gr.isValidField(fields[i])) { gr.setValue(fields[i], value); return; }
+        }
+        gs.warn('FL-03: none of these fields exist on ' + gr.getTableName() + ': ' + fields.join(', '));
+    },
+
+    _norm: function (s) {
+        return String(s || '').toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    },
+
+    // choice value from its label; case, hyphens and spaces are ignored
+    _choice: function (table, element, label) {
+        var want = this._norm(label);
+        var c = new GlideRecord('sys_choice');
+        c.addQuery('name', table);
+        c.addQuery('element', element);
+        c.addQuery('inactive', false);
+        c.query();
+        while (c.next()) {
+            if (this._norm(c.getValue('label')) == want) { return c.getValue('value'); }
+        }
+        return '';
+    },
+
+    _fail: function (message) { return { ok: false, message: message }; },
+    type: 'RescheduleService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-11-24 13:57:28</sys_created_on>
+        <sys_id>ef9d693c47301710273a565a516d4319</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>RescheduleService</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_include_ef9d693c47301710273a565a516d4319</sys_update_name>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 06:13:31</sys_updated_on>
+    </sys_script_include>
+</record_update>

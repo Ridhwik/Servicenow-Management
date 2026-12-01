@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2223823_apollo_0.DoctorRequestApprovalService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Handles approval creation and decision processing for Doctor Request (Leave &amp; Cover).</description>
+        <mobile_callable>false</mobile_callable>
+        <name>DoctorRequestApprovalService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DoctorRequestApprovalService = Class.create();
+DoctorRequestApprovalService.prototype = {
+    initialize: function() {
+        this.TABLE_REQ = 'x_2223823_apollo_0_doctor_request';
+        this.TABLE_DOC = 'x_2223823_apollo_0_doctor';
+    },
+
+    createApprovals: function(reqGr) {
+        if (!reqGr || !reqGr.isValidRecord()) {
+            return;
+        }
+        if (String(reqGr.getValue('status')) !== 'requested') {
+            return;
+        }
+
+        var reqType = String(reqGr.getValue('request_type') || '').toLowerCase();
+        var approverIds = [];
+
+        if (reqType === 'leave') {
+            var approverId = reqGr.getValue('approver');
+            if (!approverId && reqGr.getValue('doctor')) {
+                var docGr = new GlideRecord(this.TABLE_DOC);
+                if (docGr.get(reqGr.getValue('doctor'))) {
+                    var depGr = docGr.department.getRefRecord();
+                    if (depGr.isValidRecord() && depGr.getValue('hod')) {
+                        var hodGr = new GlideRecord(this.TABLE_DOC);
+                        if (hodGr.get(depGr.getValue('hod'))) {
+                            approverId = hodGr.getValue('user');
+                        }
+                    }
+                }
+            }
+            if (approverId) {
+                approverIds.push(approverId);
+            }
+        } else if (reqType === 'cover') {
+            var groupId = reqGr.getValue('approval_group');
+            if (groupId) {
+                var memGr = new GlideRecord('sys_user_grmember');
+                memGr.addQuery('group', groupId);
+                memGr.addQuery('user.active', true);
+                memGr.query();
+                while (memGr.next()) {
+                    var uid = memGr.getValue('user');
+                    if (uid && approverIds.indexOf(uid) === -1) {
+                        approverIds.push(uid);
+                    }
+                }
+            }
+        }
+
+        for (var i = 0; i < approverIds.length; i++) {
+            var existing = new GlideRecord('sysapproval_approver');
+            existing.addQuery('document_id', reqGr.getUniqueValue());
+            existing.addQuery('approver', approverIds[i]);
+            existing.addQuery('state', 'requested');
+            existing.setLimit(1);
+            existing.query();
+            if (existing.hasNext()) {
+                continue;
+            }
+
+            var appGr = new GlideRecord('sysapproval_approver');
+            appGr.initialize();
+            appGr.setValue('state', 'requested');
+            appGr.setValue('approver', approverIds[i]);
+            appGr.setValue('document_id', reqGr.getUniqueValue());
+            appGr.setValue('source_table', this.TABLE_REQ);
+            appGr.setValue('approval_column', 'status');
+            appGr.insert();
+        }
+    },
+
+    handleDecision: function(approvalGr) {
+        if (!approvalGr || !approvalGr.isValidRecord()) {
+            return;
+        }
+        if (String(approvalGr.getValue('source_table')) !== this.TABLE_REQ) {
+            return;
+        }
+
+        var state = String(approvalGr.getValue('state') || '').toLowerCase();
+        if (state !== 'approved' && state !== 'rejected') {
+            return;
+        }
+
+        var reqId = approvalGr.getValue('document_id');
+        if (!reqId) {
+            return;
+        }
+
+        var reqGr = new GlideRecord(this.TABLE_REQ);
+        if (!reqGr.get(reqId)) {
+            return;
+        }
+        if (String(reqGr.getValue('status')) !== 'requested') {
+            return;
+        }
+
+        var approverId = approvalGr.getValue('approver');
+
+        if (state === 'approved') {
+            reqGr.setValue('status', 'approved');
+            if (approverId) {
+                reqGr.setValue('approver', approverId);
+            }
+            reqGr.setValue('approved_on', new GlideDateTime().getValue());
+            if (!reqGr.update()) {
+                gs.warn('DoctorRequestApprovalService: Could not approve request ' + reqId);
+                return;
+            }
+
+            if (String(reqGr.getValue('request_type')).toLowerCase() === 'cover') {
+                var todayStr = new GlideDateTime().getLocalDate().getValue();
+                var startStr = String(reqGr.getValue('start_date') || '');
+                var endStr = String(reqGr.getValue('end_date') || '');
+                if (startStr && endStr && startStr <= todayStr && endStr >= todayStr) {
+                    var docGr = new GlideRecord(this.TABLE_DOC);
+                    if (docGr.get(reqGr.getValue('doctor'))) {
+                        docGr.setValue('on_cover', true);
+                        docGr.update();
+                    }
+                }
+            }
+        } else {
+            var reason = this._getLatestComment(approvalGr.getUniqueValue());
+            reqGr.setValue('status', 'rejected');
+            if (approverId) {
+                reqGr.setValue('approver', approverId);
+            }
+            if (!reqGr.getValue('rejection_reason')) {
+                reqGr.setValue('rejection_reason', reason || 'Rejected by approver');
+            }
+            reqGr.update();
+        }
+
+        this._cancelOtherApprovals(reqId, approvalGr.getUniqueValue());
+    },
+
+    _getLatestComment: function(approvalSysId) {
+        var j = new GlideRecord('sys_journal_field');
+        j.addQuery('element_id', approvalSysId);
+        j.addQuery('element', 'comments');
+        j.orderByDesc('sys_created_on');
+        j.setLimit(1);
+        j.query();
+        if (j.next()) {
+            return String(j.getValue('value') || '').trim();
+        }
+        return '';
+    },
+
+    _cancelOtherApprovals: function(reqId, decidedApprovalId) {
+        var other = new GlideRecord('sysapproval_approver');
+        other.addQuery('document_id', reqId);
+        other.addQuery('sys_id', '!=', decidedApprovalId);
+        other.addQuery('state', 'requested');
+        other.query();
+        while (other.next()) {
+            other.setValue('state', 'not_required');
+            other.update();
+        }
+    },
+
+    type: 'DoctorRequestApprovalService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 10:32:22</sys_created_on>
+        <sys_id>04825ac347fc9750273a565a516d43d3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>DoctorRequestApprovalService</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_include_04825ac347fc9750273a565a516d43d3</sys_update_name>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:37:09</sys_updated_on>
+    </sys_script_include>
+</record_update>

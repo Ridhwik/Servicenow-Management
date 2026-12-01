@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=diagramming</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>doctor_request_approval_flow</internal_name>
+        <label_cache>[{"name":"Created_1.current.approval_group","label":"Trigger - Record Created➛Doctor Request Record➛Approver group","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","parent_table_name":"x_2223823_apollo_0_doctor_request","column_name":"approval_group","usedInstances":{"014e10eb-38d4-42c0-a759-cdde7b3c1d3e":["approval_conditions"]}},{"name":"Created_1.current.approver","label":"Trigger - Record Created➛Doctor Request Record➛Approver","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_2223823_apollo_0_doctor_request","column_name":"approver","usedInstances":{"3fcd9726-73f0-4e78-999f-7bb7b18d8e29":["approval_conditions"]}},{"name":"Created_1.current","label":"Trigger - Record Created➛Doctor Request Record","reference":"x_2223823_apollo_0_doctor_request","reference_display":"Doctor Request","type":"reference","base_type":"reference","usedInstances":{"3fcd9726-73f0-4e78-999f-7bb7b18d8e29":["record"],"014e10eb-38d4-42c0-a759-cdde7b3c1d3e":["record"],"2f6661b6-3348-4888-a23a-5fd8d3412978":["record"],"6c4c2468-48f9-43f2-b5fe-36d57f4d6c6e":["record"]},"attributes":{}},{"name":"Created_1.current.request_type","label":"Trigger - Record Created➛Doctor Request Record➛Type","reference":"","reference_display":"Type","type":"choice","base_type":"choice","parent_table_name":"x_2223823_apollo_0_doctor_request","column_name":"request_type","choices":[{"label":"-- None --","sequence":-1.0,"used":false,"selected":false,"reference":false,"image":"","rawLabel":"-- None --","missing":false,"value":""},{"parameters":{"name":"x_2223823_apollo_0_doctor_request","dependent_values":[""],"dependent_values_map":{"":"Leave"}},"sequence":0.0,"used":false,"label":"Leave","selected":false,"reference":false,"image":"","rawLabel":"Leave","missing":false,"value":"leave"},{"parameters":{"name":"x_2223823_apollo_0_doctor_request","dependent_values":[""],"dependent_values_map":{"":"Cover"}},"sequence":1.0,"used":false,"label":"Cover","selected":false,"reference":false,"image":"","rawLabel":"Cover","missing":false,"value":"cover"}],"usedInstances":{"5e58607d-1c40-4631-a91f-ccedea15c999":["condition"]}},{"name":"3fcd9726-73f0-4e78-999f-7bb7b18d8e29.approval_state","label":"2 - Ask For Approval➛Approval State","reference_display":"Approval State","type":"choice","base_type":"choice","choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{"18b8c9d3-e26d-49de-8f2f-d695bb3075dc":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"3fcd9726-73f0-4e78-999f-7bb7b18d8e29.__action_status__.message","label":"2 - Ask For Approval➛Action Status➛Message","reference":"","reference_display":"","type":"string","base_type":"string","column_name":"","usedInstances":{"6c4c2468-48f9-43f2-b5fe-36d57f4d6c6e":["rejection_reason"]},"attributes":{}}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>Doctor Request Approval Flow</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 08:34:14</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6d77b18747f89750273a565a516d43b3</sys_id>
+        <sys_mod_count>23</sys_mod_count>
+        <sys_name>Doctor Request Approval Flow</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_hub_flow_6d77b18747f89750273a565a516d43b3</sys_update_name>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>0a03da0747fc9750273a565a516d43dd</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=6d77b18747f89750273a565a516d43b3"/>
+    <sys_variable_value action="delete_multiple" query="document_key=6d77b18747f89750273a565a516d43b3"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=6d77b18747f89750273a565a516d43b3"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=6d77b18747f89750273a565a516d43b3^sys_idNOT INa177b18747f89750273a565a516d43b5"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>6d77b18747f89750273a565a516d43b3</id>
+        <name>Doctor Request Approval Flow</name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 08:34:14</sys_created_on>
+        <sys_id>a177b18747f89750273a565a516d43b5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:34:14</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=a177b18747f89750273a565a516d43b5"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=6d77b18747f89750273a565a516d43b3^sys_idNOT IN3b77f9c747f89750273a565a516d43fa,7f773dc747f89750273a565a516d433e"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</model>
+        <model_id>6d77b18747f89750273a565a516d43b3</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_6d77b18747f89750273a565a516d43b3</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 08:34:23</sys_created_on>
+        <sys_id>3b77f9c747f89750273a565a516d43fa</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 09:42:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=3b77f9c747f89750273a565a516d43fa"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</model>
+        <model_id>6d77b18747f89750273a565a516d43b3</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_6d77b18747f89750273a565a516d43b3</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 08:34:24</sys_created_on>
+        <sys_id>7f773dc747f89750273a565a516d433e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 09:42:59</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=7f773dc747f89750273a565a516d433e"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=6d77b18747f89750273a565a516d43b3"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6d77b18747f89750273a565a516d43b3"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=6d77b18747f89750273a565a516d43b3^sys_idNOT INab77f9c747f89750273a565a516d43f0"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 08:34:22</sys_created_on>
+        <sys_id>ab77f9c747f89750273a565a516d43f0</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227bOBD9FUFPu4AL6GLHdt66cYoN0G0Ax919yAYCJZI2sbToSpQSt8i/71A3y7o4dqS0zksAkTR55vDMmWHuf+gcuYTrl/oCuZzoA535kgQ+4ovthsCwVMOOj9Zqbo18jKQItvqlDCIy0Gkg1guy3nAkYTFFPIRBEWAS6JfmQI8Rj8jdNrzBsBP8Ptkm21PPpuH7ybEsy55YtoM2gnPhGA4WHpzjBORbREIJazEL4ZTt39lPZsm8Ni/mvRXjOCC+fnn/MNA3KICjpILxozLFFBaPemhqEcOzTduyDMOaDE33wnZNC9uIGAZsWOWlgl020LMLnDxJ4mOCC05qzAUE4Vufb4sVKyA+ZWmNnkL2HXafGGodJYDdI+lc8elkhKTD3kowj9xuJBN+OpLiTCcFj9b+lxS/opJQFHGZUwkjUQj7kY2CrEBkiOjdSjzO8wM/MT+JLpvkwkO8+EJSBsyNJAkV4ZRxoN5JuQlFFCTo59dXt/OZ88/HxdWf13Nnfn23mN9cLa5n+nMSl/MtUjumCDMsThrOc3H/nxjh6gLDbejATQ700AvYRn70JItzBT4Pdqq+Ej5mCSs1ZXv5VLiv7Dz6Q9I2jFZxe6UTc4GHEsko/DcyDBtnkib4ZNFeXCCECWoRrUtLoi2H3YBLNjBQDu2QfLORY/Q7NIxfpODMnV4r4LXAhM922+kwuVyCpJm/iaRi6xH5MnSkcBDGTolHtRQwvaToNLa6rF8WdBD5sIVT3FBd1gmRBaOfGdjj5T0k5Z0SXnINH8ChaE5ecgIsp5+zE+aRrwm4WfijeVEA3Ektdz16s0bLjHLYkBNPllRCv4blr79YGDJ/WQqiDUPCWQ1CcTqIT8sDTqGEHbE89Jnx9SuJK9xWitfJmW+alLqEWsZY5b1p2C41jbExQhTbhuFZpcyvg2lFKSuCeRMHOC3/w0Sq/AglVinOwBvlXDlKRvG+BnMSlEQym7nqB5rZEzRLQavYpX2SXxayTIdn++o8FFrPjQLCMYJf4GNtUy04wh8pF49g1d290UXef8tARD6uupM6QmO+tluh/ZbR+fvb+SQVATmMZ3/FOTnk7lJyWSN/24M32tR0p2RIDLBEG9zQHU2nrocsSscXY2KZFW/cwWjE9i488QXxxU3qbfPHRuHETXo7wRk7AKy55MkAu/tjJsxGd0zn3ocPPq6I7wDUwOEseSRX7HDJGSb5XL/ZXjs63uV314ynk6k3MsdjbwxvIMh4OiQuMofWCE3HF/ZkVMn4GpRDMGUDMz/lZaQetApIixt8TafO653/lrINiZSqHHWu4T40vckWKD2zVDjVLWmJx4hA+yL8Dze7ddodgXqYvJbfqJgfA0pdu/ZTUblCrmrNBSD5A8b3kKiWtYWzs3udVRQV78fa+XVGhpPRlNrNfkSnTX60A9MO8+x7kSPzJ27NxKam5Fj9x41p1NpFvELCFZmU24sD/U9fpJi9k2K9HSl2554rz8XWJ+lrwL6jepc0IT0WPQWBOIKWvXwmNJjQ4EyNUS37nybBmrvV5IoAwxx6bThfU2C6mviBGlNHVuj7l+JKe/ta6YNhLWvNzq+qVXTT79ua4DEajeyWTntafVs3AXoB79nXuJNzJm5KwYOF7rR9q3s2lrqSZPcVcWQR6zXq5krWLerGWvZS1N2r1KH/DDSgONP68/A/s9e5lvcfAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=6d77b18747f89750273a565a516d43b3^sys_idNOT IN1fd40687477c9750273a565a516d437d,2c2c4a8747bc9750273a565a516d43b8,6d03da0747fc9750273a565a516d4332,bc3786cb477c9750273a565a516d4331"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent display_value="Ask For Approval">bae0a1120b10030085c083eb37673a92</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id>5e58607d-1c40-4631-a91f-ccedea15c999</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 09:32:48</sys_created_on>
+        <sys_id>1fd40687477c9750273a565a516d437d</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>3fcd9726-73f0-4e78-999f-7bb7b18d8e29</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YUW/bNhD+K4GeHY+SLEX2WzAjQIdtBZK0L3Eg0NQp4UBTqkim8Qz/9x5FynZs1/UyD1mLvgjgkXf33d13J0p3i4AXwSi4yMoIhsOITENCYkKyhJEshml8kV7ElJGgF0g6AzzZAKuaAtdPVBgrWCx+bYBqKPKwz0zTgNTLJe4XXNWCzj/6Yyhhj1wUuB+M7u57QU0btKihCUaLrS09ryEXdAoCFccVMzM0evZujDaORdtpX3dwt+FbH7guvPWcWyFuWTykF8CzBlkAeiupUNALZlQWVFfNPBjpxqAAgy7eSzFfnXjkUrtAZ/RZ8b/RfBzZcyVgZMwnYbXMfYK63FScwfta80o6iaZT0SWuEmYm/3QR2NRCSY3QG6k1Cu1BbSFbEA5hefNYfb7u/F1x2Qbn0YqKUbFaUa0bPjUalK0GCGhzMqN1zeVDXjfVE2+VEcqs/yBw0S9F9Rl9Kv4g+5RZ3H1MEO1foXzcij/Shtsg/kAzqLxsg88/GevXheEB523MLmA8pVjDa32JNp/AI1z2PFGn7GDp2brSztyap895FEVxFsU5rSshqpzkWHysaN7AJwNK73J23O6fXa/2X8fgW4vkrC1f7+goXijvRuXp2y5z6Ux79oaH2eslx9A3I29DX4/oO+Pvt6gLgzRO8HFRxiSMQpJBmmVsSCjL0jQZxOsioz9ETAUykyq0vSbxCefqDWZMPnSMPAJcp3jp0WFfeHRfhe1ZqjpXnqHRyRgapt8pRQ2/3cqNk/y+XZ3/hsvW3QfJca69s9VPo2k6JFlxXpRkej7I4uScMiDnkIYJJEXKkjD+1/wn4aGhV2R7iFRyEJt3DaWpNmq3CVby17XClXXzYkAfgXWnHa482K8F4ZuhXW6N7NM1REbIG3XEj3vnYAfJABuD+6/KNHIPb2lZArNXZFYZueeisbN/Kh4fAb1T/s1h36bxdkgHWBz/ZPH/mMWD5CAVYM/kYpUsuMWnNrjs5h2oSzn/cLfn46/v1KFZLu93mf4PtV/XB+sbihGgul44IgGrr0avdzAhvhPWtx6v5LthcKqPyLdrhh/zHs4O8qAcruteGEwH8nPzb8ckcCAnwWgSyErCJOhNAnsqt4RoxXgCwa02Wtli6damoV493FiudQs6V+1JxR6hQEq10hcSx3MvP+Wvlhvv4GyMqH+55RvvkW/nbPW/xjj9vWnsPgi6SFze+OZbJDnZW2Tws222rvx5N6zsSwMH0Kt76f4Ls9CP/jkUAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1fd40687477c9750273a565a516d437d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>18b8c9d3-e26d-49de-8f2f-d695bb3075dc</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 10:04:34</sys_created_on>
+        <sys_id>2c2c4a8747bc9750273a565a516d43b8</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>2f6661b6-3348-4888-a23a-5fd8d3412978</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Uy2rbQBT9FaNVAkbo4ZjEXZUaly6agBuySdJhrLm2B0YjZR5+1Ojfe0caKU7SuiYYSqFa6b7Pufcw97uAs2AUDIBF8VU8zNI4TZMoSi4H8WyYzuKEpRQgDvqBpDlgpoKsUAztFRXWOXa7TwqoAUbiMLNKgTRVhXHGdSno9s6noSdbcsEwHozuH/tBSRV2NKCC0e5VyGxLIILOQGDhuMhsjk17X8bY41i0bfW0hfsavpuBNvPdCXdODDk8cdQPYGNAMsBxcyo09IOcSkZNobbByCiLDmTNbqTYdhlLLk3DNKcbzX9g/0Hk8uaA1DK/hc4kfkPtcgqewU1peCEbj6Ez0W6uEDaX1w0Ft1uYUyvM3m6txn5QOsgORINw/m1ZrKftvAmXNTuPVhQZFZ1FjVF8Zg1odw4QUC8lp2XJ5YKUqljxuhih5OFCoBHORbHGmZovZEgzhzvEBdFwgv5x7b6jijsSX7ENFlc1efJk3dyGhgdMas41YVIfClN1pnhpPmLjFXiYVd/LdXZxSADZ1fO993o+S3ZDkiRJL5OU0LIQoiARQR3gbYmCJwvavJXvuI73pl38fWK+dXB61w2cY6m8KP4NNS/nFz6v5ouTqfnyL6nZI/rH5PwnEUfJwVds79K1bvWegLWhxuoHG0UpQzBIB9j39genN5G3Kj667p3qhhynGeg18/pH82wbTDgIpn9BvJW3H0BWfkD3YJ9M4/Ewqr//7/bp3u3W6SDuqc2ZB7NxrLFK9iSse58d9jHe/pbncHYeLqBZ49n5B0SkKbbs1lpV1eNPTC+TVdoIAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=2c2c4a8747bc9750273a565a516d43b8"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id>20e3cadb-e8cf-4469-9b28-d78cd265f108</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 10:34:40</sys_created_on>
+        <sys_id>6d03da0747fc9750273a565a516d4332</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>6c4c2468-48f9-43f2-b5fe-36d57f4d6c6e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U22rbQBD9FaNnIXRxjOO3UmPoQxNwS17SdFntju0tK62yF8eu8b93Vlo5TtKmbjCUQvWknes5M4e53UWCR5NoCDzNLrMRK7KiyNM0Hw+zclSUWc4LCpBFcVTTCjBSA1Oa43tNpfOG3e69BmqBkyxhTmuo7X6Pfi5MI+n2JoShha2E5OiPJrd3cdRQjRUt6Giye+ay2waIpCVITJwq5iosOvgwxRqnou2z5z3c5/B9D3zzUJ0Ib0SXx5OlcQQbCzUHbLeg0kAcVbTm1Cq9jSZWOzQga35dy+0hYiVq2zGt6MaI71h/mPq4BSA1FqZweJIwoX44SjC4bqxQdWextJT95JR0VX3VUfCzhQV10h7N1hmsB42H7EF0CBefVuph3vebibplF9BKxag8vKi1WpTOgvHrAAntUCraNKJekkartWiTEUqVLCU+koVUD9jTiGWdUOZxJzggmszQPm3NN1QLT+IjlsHkfUue3Dvft6MRAJOWc0uYtIvCUMO0aOw7LLyGAHMfB7mWF68JgF0+7vuo5qNkNyTP82KcF4Q2SkpFUoI6wN0SDfcOjH0p32nrH8wP/reJ+bOHM7jq4JxK5UnyL6gFOT+xBTVfnE3N47+k5oDoH5Pz70Sc5q9esaNNt7o1RwI2llpnvrg0LVBo34Dh+f3a/SBuVDE1qu7cL6X8Z8lv1DlU2NLCoGsan8y4LzATILn5yQh6oYcGZB0aHE732dSejdL2+3/Bz3jB734AWrYHJ3IIAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=6d03da0747fc9750273a565a516d4332"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent display_value="Ask For Approval">bae0a1120b10030085c083eb37673a92</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <generation_source/>
+        <order>8</order>
+        <parent_ui_id>45d67bae-03a4-4de6-8c71-2b3f78e565f8</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 09:43:00</sys_created_on>
+        <sys_id>bc3786cb477c9750273a565a516d4331</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>014e10eb-38d4-42c0-a759-cdde7b3c1d3e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YUW/bNhD+K4GeHY+SLEX2WzAjQ4dtBZKsL3Eg0NTJ4UCTqkSm8Qz/9x0lSnZs1zU8F2mLvgjgkXf33d13J0oPS49n3si7SvIAhsOATH1CQkKSiJEkhGl4FV+FlBGv50k6BzxZAlNlhutnKowVLJe/lkA1ZKnfZ6YsQerVCvczXhWCLj64YyhhT1xkuO+NHh57XkFLtKih9EbLrS29KCAVdAoCFceKmTkavXg3RhvHom21b1u42/CtD1xnznrKrRC3LB7S8+BFg8wAveVUVNDz5lRmVKty4Y10aVCAQWfvpVh0J5641E2gc/pS8X/RfBjYczlgZMwloVumLkFtbhRn8L7QXMlGoulUtIlTwszlX00ENrWQUyP0RmpNhfagsJAtiAZhfvekPt22/m64rINzaIViVHQrqnXJp0ZDZasBAuqczGlRcDlLi1I981oZocz7M4GLfi7UJ/RZ8ZnsU2Zx9zFBtH+D8nEt/kBLboP4E82g8qoOPv1orN8mDAc4rWNuAsZTFSt5oa/R5jM4hKueI+qUHSw9W1e6Mbfm6UsaBEGYBGFKCyWESkmKxceKpiV8NFDpXc6O6/2L227/NAbfWyQXdfl6R0fxSnk3KkffepnKxrRjr3+YvU5yDH0T8jb0dYi+M/5+ibowiMMIH1d5SPzAJwnEScKGhLIkjqNBuC4y+kPEVCAzaYW21yQ+41y9w4zJWcvII8C1itcOHfaFQ/dZ2I6lVevKMTQ4G0P9+DulqOH3W7lpJH9sV+frcNm6+1tynGvvbPXjYBoPSZJdZjmZXg6SMLqkDMglxH4EURazyA//N/+Jf2joZckeIuUcxOZdo9JUm2q3CTr5aa1wY928GtBHYN1phxsH9nNBuGaol1sj+3wNkRDyRh3x49452EEywMbg/keZUu7hLc1zYPaKzJSRey4aO/vn4vER0Fvl3xvs2zTeDukAi8OfLP6GWTyIDlIB9kwupmTGLb5qg8vNvIPqWi5+e9jz8dfv1GelMsVq9bjL95NsnNYT69uKEVC1fXFEMrovSKd3MDmuK9Y3IKfkOmNwrg/Kt2uMH/NOzg7yIB+u654ZTAeydPPPx8RrQE680cSTSsLE6008eyq1hKjFeALBdRu1bLlq1qakTt3fWK51M7qo6pMVe4IMKVVLX0kanjv5OX+73DkHF2NE/cs933infDln3b8b0+jvTWP7cdBG0uSNb75RorO9UQY/22br+p+2w8q+QHAAndxLj/8BfXnxJ0UUAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=bc3786cb477c9750273a565a516d4331"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=6d77b18747f89750273a565a516d43b3"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=6d77b18747f89750273a565a516d43b3^sys_idNOT IN59940207477c9750273a565a516d4378,82eb028747bc9750273a565a516d43fd,ba7d4ac747bc9750273a565a516d4304,bf464ec7477c9750273a565a516d4303"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b83786cb477c9750273a565a516d432b</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 09:31:34</sys_created_on>
+        <sys_id>59940207477c9750273a565a516d4378</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>5e58607d-1c40-4631-a91f-ccedea15c999</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2U32vbMBDH/5XgZ2P8owlr3kpHodCt0Ja+bMWcpXMiJkuuJCfNQv73nSw7DWvC1rLHvVnf09197/TB20h3ru2cfdAX1oqFiubfnuJIKK/R9zZS0GA0j5hWXDihVdkLcbQC2fnAtZ3cIKxwcofPHVpHIS5sK2HzePoGWwrJDQ7dWjBU06GJ5tvfQm7TYimhQkmF7p0RakHpgtOpTqHOzlnGinxW5GmafzrLqllRZTkvAKGge2Pi5Wh+ctMr8cmpfD/S7dhJG+5tZWkc4YtDxZFa1yAtxlEDioPTZrNXDAK/VfJVWArlqFzkL79Y8ZNq59Opv1gjzcgwBPfHclhdkNlSC4a3rTcYFAeVHHKYll2jvoY5/NKxhk66cemkdJbqYetNexeDpfp+qdd3Y8MrofoBh6DUDOT+BI7WUHUOrX8YlNhQobKBtqXllK3RK9Enk5cmWUg6JLXUa2rqSUqAeeMJ7QiSK9I/9/IjGOGn+EJlKDnYrMAKVvbUUTlnaIRdv5byufOGwoDDKGXYBl2wzIjWXVCfFQ6ud/FbZA9o3W4v6ZEc8jJLWGdoBy4xAcvSv/1u971L04JLD+xblN+b/i84P4dpPc3S6XHOz2bHOD9C+Gm48z/A7Z/jL9lO0/Q/3IdwC1sGSIfZ+uYfZvvJgxw62MANRyYsGXnw2vX41/aBDQEg2KG01uaHH+FV2/0Cdl+ZXP8FAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2503da0747fc9750273a565a516d432c</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id>5e58607d-1c40-4631-a91f-ccedea15c999</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 10:03:34</sys_created_on>
+        <sys_id>82eb028747bc9750273a565a516d43fd</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>18b8c9d3-e26d-49de-8f2f-d695bb3075dc</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy44aMRD8FeQzoHnwGm4o0UqRkqwUVntJVqMeuwesNeOJ7VmWIP497XkASkBByR5zY8ru7upyldgzXbmycvZBL6yVq4LNvz71mSw8Rr/3TAo2Z3kAeZjwkMfRJI6CIJqNwmwSZ2EkYkCIWZ8VsEG6yXUhpJO6SGugz15AVf5gYZ97uTa9RVkaTWBv8K0KghhPwNKBw560LYKCqoW0pYLd4z814WuphMF2txIMMXNo2Hz/y5HblZgqyFDRrKUzslhR+a0KdIXvOgl6H2vkujZ+HuG2m6SN8LTCoM/w1WEhiP48B2WxzzZQCHDa7I6IQRD3hToBa1k4asf85Vcrf1DvaDz2F3OkHTk2h8fPtFW3gflaS473pSfYIA4y1dZwrapN8bnZw78L5lAp170LIZWlflh60p5FSylfrvX2SzfwThb1gu2h0hzU8QscyZBVDq1/GFS4oUbpBsqSxEn9Y8q6mLhshitFH8Nc6S0N9b4dAvfEh6QRDO8If1/Dj2Ck3+ITtaHihmYGVvK09ji1c4ZWONSypN8rT6hZsF0lbdSgC5YbWboFzXnBlvWh3wYkgXE+DoPxZXuMJhdMcJaN/T7OuUim0WQwjfNgMMLpbJAkST6YZtk0C2dihlEyhNbkqfUmPxxq7wu4mpa3avsW+blBoN/yc1m0K6GJ/hAa/8w3ZiYIgv+hOQ+NtGlj/na3evhfZ+bJG7+ZYBvfCOTSEpEHj33o/nv8wY4MIPk5tNXm2a9wwg4/AQ/Mgx/FBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2503da0747fc9750273a565a516d4331</block>
+        <comment/>
+        <connected_to>18b8c9d3-e26d-49de-8f2f-d695bb3075dc</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>5</order>
+        <outputs_assigned/>
+        <parent_ui_id>5e58607d-1c40-4631-a91f-ccedea15c999</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 10:10:27</sys_created_on>
+        <sys_id>ba7d4ac747bc9750273a565a516d4304</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>20e3cadb-e8cf-4469-9b28-d78cd265f108</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">743786cb477c9750273a565a516d4330</block>
+        <comment/>
+        <connected_to>5e58607d-1c40-4631-a91f-ccedea15c999</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Doctor Request Approval Flow">6d77b18747f89750273a565a516d43b3</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>7</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 09:39:06</sys_created_on>
+        <sys_id>bf464ec7477c9750273a565a516d4303</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 10:34:40</sys_updated_on>
+        <ui_id>45d67bae-03a4-4de6-8c71-2b3f78e565f8</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=6d77b18747f89750273a565a516d43b3"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=6d77b18747f89750273a565a516d43b3"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_6d77b18747f89750273a565a516d43b3"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_6d77b18747f89750273a565a516d43b3</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 08:34:24</sys_created_on>
+        <sys_id>b7773dc747f89750273a565a516d4339</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:34:24</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_6d77b18747f89750273a565a516d43b3</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-12-01 08:34:24</sys_created_on>
+        <sys_id>ff773dc747f89750273a565a516d4345</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-12-01 08:34:24</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_6d77b18747f89750273a565a516d43b3"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_6d77b18747f89750273a565a516d43b3"/>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=6d77b18747f89750273a565a516d43b3"/>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=6d77b18747f89750273a565a516d43b3"/>
+</record_update>

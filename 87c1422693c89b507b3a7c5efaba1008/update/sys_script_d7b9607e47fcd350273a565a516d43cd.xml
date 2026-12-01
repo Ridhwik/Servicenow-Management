@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2223823_apollo_0_reschedule_offer</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>FL-03 Offer dates and outcome</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    var svc = new RescheduleService();
+    if (current.isValidField('booking_type') && svc._norm(current.getDisplayValue('booking_type')) != 'appointment') { return; }
+
+    var status = svc._norm(current.getDisplayValue('status'));
+
+    if (status == 'offered' && !current.getValue('offered_on')) {
+        current.setValue('offered_on', new GlideDateTime());
+    }
+    if (current.isNewRecord() || !current.status.changes()) { return; }
+    if (svc._norm(previous.getDisplayValue('status')) != 'offered') { return; }
+    if (['accepted', 'own slot proposed', 'auto assigned', 'cancelled with refund'].indexOf(status) < 0) { return; }
+
+    var r = svc.applyOutcome(current);
+    if (!r.ok) {
+        gs.addErrorMessage(r.message);
+        current.setAbortAction(true);
+        return;
+    }
+    svc.setFirstField(current, ['responded_on', 'respond_on'], new GlideDateTime());
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>vikas.singh</sys_created_by>
+        <sys_created_on>2026-11-30 08:26:35</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d7b9607e47fcd350273a565a516d43cd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FL-03 Offer dates and outcome</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_d7b9607e47fcd350273a565a516d43cd</sys_update_name>
+        <sys_updated_by>vikas.singh</sys_updated_by>
+        <sys_updated_on>2026-11-30 08:26:35</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=d7b9607e47fcd350273a565a516d43cd"/>
+</record_update>
