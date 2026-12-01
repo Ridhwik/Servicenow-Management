@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="registration_form_field">
+    <registration_form_field action="INSERT_OR_UPDATE">
+        <column_label>Language</column_label>
+        <column_name>preferred_language</column_name>
+        <custom_field>false</custom_field>
+        <display>false</display>
+        <mandatory>false</mandatory>
+        <order>10000</order>
+        <registration_configuration display_value="Patient Registration">3ef79cb2477cd350273a565a516d43b8</registration_configuration>
+        <sys_class_name>registration_form_field</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-11-30 08:13:17</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>fc19a4fa47fcd350273a565a516d435b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Language</sys_name>
+        <sys_package display_value="External User Self-Registration" source="com.snc.external_user_self_registration">e5a69cfa473cd350273a565a516d4336</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>registration_form_field_fc19a4fa47fcd350273a565a516d435b</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-11-30 08:13:17</sys_updated_on>
+        <type>5</type>
+        <validation_only>false</validation_only>
+    </registration_form_field>
+</record_update>

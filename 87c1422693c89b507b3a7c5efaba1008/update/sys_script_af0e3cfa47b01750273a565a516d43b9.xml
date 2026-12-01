@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_2223823_apollo_0_self_reg_user_profile_121381</collection>
+        <condition/>
+        <description>Automatically create x_2223823_apollo_0_patient record linked to sys_user upon self registration activation</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Create Patient From Self Registration</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    var userGr = current.user.getRefRecord();
+    if (!userGr.isValidRecord()) {
+        gs.error('Create Patient From Self Registration: No valid sys_user linked for profile ' + current.getUniqueValue());
+        return;
+    }
+
+    var existing = new GlideRecord('x_2223823_apollo_0_patient');
+    existing.addQuery('user', userGr.getUniqueValue());
+    existing.setLimit(1);
+    existing.query();
+    if (existing.hasNext()) {
+        return;
+    }
+
+    var dobVal = current.getValue('date_of_birth');
+    var isUnder18 = false;
+    if (dobVal) {
+        var parts = dobVal.split('-');
+        if (parts.length === 3) {
+            var bYear = parseInt(parts[0], 10);
+            var bMonth = parseInt(parts[1], 10) - 1;
+            var bDay = parseInt(parts[2], 10);
+            var birthDate = new Date(bYear, bMonth, bDay);
+            var today = new Date();
+
+            var age = today.getFullYear() - birthDate.getFullYear();
+            var monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            isUnder18 = (age < 18);
+        }
+    }
+
+    var consentVal = current.getValue('consent_given');
+    var hasConsent = (consentVal === '1' || consentVal === 'true' || consentVal === true || consentVal === 'Yes');
+
+    // Normalize emergency contact phone for E.164 format requirement
+    var rawPhone = ('' + (current.getValue('emergency_contact_phone') || '')).trim();
+    var cleanPhone = rawPhone;
+    if (rawPhone && !rawPhone.startsWith('+')) {
+        var digits = rawPhone.replace(/\D/g, '');
+        if (digits.length === 10) {
+            cleanPhone = '+91' + digits;
+        } else if (digits.length > 0) {
+            cleanPhone = '+' + digits;
+        }
+    }
+
+    var patientGr = new GlideRecord('x_2223823_apollo_0_patient');
+    patientGr.initialize();
+    patientGr.setValue('user', userGr.getUniqueValue());
+    patientGr.setValue('temporary_profile', false);
+
+    // Profile & user fields
+    patientGr.setValue('first_name', userGr.getValue('first_name'));
+    patientGr.setValue('middle_name', userGr.getValue('middle_name'));
+    patientGr.setValue('last_name', userGr.getValue('last_name'));
+    patientGr.setValue('email', userGr.getValue('email') || current.getValue('email'));
+    patientGr.setValue('gender', userGr.getValue('gender'));
+    patientGr.setValue('mobile_phone', userGr.getValue('mobile_phone'));
+
+    // Registration specific fields
+    patientGr.setValue('date_of_birth', dobVal);
+    patientGr.setValue('under_18', isUnder18);
+    patientGr.setValue('abha_number', current.getValue('abha_number'));
+    patientGr.setValue('emergency_contact_name', current.getValue('emergency_contact_name'));
+    patientGr.setValue('emergency_contact_phone', cleanPhone);
+    patientGr.setValue('consent_given', hasConsent);
+
+    // Guardian handling for minors
+    if (isUnder18) {
+        var guardianEmail = current.getValue('guardian_email');
+        if (guardianEmail) {
+            var gUser = new GlideRecord('sys_user');
+            gUser.addQuery('email', guardianEmail);
+            gUser.setLimit(1);
+            gUser.query();
+            if (gUser.next()) {
+                patientGr.setValue('guardian', gUser.getUniqueValue());
+            } else {
+                patientGr.setValue('temporary_profile', true);
+                patientGr.setValue('notes', 'Pending guardian link: ' + guardianEmail);
+            }
+        }
+    }
+
+    var patientId = patientGr.insert();
+    if (!patientId) {
+        gs.error('Create Patient From Self Registration: Failed to insert patient for user ' + userGr.getUniqueValue());
+    } else {
+        gs.info('Create Patient From Self Registration: Successfully created patient ' + patientId + ' for user ' + userGr.getUniqueValue());
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-11-30 09:44:57</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>af0e3cfa47b01750273a565a516d43b9</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Create Patient From Self Registration</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_af0e3cfa47b01750273a565a516d43b9</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-11-30 10:54:16</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=af0e3cfa47b01750273a565a516d43b9"/>
+</record_update>
