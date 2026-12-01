@@ -1,0 +1,1161 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,timeFromCreateToActivate=17910000,viewActivatedIn=diagramming</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from>828f267973333300e289235f04f6a7a3</copied_from>
+        <copied_from_name>Default SLA flow</copied_from_name>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority/>
+        <generation_source/>
+        <internal_name>itnetwork_wifi</internal_name>
+        <label_cache>[{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to.sys_id","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"sys_user","column_name":"sys_id"},{"name":"9da255d3-8572-499b-b4c7-6353e0707fd3.status","label":"1 - SLA Percentage Timer➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Paused","value":"paused","order":0.0},{"label":"Completed","value":"completed","order":1.0},{"label":"Repair","value":"repair","order":2.0},{"label":"Skipped","value":"skipped","order":3.0},{"label":"Cancelled","value":"cancelled","order":4.0}],"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiTypeLabel":"Choice"}},{"name":"b469b3be-e287-41ed-8ca5-4b4e417b229e.table_name","label":"4 - Create Record➛Event Table","reference":"sysevent","reference_display":"Event","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"9da255d3-8572-499b-b4c7-6353e0707fd3.scheduled_end_date_time","label":"1 - SLA Percentage Timer➛Scheduled End Date/Time","reference_display":"Scheduled End Date/Time","type":"glide_date_time","base_type":"glide_date_time","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_date_time","uiTypeLabel":"Date/Time"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.status","label":"7 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Table","label":"7 - Look Up Record➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","filter_table_source":"v_cluster_transaction"}},{"name":"d558c410-d874-4f7c-b9da-a59cc3d9442c.scheduled_end_date_time","label":"2 - SLA Percentage Timer➛Scheduled End Date/Time","reference_display":"Scheduled End Date/Time","type":"glide_date_time","base_type":"glide_date_time","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_date_time","uiTypeLabel":"Date/Time"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.Record","label":"3 - Look Up Record➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.status","label":"4 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.error_message","label":"7 - Look Up Record➛Error Message","reference_display":"Error Message","type":"string","base_type":"string","attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"87687532-9e3d-4497-a88e-90f45bfb9adb"}},{"name":"d558c410-d874-4f7c-b9da-a59cc3d9442c.status","label":"2 - SLA Percentage Timer➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Paused","value":"paused","order":0.0},{"label":"Completed","value":"completed","order":1.0},{"label":"Repair","value":"repair","order":2.0},{"label":"Skipped","value":"skipped","order":3.0},{"label":"Cancelled","value":"cancelled","order":4.0}],"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiTypeLabel":"Choice"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.error_message","label":"3 - Look Up Record➛Error Message","reference_display":"Error Message","type":"string","base_type":"string","attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"87687532-9e3d-4497-a88e-90f45bfb9adb"}},{"name":"8dcd36f8-6e66-4e71-8c03-1253a41291dc.Record.business_percentage","label":"2.1➛Task SLA Record➛Business elapsed percentage","reference":"","reference_display":"Business elapsed percentage","type":"percent_complete","base_type":"percent_complete","parent_table_name":"task_sla","column_name":"business_percentage"},{"name":"SLA Task_1.task_sla_record.business_percentage","label":"Trigger➛Task SLA Record➛Business elapsed percentage","reference":"","reference_display":"Business elapsed percentage","type":"percent_complete","base_type":"percent_complete","parent_table_name":"task_sla","column_name":"business_percentage"},{"name":"a5b4e75b-fb57-4bd0-81f5-92b721393ebd.record","label":"4.3➛Event Record","reference":"sysevent","reference_display":"Event","type":"reference","base_type":"reference"},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Record.task.assigned_to","label":"4 - Look Up Record➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"SLA Task_1.task_sla_record","label":"Trigger - SLA Task➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","usedInstances":{"199e40e0-0429-4535-b722-eb6c84cde588":["record"],"0ad10712-9685-41ad-8f21-92dddfd61be6":["record"],"9c1f5467-c8a2-4cbe-91b8-2d335b45c36c":["record"]},"attributes":{}},{"name":"8dcd36f8-6e66-4e71-8c03-1253a41291dc.Record","label":"2.1➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference"},{"name":"d558c410-d874-4f7c-b9da-a59cc3d9442c.total_duration","label":"2 - SLA Percentage Timer➛Total Duration","reference_display":"Total Duration","type":"glide_duration","base_type":"glide_duration","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_duration","uiTypeLabel":"Duration"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.Table","label":"3 - Look Up Record➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","filter_table_source":"v_cluster_transaction"}},{"name":"3132448d-a5d7-48a3-acc7-34e5341f88eb.record","label":"2.3➛Event Record","reference":"sysevent","reference_display":"Event","type":"reference","base_type":"reference"},{"name":"SLA Task_1.task_sla_record.sys_id","label":"Trigger➛Task SLA Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"task_sla","column_name":"sys_id"},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Record.business_percentage","label":"4 - Look Up Record➛Task SLA Record➛Business elapsed percentage","reference":"","reference_display":"Business elapsed percentage","type":"percent_complete","base_type":"percent_complete","parent_table_name":"task_sla","column_name":"business_percentage"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to.manager.sys_id","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to➛Manager➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"sys_user","column_name":"sys_id"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to.manager","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to➛Manager","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"sys_user","column_name":"manager"},{"name":"SLA Task_1.task_sla_record.task.assigned_to","label":"Trigger➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task","label":"7 - Look Up Record➛Task SLA Record➛Task","reference":"task","reference_display":"Task","type":"reference","base_type":"reference","parent_table_name":"task_sla","column_name":"task"},{"name":"a5b4e75b-fb57-4bd0-81f5-92b721393ebd.table_name","label":"4.3➛Event Table","reference":"sysevent","reference_display":"Event","type":"table_name","base_type":"table_name"},{"name":"SLA Task_1.sla_flow_inputs","label":"Trigger➛sla_flow_inputs","type":"object","base_type":"object"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record","label":"7 - Look Up Record➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"3132448d-a5d7-48a3-acc7-34e5341f88eb.table_name","label":"2.3➛Event Table","reference":"sysevent","reference_display":"Event","type":"table_name","base_type":"table_name"},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.Record.task.assigned_to","label":"3 - Look Up Record➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Table","label":"4 - Look Up Record➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","filter_table_source":"v_cluster_transaction"}},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.error_message","label":"4 - Look Up Record➛Error Message","reference_display":"Error Message","type":"string","base_type":"string","attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"87687532-9e3d-4497-a88e-90f45bfb9adb"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"9da255d3-8572-499b-b4c7-6353e0707fd3.total_duration","label":"1 - SLA Percentage Timer➛Total Duration","reference_display":"Total Duration","type":"glide_duration","base_type":"glide_duration","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_duration","uiTypeLabel":"Duration"}},{"name":"b469b3be-e287-41ed-8ca5-4b4e417b229e.record","label":"4 - Create Record➛Event Record","reference":"sysevent","reference_display":"Event","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.status","label":"3 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Record","label":"4 - Look Up Record➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"d5627992-c177-483f-9192-efc15d3d928f.state","label":"6 - Wait For Condition➛State","reference_display":"State","type":"choice","base_type":"choice","choices":[{"label":"Complete","value":"0","order":0.0},{"label":"Timeout","value":"1","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"2e334039-7a20-4ead-9148-909988f1a7e4"}},{"name":"8dcd36f8-6e66-4e71-8c03-1253a41291dc.Table","label":"2.1➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name"}]</label_cache>
+        <master_snapshot>ff4c08ba47b8d350273a565a516d43f1</master_snapshot>
+        <master_snapshot_digest/>
+        <name>IT-network_wifi</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>885c48ba47b8d350273a565a516d43cc</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d44cc0ba47b8d350273a565a516d430c</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_name>IT-network_wifi</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_hub_flow_d44cc0ba47b8d350273a565a516d430c</sys_update_name>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:57</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>809059f647741750273a565a516d4309</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_variable_value action="delete_multiple" query="document_key=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_flow_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <name>sla_task</name>
+        <published_version/>
+        <sys_class_name>sys_flow_trigger</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:37</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>885c48ba47b8d350273a565a516d43cc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:37</sys_updated_on>
+        <trigger_definition/>
+    </sys_flow_trigger>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=d44cc0ba47b8d350273a565a516d430c^sys_idNOT IN944cc0ba47b8d350273a565a516d4311"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>d44cc0ba47b8d350273a565a516d430c</id>
+        <name>IT-network_wifi</name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:22</sys_created_on>
+        <sys_id>944cc0ba47b8d350273a565a516d4311</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:22</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=944cc0ba47b8d350273a565a516d4311"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=d44cc0ba47b8d350273a565a516d430c^sys_idNOT INd44cc0ba47b8d350273a565a516d4321,d44cc0ba47b8d350273a565a516d432c"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=reference,uiTypeLabel=Reference</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>task_sla_record</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Reference">reference</internal_type>
+        <label>task_sla_record</label>
+        <mandatory>true</mandatory>
+        <max_length>32</max_length>
+        <model display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</model>
+        <model_id>d44cc0ba47b8d350273a565a516d430c</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_d44cc0ba47b8d350273a565a516d430c</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference display_value="" name="task_sla">task_sla</reference>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:22</sys_created_on>
+        <sys_id>d44cc0ba47b8d350273a565a516d4321</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:34</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=d44cc0ba47b8d350273a565a516d4321"/>
+    <sys_complex_object action="INSERT_OR_UPDATE">
+        <label/>
+        <name>FDec9059f63574175072d3beb703b79b77</name>
+        <namespace>FlowDesigner</namespace>
+        <scope_name>87c1422693c89b507b3a7c5efaba1008</scope_name>
+        <serialized_content>{"FlowDesigner:FDec9059f63574175072d3beb703b79b77":{"duration":"String","duration.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"duration\",\"mandatory\":\"false\",\"order\":\"2\",\"max_length\":\"32\"}"},"relative_duration_works_on":"String","relative_duration_works_on.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"relative_duration_works_on\",\"mandatory\":\"false\",\"order\":\"4\",\"max_length\":\"32\"}"},"is_repair":"Boolean","is_repair.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"True/False\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"boolean\",\"choiceOption\":\"\",\"default_value\":\"false\",\"label\":\"is_repair\",\"mandatory\":\"false\",\"order\":\"5\",\"max_length\":\"32\"}"},"duration_type":"String","duration_type.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"duration_type\",\"mandatory\":\"false\",\"order\":\"3\",\"max_length\":\"32\"}"},"name":"String","name.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"name\",\"mandatory\":\"false\",\"order\":\"1\",\"max_length\":\"32\"}"}},"FlowDesigner:FDec9059f63574175072d3beb703b79b77.$type_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"Object\",\"co_type_name\":\"FDec9059f63574175072d3beb703b79b77\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"object\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"sla_flow_inputs\",\"mandatory\":\"false\",\"order\":\"100\",\"max_length\":\"4096\"}"}}</serialized_content>
+        <sys_class_name>sys_complex_object</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 11:05:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e09059f647741750273a565a516d4378</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:51</sys_updated_on>
+        <type>complex_object_schema</type>
+    </sys_complex_object>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>co_type_name=FDec9059f63574175072d3beb703b79b77,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=object,uiTypeLabel=Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>sla_flow_inputs</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>sla_flow_inputs</label>
+        <mandatory>false</mandatory>
+        <max_length>4096</max_length>
+        <model display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</model>
+        <model_id>d44cc0ba47b8d350273a565a516d430c</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_d44cc0ba47b8d350273a565a516d430c</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:22</sys_created_on>
+        <sys_id>d44cc0ba47b8d350273a565a516d432c</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:51</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=d44cc0ba47b8d350273a565a516d432c"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=d44cc0ba47b8d350273a565a516d430c^sys_idNOT IN2c4cc0ba47b8d350273a565a516d43ac"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <name>SLA Task</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>2c4cc0ba47b8d350273a565a516d43ac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:23</sys_updated_on>
+        <trigger_definition display_value="SLA Task">f5ce00a873723300d70877186bf6a759</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/4uOBQApu0wNAgAAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>sla_task</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=d44cc0ba47b8d350273a565a516d430c^sys_idNOT IN204cc0ba47b8d350273a565a516d43a0,204cc0ba47b8d350273a565a516d43aa,244cc0ba47b8d350273a565a516d43a9,284cc0ba47b8d350273a565a516d43a6,644cc0ba47b8d350273a565a516d43a4,a84cc0ba47b8d350273a565a516d43a8,ec4cc0ba47b8d350273a565a516d43a4"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="SLA Percentage Timer">a1a50c4573873300d70877186bf6a762</action_type>
+        <action_type_parent display_value="SLA Percentage Timer">6f0ebf3c73833300d70877186bf6a729</action_type_parent>
+        <attributes/>
+        <comment>Completes when the SLA reaches 50%</comment>
+        <compiled_snapshot>a1a50c4573873300d70877186bf6a762</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>204cc0ba47b8d350273a565a516d43a0</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:06:47</sys_updated_on>
+        <ui_id>9da255d3-8572-499b-b4c7-6353e0707fd3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1abU/jOBD+Kyifq276mpZvaKtKSL3lRNF+WaFo4jitD9fJ2U7ZXsV/v3HeSNO0WwS3VyB8QZmM7ZlnnmccbH5sLSCaheJaKA2C0PlGXfvWpdUfjoLu0Bk7PfNj27Q7Gnd7g8DuB0NwyMhqWcz4dccwsEl/4PRGjvHzHXvkOJ3R0DN+wz76CVhR9IyoJFRoWFC0rYHHxjiw8cFnKuKw+V62kSXjvqTCuvxx37IikDiJptK63FZenRoFB49ydP2zHEZdaHoTGRsTmi5wwdQwy0ZfF9ZQ+iacTsuiPzUVPsU4AuCKtqwVCB90KDfWpZYxGiQF/0bwTeGxxNlxNsv4/lTsH1ywbxu/gGJihKbvikc3Qyg1BxPQMMeZiY5l5kqWISNUpZD4NICY669lW+pwE5lap0M0eDwfHfJ4Jb6lYFjFBHlB0BIrDIJGJk8TeZZGMF+Gj7d5lFMmEkiylzwkwIsn0FoyL9Ymnq0Vs7sqyism3JwVhgCpyz7ulNMVxuCuIIqYWLiRDNcsWRfTWLUXHB/aAQ8fMV7FFqKd8ruNFYH2FO2TxPwdJDMA/IHT4OCnlqU26isHpZ5hQPzdv2OTRApKlr6bImiGEMkifYULrGmW6VPrtYoC/yiXx8+01aAeXMXBlZQgHUuy2m7ns6uLO/O+0664PT3tS+7FgjshyFxwJooLE85tHuXB8DPpPctgV3y3JXsmv+5x+WWWU/TX6+7qL4/ugA7zrN6rHoM5BUmWU0a5qWea6AGRluuxZophnC6qNTADk+n25FquVCDDlZsIkoko1qq28h9e1d3jgiltRgaXMlwHVF1xq1P1L/1Lwt7my/uxhISUlSYQGKZMgVCN4KZdocrgXQ6gIrCSBtD1M2/3+04N2rkRV8HRZouQAviMiYe6VhWzSTppxlaVrpu2DpfvRpNVo9SeSvnuI6BrppxVZ/zPW9ErPgVe2WYyy2Svam/7PfCmOs2qKCkH88bNy+k+hvJBuZ+H2UcROAWll7C/37D/nNjPFO6tETD5arLf4V8wX6bJLv/bCe+FIacgqowvhbTP+nLmNWDouplrci2IPfhoxM6/2N4xu4tmlVTzk7TzatIHsHhJ0+59NG6/b1onvz4Jm7NcdzN/CXd/cfDWcPd3cPfISVFD3Ya6Z0Ldj0vF5vCioeSZUrL5TG3IeXbkbI7EGto2h1tWc7j1P/L0/vQbwaKfza4uzCXnxXV+JXjwrjCjQOj9RYmuMOAmN775vjoc2Pan/P+VAufT7sWLCpAw+RByszpOJ50hsceDHnjE6Xecgd21B45nO73OyKPjIAis2ov0/fqf+0X6/b/kgXzTciYAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=204cc0ba47b8d350273a565a516d43a0"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Fire Event">80a30edeff30311077a95dac793bf19b</action_type>
+        <action_type_parent display_value="Fire Event">15e10e5eff30311077a95dac793bf11e</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>80a30edeff30311077a95dac793bf19b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <order>8</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>204cc0ba47b8d350273a565a516d43aa</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:06:47</sys_updated_on>
+        <ui_id>0ad10712-9685-41ad-8f21-92dddfd61be6</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2X227bOBCGX0XQtWVIFHXKXdA0iwLZdhFne1MUAkUOY+7SkktRbrxG3r2kDj4mTrxwAyy6Nwk44uHnP/NlmC8rVzD3wqU+CX1gwHnoh0HgJwnJIkZokoUFDwh2R25JZmBmKqCVYma8ILKxgdVqcnPp3JH67zwYa/urliTvpj0+molM1HNJlp/7+SZCp0IyBaV78eXryJ0TZbbWoNyL1d6n12qTpABppt4O4vbF6uXcjllFmxmUOhdD8KZfedV/cT5cmS9mkZWDRi48aCgZGB2cyBpG7oyUjOhKLd0LrRoTUEDYp1Iu1zOmotR2R6iFAub8JgWDTphTFX8B1Q5X1czRU3BgYY/UpJDg2q0favGP0Rkiuy0H4wPtLVsP897OLsyviCYTI4TqRq3drQSFunPQ2EYaqd9tx7oJn+ZaVGW3pFPQra5kMys/dv656w22stfURgTMrS32op0LfDKtvt8OIq9F2RrYOyIrSuR6RLRWomi0lbNyG3H3VG668NPZAQntxBmZz0V5n89VtRDteUb9bHxvDR9zWX03MmtxX44JtVcdm7yR8bWJX7Xhz0QJe+/fzTZmsT3zz1J8a+CDrToeUBIFKPRQmFAPZzT1UgzmR1FghLOUIhq7jyO3XtbvJKnrjWMmVfm3xl648693Km/N7py266gSc31plC2gt+Zx1NOY0mMVn8GmwNsCytvBhsiCFARwynCC/CCMfJSEJIojc52YYbPDIZMPOUIoTFGYk3klZZX7YwNx4PtcqFqfTOwr9A/EvrcXeOY+PbQbEnaRvd2K98AG5wB2sqw1zJz3HZtTop16WjWSOQU43M44hqoph+4OCu5Frdu6eordbvfbdpIiLYlnp/kpLSfj3Xt0At98AkTR6bUAyfZT+gz72yneJX87yW/CPYAfAku4lxCMPYyjwjPEhx71oywjPkI8QP+C+5eQZ+nRJldsEDHwzYIt2s/QYV9x+MDrH8NWTnAoqQfWVLRJzx6tkyHYo4qPo9pHnmP1slw6rQEdoArqSi6gdnTlEGd9/prS1Pf9/1BLPZ25Z7haO7EL1ToXb0JUHPmZ7yPusTgFDwcceSTIUs90nCJgMcUozn4CUfRoEyLJpnyH99dA1PCIPSTLvnId89w9/Q37spiBsLtezZ64nq12uN0gb7aXOR+7Dz1j4YmMdf1xi5pfkZkdh3e52fH4TdjJEMY8TlOvQIR5OI2x6UZ+6iUB9pGpJxRG4c/oRvhoufLdP/3ozN3o5cMPuxE6lHRKN4r+70a/SDfiOMYhTRIPmxoz/9elhqgEIi+MGE8wS2icBmck6usPunbs82IRAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=204cc0ba47b8d350273a565a516d43aa"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>244cc0ba47b8d350273a565a516d43a9</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:06:47</sys_updated_on>
+        <ui_id>e333b600-57da-4443-9ad7-51adc406f043</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VYXW/iOhD9K1GeKTfhK6Rvq1ZIlXq30tK7L7sry4mdYq2xs7bTLkX89zuOE0CQArlLJarLm2fG9pnxOWOHb0sfp4ZJcSe0wSKl04W+I/61H9Jx1htFcdS3vyCgvXHc6w+zYJCNcERjv+MzG0fiIM7ieDiOgsDGjUb9FIdJ0h+lSZDgAcQJPKcQaXDCKQyfMS/cWP9EmmMwEaZzjhdfK88jeLzp/SfwpDPGiaLCv/72o+PnWMFahir/ernjOhUMxwnl5R4OzQ44s8jXQ1T6nO1+e5r32TmkIhZK0PHpb0MFoYAhw1zTjj/HgmAj1WJtURSTB8E3hhkTBlb0bfBvzV5h33Fg4zIKWaXU+dZDVBXJmbNbbPDUqCI1hapC05lkKdWuHoRmuODmZtvmAh5ye95uikvbzZa8mIvPrhz+eoH6TMBSaABBc5uoRV6lkU1n8uVLjXLCRFmTysllivl6hI1RLCmMxbP0KadzWAjNcZ4z8YRyJZ9ZORmwzLtPHAbdjMsX2FSzJ9F1RO1CXXF3Avbb0vwVK2az+BuWgckAiHFgCHJHqGWhylI+o5QXunQoLLRby191fL3QNxxrvckcSo5+FRa3q0OVMXJFs1NSxXLzCZZ4plVyq84fC2l4kLvxhqupFITZrfSWmiANxMj3AiaT5RLE41kVobBbywwpmgJhuy5wtdqX3X9ZoqU+j+dY6/NmO8mmxCul7tnumxaolBqeTamDIPhIWoXNL0+q7cXnSvBeCgzJQXaSDRG1VAa5Q9iS4L6iWgvkBAi1QB4spb1k8RaqSh8Zo5w03WQT69i5yXr/z5vsItUBgAhyp8cEZ6J8lgDQi5PN8CBnk3CHoCUvt+4ta8M63RcP9oz0XltL6AQ4tYSmsLf36PA0QKxvmJJru7dLbayU0z+bcvq98yhnuU5zXciGmtdPWEuDOv7VxuPdeODu1oRw1aTMVnuGbffsrfaV328l/W2yOc/tG5w781v3DSl33rN3zGBqtR9ywkcvjDxRs9m9jiLSvGD+s8lfMQ7VB1Wmd0nv5vDgN1+y9W5mGZrDkbMcvgvcS1YjrCjKZCEIqr4INgy0FMiY0qYK3u9QXygIT3gSFO2ZGfXKaG8d3fLqP55HfQZ3mVcnUu2mPUjEKxPx1om0S7tNtxuc8R197m43wYyXpwEfe/nWcVKlpHqj4x05yAOMOLEdnggqPCuoP++XTRJo7JtHsH6Ifw4uqKelFCeDHh5F/TAMgjAgUTCOonA8SmzcINuIGyEtUujfACkDjgEuVHOqJkiw37hcE2/boU5AVXP3Vgr7P0IvMp6FBcTwaljHgVedKJGSUyx2WtEj3Ex/TSr8FdGHF9eOPsQfcAV73K20MzXW+r1eKgX7R7BfBS0FMqZBbxyS9GochdHVICOjq5jg4RWOk2HUJzQdZOd8fPz4F1HgzPT/FgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=244cc0ba47b8d350273a565a516d43a9"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Fire Event">80a30edeff30311077a95dac793bf19b</action_type>
+        <action_type_parent display_value="Fire Event">15e10e5eff30311077a95dac793bf11e</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>80a30edeff30311077a95dac793bf19b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>f08e1f89-5a6d-492a-afee-5c564fdb90e9</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>284cc0ba47b8d350273a565a516d43a6</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:06:47</sys_updated_on>
+        <ui_id>199e40e0-0429-4535-b722-eb6c84cde588</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2XXW/bNhSG/4qga8uQKOrLd0G9DAWydqiz3hSFQJFHMTdacinKiWfkv4/Uhy3bsxMXboChu0mgwyPy5XvOgyN/2dic2RM7psR3gUGe+67veW4UkSRghEaJn+VeAvbILsgCdCasoFBp8zCyV0TUJuhmAQMvznDEYs/3XBT5JAgDEnghw34W6lTGq6Ug68/dG08pQsiPkZ+SZSlEmbrjSpDxI5EFLx7GtK5U2RxB51wwCYU9+fJ1ZC+J1CcrkPZkc7D02nsIkoHQqb+Yi5y4l1ovTUxCDnp/2ofuulc/DeKlZEaNN7LhSUHBQMvIiahgZC9IwYgq5dqeKFnrgATCPhZivc2Ycy1hYk+h4hKYNVtXChZWo8xSc6Ksal7WglkZWLnJsM2mTxX/W6vz0WggcGJX66q9g4QHXhmLButpZ39/b+tTkySJ4mWhE/MpUWSmVVJVS7Nb43zJKVStu9pSUgv1bhhrEz4umz2aVxTJxCkttBT1ovjQum1vd+wbQkfqSuuEpTHR2NJ5lM/m5ePW8VteNH53i6KkRAxSgUg6v+Ug2GFJiVKSZ7Uy4jd2ze+PS9wG/63IIGBh9lqQ5VK3Z7qU5Yo3OvS1FuMHoR/GuSgftf6KPxRjQo0pY11+Mr7V8WkT/kwkNw79prdpPKn5HwX/VsP7Ri64PrAodyKCsYNxkDlZhn2HukGSEBeh3EP288iY+06QqtpZqS+RfquNEa2xnYVpWxbzCpV8qW60qBV0bj2POvSpew4ZgneISKC62wfYbzazuxvrnlR/pd5YmX+a4bRNe34+hv5inF+hTWzL1Yk7FNuxzEpaNzXk7IDmabdivZ/ueEbX4PlX0xetMKvM/gSqrFyWC402WNBC3gBzhuoTEF8f2e8htHXhAkBPQLhfm30M96vzJiDmHtWTC/kO8iPq4ITGToxB/9E4IpzEFNHwO0BsnX6JxrMDjES7Bu9bp4ex5+8YOwOopUm9HL+XxfT43XdqDsR18DWPw+F6N3zN+tAudOj559HrIjv22i7cEhS7/yGCLp9xJxDac3ifoD2P3wSgBGGch3HsZIgwB8ch1pPMjZ3Iwy7S/YT8wP8Bk4zFZ9s127WnbvyFN2DnCqPqFYf3rPzeb2V5x5I6YvS3mS7PAS2zPtiRgi8kZX9K3RRrqzGg/dSUUJViBZWlSotY2/MHXLk/JVlbJ/ap2tbiTYgKAzdxXZQ7LIzBwV6OHOIlsaN/Q2UeCylGYfIjiMJnmzrfb190ZaJePvyYKHQs6RKigv+J+kmIynGIfRpFDtY9pj/yYj2jIggcP2B5hFlEw9i7IlFf/wFL8XF/ahEAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=284cc0ba47b8d350273a565a516d43a6"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="SLA Percentage Timer">a1a50c4573873300d70877186bf6a762</action_type>
+        <action_type_parent display_value="SLA Percentage Timer">6f0ebf3c73833300d70877186bf6a729</action_type_parent>
+        <attributes/>
+        <comment>Completes when the SLA reached 75%</comment>
+        <compiled_snapshot>a1a50c4573873300d70877186bf6a762</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>644cc0ba47b8d350273a565a516d43a4</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:06:47</sys_updated_on>
+        <ui_id>d558c410-d874-4f7c-b9da-a59cc3d9442c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1abU/jOBD+Kyifq276mpZvaKtKSL3lRNF+WaFo4jitD9fJ2U7ZXsV/v3HeSNO0WwS3VyB8QZmM7ZlnnmccbH5sLSCaheJaKA2C0PlGXfvWpTUajoLu0Bk7PfNj27Q7Gnd7g8DuB0NwfMdqWcz4dccwsEl/4PRGjvHzHXvkOJ3R0DN+wz76CVhR9IyoJFRoWFC0rYHHxugM8MFnKuKw+V62kSXjvqTCuvxx37IikDiJptK63FZenRoFB49ydP2zHEZdaHoTGRsTmi5wwdQwy0ZfF9ZQ+iacTsuiPzUVPsU4AuCKtqwVCB90KDfWpZYxGiQF/0bwTeGxxNlxNsv4/lTsH1ywbxu/gGJihKbvikc3Qyg1BxPQMMeZiY5l5kqWISNUpZD4NICY669lW+pwE5lap0M0eDwfHfJ4Jb6lYFjFBHlB0BIrDIJGJk8TeZZGMF+Gj7d5lFMmEkiylzwkwIsn0FoyL9Ymnq0Vs7sqyism3JwVtlkxcdnHnXK6whjcFUQREws3kuGaJetiGqv2guNDO+DhI8ar2EK0U363sSLQnqJ9kpi/g2QGgD9wGhz81LLURn3loNQzDIi/+3dskkhBydJ3UwTNECJZpK9wgTXNMn1qvVZR4B/l8viZthrUg6s4uJISpGNJVtvtfHZ1cWfed9oVt6enfcm9WHAnBJkLzkRxYcK5zaM8GH4mvWcZ7IrvtmTP5Nc9Lr/Mcor+et1d/eXRHdBhntV71WMwpyDJcsooN/VMEz0g0nI91kwxjNNFtQZmYDLdnlzLlQpkuHITQTIRxVrVVv7Dq7p7XDClzcjgUobrgKorbnWq/qV/SdjbfHk/lpCQstIEAsOUKRCqEdy0K1QZvMsBVARW0gC6fubtft+pQTs34io42mwRUgCfMfFQ16piNkknzdiq0nXT1uHy3WiyapTaUynffQR0zZSz6oz/eSt6xafAK9tMZpnsVe1tvwfeVKdZFSXlYN64eTndx1A+KPfzMPsoAqeg9BL29xv2nxP7mcK9NQImX032O/wL5ss02eV/O+G9MOQURJXxpZD2WV/OvAYMXTdzTa4FsQcfjdj5F9s7ZnfRrJJqfpJ2Xk36ABYvadq9j8bt903r5NcnYXOW627mL+HuLw7eGu7+Du4eOSlqqNtQ90yo+3Gp2BxeNJQ8U0o2n6kNOc+OnM2RWEPb5nDLag63/kee3p9+I1j0s9nVhbnkvLjOrwQP3hVmFAi9vyjRFQbc5MY331eHA9v+lP+/UuB82r14UQESJh9CblbH6aQzJPZ40AOPOP2OM7C79sDxbKfXGXl0HASBVXuRvl//c79Iv/8XiXJxe3ImAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=644cc0ba47b8d350273a565a516d43a4"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Condition">89ce8a4187120010663ca1bb36cb0be3</action_type>
+        <action_type_parent display_value="Wait For Condition">8bb9a8160b10030085c083eb37673aec</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>89ce8a4187120010663ca1bb36cb0be3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>a84cc0ba47b8d350273a565a516d43a8</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:06:47</sys_updated_on>
+        <ui_id>d5627992-c177-483f-9192-efc15d3d928f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2X227jNhCGXyXQtelSEiVRuQvsBA2QbgDb3V5sFwLFQ0yUlrw6ZNc18u4lJTqSD3GTxhskQHMTaDSk/vk5n0f6snYIrWSeXWdlRTLKp6vymjnnDgux8MIojnzzByH3cOz5gYBIhCTigTNwpMlDMeWYIBdHrgehC8PQp8RNUz+kKUw50nkZWXCdWXCaF0xf3xNVm8B6Pb25OJuR8q/EHVbmX6lI0qY9POhEJsulIqvPNl9H6FwqVvDMOf/ydeAsSaG3rnjhnK93bj1XmyIpVzp1shG3K7ZaLc01y2m94FmVyE3wxq4c2ztn12N9Ry8yctyBw39UPGNc6xBElXzgLEjGSJUXK+e8KmodKDhht5laPWbMZVa1dS7Ij1L+rR/seyZPcF0YtR48XibWnzYsxqQiU70zreri0a5cUl62ljAuSK2qUT/WJtwuTQe0SyqSqs3qXNWL7FNriPO4Qe846lKL4EtTp1HeliWm8/z7ZCPySmaNI7ZElVOiHq9IVRUyrSsjZ+3UcnbI7DZ82G4hlT7+pBGdlHldNCZNLke3k3Hyx8Vs9OvlJJlcTmeT69Hs0qzgijdbL8hyKbO7ZFnk97JRqOtdDO+UvhgKlX/XhZXyLhu2eAz10ZHhlY6Pm/BnUkjz0N/0NnqxUfl7Jr/VvIEHCeH6bhgC14U+QG4aghjzAEAeEBR4KAxCz3kYOOWqHClSlp3H+nCTb7WxqHXceps0x9OW2XSoWUwLuawutLx7bh19GLwa5+AoMqQjpCemQ3pD8T68BvMzzfvLIf53RRuIZ03vHlZoOd6L3fTXnn1qb1iKveMU20iHcdv/ByjG8ANRbMt6PcZbXm9TvOW2LJO2l63oZte3QtVzcYxR6gM/RQFAsRAAQ4wA4gTSwGMRcul/QPXnAXp8pomu/WmeMWkeVfYAnZMySXXH0jlnf9YQ+sw07T6uT+addAKLHryjvtxDJViC92I3hzawBPunmsMIwo/E8Kkm8ZbZ2whv2f0mqHKGwzSAGHCBMUB+hEHseh4IQ8JcF1Em4DudqpAdw0D0XpIrueB5XSVCkbsetnCf0M2v5MuAfIaSDZCXWfMjbRU9KdFimea54iTbnaq6D3+5skotk+iFU/UYlB8IyZON1c7pnZna9/pNgKSUYD0kCYh9ygEKUwqwoAL4PA2EH6Q4jeB7mp30ePPH+z3O6oI0x9+heILv0mfo2EA47gQ8Lc0i2BzqbvxmfyPLYfA/h6/icM/unQ/V7sbPgnGu143JqjRd0b6d7eDJXRIFqfn2JAB5sQtIjDwQhzziSODQJ/F7whO7R7EQ+wyU5vW0Vvy0eD5DxwbPaSfgaWkWz46QbTInvbhFMzwZmnjvvZUusr64Q6D2qvqQwIopJwWdX0muzHnaL9AnMO4fyzbB/YN5m3nqea7POAUu02+5yAs9gH0UgSjGKUS69VKfnxDYr/8AtfSCNv0VAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=a84cc0ba47b8d350273a565a516d43a8"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>f08e1f89-5a6d-492a-afee-5c564fdb90e9</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>ec4cc0ba47b8d350273a565a516d43a4</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:06:47</sys_updated_on>
+        <ui_id>c9d13231-0089-4f10-91ea-2600908e0d7e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VYXW/iOhD9K1GeKTfhK9C3VSukSr1baendl92V5cROsdbYWdtplyL++x3HCUSQArlLJarLm2fG9pnxOWOHbysfJ4ZJcSe0wSKhs6W+I/61H+Jx2htFk6hvf0FAe+NJrz9Mg0E6whGJ/Y7PbByZBJN0MhmOoyCwcaNRP8FhHPdHSRzEeABxAi8oRBoccwrDZ8xzN9Y/keYYTITpjOPl19LzCB5vdv8JPMmccaKo8K+//ej4GVawlqHKv17tuE4Fw3FMebGHQ7MDziyzzRAVPme7r0/zPjuHVMRCCTo+/W2oIBQwpJhr2vEXWBBspFpuLIpi8iD41jBnwsCKvg3+rdkr7DsObFxKIauEOt9miMoiOXN6iw2eGZUnJldlaDKXLKHa1YPQFOfc3NRtLuAhs+ftpri03WzJ84X47MrhbxaozgQsuQYQNLOJWuRlGulsLl++VCinTBQ1KZ1cJphvRtgYxeLcWDwrn3K6gIXQAmcZE08oU/KZFZMBy6L7xGHQTbl8gU01exJdR9Qu1BV3p2C/LcxfsWI2i79hGZgMgBgHhiB3hFrmqijlM0p4rguHwkK7tfx1x9dLfcOx1tvMoeToV25xuzqUGSNXNDslUSwzn2CJZ1omt+78sZCGB7k72XI1kYIwu5WuqQnSQIx8z2EyWa1APJ5VEQq7lcyQogkQtusC1+t92f2XJVrq83iOlT5v6kk2JV4qdc9237RAqdTwbEodBMFH0ipsfnlSbS8+V4L3UmBIDrKTbImopTLIHUJNgvuKai2QEyBUAnmwlPbi5VuoSn2kjHLSdJNNrWPnJuv9P2+yi1QHACLInR4TnIniWQJAL042w4OcjcMdgha8rN1b1oZ1si8e7BnpvbaW0AlwKgnNYG/v0eFpgFjdMAXXdm+Xylgqp3825fR751HOapPmppANNa+esJYGVfyrjce78cDd2oRw3aTMVnuGbffsrfeV328l/TrZnOf2Dc6d+a37hpQ779k75jC13A854aMXRp6o2e5eRRFpXjD/2eQvGYeqgyrSu6R3c3jwmy+uvZtZihZw5CyD7wL3ktUIK4pSmQuCyi+CLQMtBVKmtCmD9zvUFwrCE54ERXtmTr0i2ttEt7z6j+dRncFd6lWJlLtpDxLxikS8TSLt0m7T7QZnfEefu9tNMePFacDHXlY7TqqUVG90vCMHeYARJ7bDE0GFZwX15/2ySQKNffMI1g/xz8EF9bSE4njQw6OoH4ZBEAYkCsZRFI5HsY0bpFtxI6RFAv0bIKXAMcCFKk5VBAn2G5dr4m071AmoKu7eSmH/R+hFxrOwgBheBes48LITxVJyisVOK3qEm+mvaYm/JPrw4trRh/gDLmePu5V2psZav9dLJWf/CPYrp4VAxjTojUOSXI2jMLoapGR0NSF4eIUn8TDqE5oM0nM+Pn78C7IOzHr/FgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ec4cc0ba47b8d350273a565a516d43a4"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=d44cc0ba47b8d350273a565a516d430c^sys_idNOT IN244cc0ba47b8d350273a565a516d439e,ac4cc0ba47b8d350273a565a516d439c"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">a9fd210f47d81310273a565a516d4348</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>9</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>244cc0ba47b8d350273a565a516d439e</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:52</sys_updated_on>
+        <ui_id>f06d035d-c651-4c1f-9522-ac3c15641c8d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXU/bMBT9K1me08hpkjJ4Q5uQJo0hAeJloOjGdloLx85sh9JV/e+7jhOoRtGmsYc97C0+9+vcj6NsY927rnf2Wp9aK5YqPvl6l8RCeQy/t7GClscnMdWKCSe0qgYgiR9A9t4QwjiLrnUkbMRE03DDlYucjs5BwZKbSDfRnhsGM2E7CZubt+SgKyEZegXGHRjk5biJT7Y/mdym45WEmkssdeWMUEsMFwxfDYEmO6YZzeeLfE7I/H2R1Yu8zuYsBw45+k2BH6YBRJ8HJHl1Mr4e4naqpA3ztDKSxPzRccU4lm5AWp7ELSgGTpvNE2I4sAsln4GVUA7Txd750YrvmHtelt5xGBLlwfj0rMbhBpiutKD8ovMEA+KglmMM1bJv1ZfQh18Lb6CXbloLIr3FfLzzpD2LkVJztdLry6ngmVBDg6NRagry6QUOx1D3jlu/GC55i4mqFroOh1N1Rj+IIRi5tOlS4iNtpF5jUb/rFKgnnuKMID1D/OMA34ARvotzTIPBgWYNVtBquFxM5wy2sBvGUn3rPaHQ4NhKFaaBDpYa0blTrPPAR9a75OXZ7138dsvzPK8XhMzKIwazoijy2TGwo1mZAaMFWTSkyNNLTnHzqQN7n8J4uZXTaRsOOrUbWwm227277QnJ2RuzTtleiutfp/s3dHwMZVNmpDys42JxSMcHFPy6eOe/EK8/t9/ULiHkv3j3xStsFUQ49jYU/2Pt3nmhhgo23A3jVFgkcu2xT9OfzRs2eACC7kNrbe59C8/Y7gdjl7iQIwcAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">a1fd210f47d81310273a565a516d4331</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:23</sys_created_on>
+        <sys_id>ac4cc0ba47b8d350273a565a516d439c</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:51</sys_updated_on>
+        <ui_id>f08e1f89-5a6d-492a-afee-5c564fdb90e9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXW/TMBT9KyjPaeR8dW3fJtAkJGASm/YCU3RjO62FYwfbaVei/neu89FWWycQ8MhbfOx77znHx+kC3bqmdfZeX1sr1ipYfXkMA6E8ht9doKDmwSqgWjHhhFZFD4TBFmTrN/CTCdtI2D+cELoRkhk+dmvAYI3jJlh1z7bcvuGFhJJLLLxzRqg1lguGq4pAFS9pTNNkniaEJIssLudpGScsBQ4pnpsK307k3nzokfBV1n4e4naapA3ztGISBvzJccU4jq5AWh4GNSgGTpv9ETEc2K2SJ2AjlBsU1/BkxQ/sneS5P1hx1EhHO47LYrRqckkLym8bT3BAHJRyslDLtlafBh3eZF5BK92Zya3FfrzxpD2LkVJ1t9G7z9PAG6F6geOm1BTkcQUObShbx62/GC55jY2KGpoGzSkao7eiL0YudbSWuIgqqXc41CclAuqJR+gRRDeIv+vhBzDCq/iIbbB4oFmCFbToU4XtnEEJh96W4nvrCQ0CRynF4AYesNSIxl3jnC0fWR/Cl5E8S2PXsTxf0CwmM7a4ymZZdUVn5ZLBDPIlpSlbZllCI+vAtfZw+NoSkjKU10jMJ3uZ5b/u9y9ewhLyKo9JfvklZPNLL+HCG3g9/skv4u8v7DfTTwj5H//z+AtbDDEetfXD/zj9jz7qwwQ75IZxKiwSuffY++m/7Tf2GABBz6GdNt+8hBN2+AlovjhnAQYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>task_sla_record</element>
+        <help/>
+        <hint/>
+        <label>task_sla_record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_d44cc0ba47b8d350273a565a516d430c</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:22</sys_created_on>
+        <sys_id>504cc0ba47b8d350273a565a516d4329</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:22</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>sla_flow_inputs</element>
+        <help/>
+        <hint/>
+        <label>sla_flow_inputs</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_d44cc0ba47b8d350273a565a516d430c</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:22</sys_created_on>
+        <sys_id>a84cc0ba47b8d350273a565a516d4330</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:22</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_d44cc0ba47b8d350273a565a516d430c"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,timeFromCreateToActivate=226327181000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from>828f267973333300e289235f04f6a7a3</copied_from>
+        <copied_from_name/>
+        <description/>
+        <flow_priority/>
+        <internal_name>itnetwork_wifi</internal_name>
+        <label_cache>[{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to.sys_id","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"sys_user","column_name":"sys_id"},{"name":"9da255d3-8572-499b-b4c7-6353e0707fd3.status","label":"1 - SLA Percentage Timer➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Paused","value":"paused","order":0.0},{"label":"Completed","value":"completed","order":1.0},{"label":"Repair","value":"repair","order":2.0},{"label":"Skipped","value":"skipped","order":3.0},{"label":"Cancelled","value":"cancelled","order":4.0}],"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiTypeLabel":"Choice"}},{"name":"b469b3be-e287-41ed-8ca5-4b4e417b229e.table_name","label":"4 - Create Record➛Event Table","reference":"sysevent","reference_display":"Event","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"9da255d3-8572-499b-b4c7-6353e0707fd3.scheduled_end_date_time","label":"1 - SLA Percentage Timer➛Scheduled End Date/Time","reference_display":"Scheduled End Date/Time","type":"glide_date_time","base_type":"glide_date_time","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_date_time","uiTypeLabel":"Date/Time"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.status","label":"7 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Table","label":"7 - Look Up Record➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","filter_table_source":"v_cluster_transaction"}},{"name":"d558c410-d874-4f7c-b9da-a59cc3d9442c.scheduled_end_date_time","label":"2 - SLA Percentage Timer➛Scheduled End Date/Time","reference_display":"Scheduled End Date/Time","type":"glide_date_time","base_type":"glide_date_time","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_date_time","uiTypeLabel":"Date/Time"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.Record","label":"3 - Look Up Record➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.status","label":"4 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.error_message","label":"7 - Look Up Record➛Error Message","reference_display":"Error Message","type":"string","base_type":"string","attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"87687532-9e3d-4497-a88e-90f45bfb9adb"}},{"name":"d558c410-d874-4f7c-b9da-a59cc3d9442c.status","label":"2 - SLA Percentage Timer➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Paused","value":"paused","order":0.0},{"label":"Completed","value":"completed","order":1.0},{"label":"Repair","value":"repair","order":2.0},{"label":"Skipped","value":"skipped","order":3.0},{"label":"Cancelled","value":"cancelled","order":4.0}],"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiTypeLabel":"Choice"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.error_message","label":"3 - Look Up Record➛Error Message","reference_display":"Error Message","type":"string","base_type":"string","attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"87687532-9e3d-4497-a88e-90f45bfb9adb"}},{"name":"8dcd36f8-6e66-4e71-8c03-1253a41291dc.Record.business_percentage","label":"2.1➛Task SLA Record➛Business elapsed percentage","reference":"","reference_display":"Business elapsed percentage","type":"percent_complete","base_type":"percent_complete","parent_table_name":"task_sla","column_name":"business_percentage"},{"name":"SLA Task_1.task_sla_record.business_percentage","label":"Trigger➛Task SLA Record➛Business elapsed percentage","reference":"","reference_display":"Business elapsed percentage","type":"percent_complete","base_type":"percent_complete","parent_table_name":"task_sla","column_name":"business_percentage"},{"name":"a5b4e75b-fb57-4bd0-81f5-92b721393ebd.record","label":"4.3➛Event Record","reference":"sysevent","reference_display":"Event","type":"reference","base_type":"reference"},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Record.task.assigned_to","label":"4 - Look Up Record➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"SLA Task_1.task_sla_record","label":"Trigger - SLA Task➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","usedInstances":{"199e40e0-0429-4535-b722-eb6c84cde588":["record"],"0ad10712-9685-41ad-8f21-92dddfd61be6":["record"],"9c1f5467-c8a2-4cbe-91b8-2d335b45c36c":["record"]},"attributes":{}},{"name":"8dcd36f8-6e66-4e71-8c03-1253a41291dc.Record","label":"2.1➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference"},{"name":"d558c410-d874-4f7c-b9da-a59cc3d9442c.total_duration","label":"2 - SLA Percentage Timer➛Total Duration","reference_display":"Total Duration","type":"glide_duration","base_type":"glide_duration","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_duration","uiTypeLabel":"Duration"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.Table","label":"3 - Look Up Record➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","filter_table_source":"v_cluster_transaction"}},{"name":"3132448d-a5d7-48a3-acc7-34e5341f88eb.record","label":"2.3➛Event Record","reference":"sysevent","reference_display":"Event","type":"reference","base_type":"reference"},{"name":"SLA Task_1.task_sla_record.sys_id","label":"Trigger➛Task SLA Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"task_sla","column_name":"sys_id"},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Record.business_percentage","label":"4 - Look Up Record➛Task SLA Record➛Business elapsed percentage","reference":"","reference_display":"Business elapsed percentage","type":"percent_complete","base_type":"percent_complete","parent_table_name":"task_sla","column_name":"business_percentage"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to.manager.sys_id","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to➛Manager➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"sys_user","column_name":"sys_id"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to.manager","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to➛Manager","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"sys_user","column_name":"manager"},{"name":"SLA Task_1.task_sla_record.task.assigned_to","label":"Trigger➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task","label":"7 - Look Up Record➛Task SLA Record➛Task","reference":"task","reference_display":"Task","type":"reference","base_type":"reference","parent_table_name":"task_sla","column_name":"task"},{"name":"a5b4e75b-fb57-4bd0-81f5-92b721393ebd.table_name","label":"4.3➛Event Table","reference":"sysevent","reference_display":"Event","type":"table_name","base_type":"table_name"},{"name":"SLA Task_1.sla_flow_inputs","label":"Trigger➛sla_flow_inputs","type":"object","base_type":"object"},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record","label":"7 - Look Up Record➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"3132448d-a5d7-48a3-acc7-34e5341f88eb.table_name","label":"2.3➛Event Table","reference":"sysevent","reference_display":"Event","type":"table_name","base_type":"table_name"},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.Record.task.assigned_to","label":"3 - Look Up Record➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Table","label":"4 - Look Up Record➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","filter_table_source":"v_cluster_transaction"}},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.error_message","label":"4 - Look Up Record➛Error Message","reference_display":"Error Message","type":"string","base_type":"string","attributes":{"uiType":"string","uiTypeLabel":"String","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiUniqueId":"87687532-9e3d-4497-a88e-90f45bfb9adb"}},{"name":"e333b600-57da-4443-9ad7-51adc406f043.Record.task.assigned_to","label":"7 - Look Up Record➛Task SLA Record➛Task➛Assigned to","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"task","column_name":"assigned_to"},{"name":"9da255d3-8572-499b-b4c7-6353e0707fd3.total_duration","label":"1 - SLA Percentage Timer➛Total Duration","reference_display":"Total Duration","type":"glide_duration","base_type":"glide_duration","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"glide_duration","uiTypeLabel":"Duration"}},{"name":"b469b3be-e287-41ed-8ca5-4b4e417b229e.record","label":"4 - Create Record➛Event Record","reference":"sysevent","reference_display":"Event","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"f86c36ba-ff4d-4b25-a093-4cefb827f99e.status","label":"3 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"c9d13231-0089-4f10-91ea-2600908e0d7e.Record","label":"4 - Look Up Record➛Task SLA Record","reference":"task_sla","reference_display":"Task SLA","type":"reference","base_type":"reference","attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"d5627992-c177-483f-9192-efc15d3d928f.state","label":"6 - Wait For Condition➛State","reference_display":"State","type":"choice","base_type":"choice","choices":[{"label":"Complete","value":"0","order":0.0},{"label":"Timeout","value":"1","order":1.0}],"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"2e334039-7a20-4ead-9148-909988f1a7e4"}},{"name":"8dcd36f8-6e66-4e71-8c03-1253a41291dc.Table","label":"2.1➛Task SLA Table","reference":"task_sla","reference_display":"Task SLA","type":"table_name","base_type":"table_name"}]</label_cache>
+        <master>true</master>
+        <name>IT-network_wifi</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="IT-network_wifi">d44cc0ba47b8d350273a565a516d430c</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ff4c08ba47b8d350273a565a516d43f1</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:54</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_variable_value action="delete_multiple" query="document_key=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=ff4c08ba47b8d350273a565a516d43f1^sys_idNOT IN774c08ba47b8d350273a565a516d43f4"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>ff4c08ba47b8d350273a565a516d43f1</id>
+        <name>IT-network_wifi</name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>774c08ba47b8d350273a565a516d43f4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:36</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=774c08ba47b8d350273a565a516d43f4"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=ff4c08ba47b8d350273a565a516d43f1^sys_idNOT IN374c48ba47b8d350273a565a516d431b,bf4c08ba47b8d350273a565a516d43f6"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=reference</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>task_sla_record</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="Reference">reference</internal_type>
+        <label>task_sla_record</label>
+        <mandatory>true</mandatory>
+        <max_length>32</max_length>
+        <model display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</model>
+        <model_id>ff4c08ba47b8d350273a565a516d43f1</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_ff4c08ba47b8d350273a565a516d43f1</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference display_value="" name="task_sla">task_sla</reference>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>374c48ba47b8d350273a565a516d431b</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:54</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=374c48ba47b8d350273a565a516d431b"/>
+    <sys_complex_object action="INSERT_OR_UPDATE">
+        <label/>
+        <name>FD9590d9f628741750d926644fd2569375</name>
+        <namespace>FlowDesigner</namespace>
+        <scope_name>87c1422693c89b507b3a7c5efaba1008</scope_name>
+        <serialized_content>{"FlowDesigner:FD9590d9f628741750d926644fd2569375":{"duration":"String","duration.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"duration\",\"mandatory\":\"false\",\"order\":\"2\",\"max_length\":\"32\"}"},"relative_duration_works_on":"String","relative_duration_works_on.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"relative_duration_works_on\",\"mandatory\":\"false\",\"order\":\"4\",\"max_length\":\"32\"}"},"is_repair":"Boolean","is_repair.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"True/False\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"boolean\",\"choiceOption\":\"\",\"default_value\":\"false\",\"label\":\"is_repair\",\"mandatory\":\"false\",\"order\":\"5\",\"max_length\":\"32\"}"},"duration_type":"String","duration_type.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"duration_type\",\"mandatory\":\"false\",\"order\":\"3\",\"max_length\":\"32\"}"},"name":"String","name.$field_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"String\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"string\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"name\",\"mandatory\":\"false\",\"order\":\"1\",\"max_length\":\"32\"}"}},"FlowDesigner:FD9590d9f628741750d926644fd2569375.$type_facets":{"SimpleMapFacet":"{\"uiTypeLabel\":\"Object\",\"co_type_name\":\"FD9590d9f628741750d926644fd2569375\",\"read_only\":\"false\",\"hint\":\"\",\"uiType\":\"object\",\"choiceOption\":\"\",\"default_value\":\"\",\"label\":\"sla_flow_inputs\",\"mandatory\":\"false\",\"order\":\"100\",\"max_length\":\"4096\"}"}}</serialized_content>
+        <sys_class_name>sys_complex_object</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 11:05:54</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>9990d9f647741750273a565a516d4375</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:54</sys_updated_on>
+        <type>complex_object_schema</type>
+    </sys_complex_object>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>co_type_name=FD9590d9f628741750d926644fd2569375,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=object,uiTypeLabel=Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>sla_flow_inputs</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>sla_flow_inputs</label>
+        <mandatory>false</mandatory>
+        <max_length>4096</max_length>
+        <model display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</model>
+        <model_id>ff4c08ba47b8d350273a565a516d43f1</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_ff4c08ba47b8d350273a565a516d43f1</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>bf4c08ba47b8d350273a565a516d43f6</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:54</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=bf4c08ba47b8d350273a565a516d43f6"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=ff4c08ba47b8d350273a565a516d43f1^sys_idNOT IN7b4c48ba47b8d350273a565a516d4359"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <name>SLA Task</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:37</sys_created_on>
+        <sys_id>7b4c48ba47b8d350273a565a516d4359</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:37</sys_updated_on>
+        <trigger_definition display_value="SLA Task">f5ce00a873723300d70877186bf6a759</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/4uOBQApu0wNAgAAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>sla_task</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=ff4c08ba47b8d350273a565a516d43f1^sys_idNOT IN374c48ba47b8d350273a565a516d4351,7b4c48ba47b8d350273a565a516d434d,7b4c48ba47b8d350273a565a516d4355,bf4c48ba47b8d350273a565a516d4351,f34c48ba47b8d350273a565a516d4356,f74c48ba47b8d350273a565a516d4353,ff4c48ba47b8d350273a565a516d4356"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="SLA Percentage Timer">a1a50c4573873300d70877186bf6a762</action_type>
+        <action_type_parent display_value="SLA Percentage Timer">6f0ebf3c73833300d70877186bf6a729</action_type_parent>
+        <attributes/>
+        <comment>Completes when the SLA reached 75%</comment>
+        <compiled_snapshot>a1a50c4573873300d70877186bf6a762</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>374c48ba47b8d350273a565a516d4351</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:32:00</sys_updated_on>
+        <ui_id>d558c410-d874-4f7c-b9da-a59cc3d9442c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1abW/iOBD+K1U+IzYNL6H9Vi1CqsRtT6XaL6sqmjgO+GqcnO3Q5VD/+43z1hACS9XeHm3DF5TJ2J555nkmwebHxgKiWSSuhdIgCJ2t1XVgXVqj4Sh0hu6F2zMf26bO6MLpDUK7Hw7BDVyrYzHj51zAwCb9gdsbucYvcO2R656Phr7xG/bRT8CSomdMJaFCw5yibQU8MUZ3gBcBUzGH9feqjSwYDyQV1uWP+44Vg8RJNJXW5aZ269goOPiUo+uf1TCaQtPr2NiY0HSOC2aGaT76urRGMjDhnHcs+lNTEVCMIwSuaMdagghAR3JtXWqZoEFSCG4EX5ceC5wdZ7OM70/F/sEF+7bxCykmRmh2r7z0coQyczgGDTOcmehE5q5kETFCVQZJQENIuP5atWUON7GpdTZEg8+L0RFPluJbBoZVTlAUBC2JwiBobPI0kedphLNF9HhbRDlhIoUkv8kjAry8Aq0l8xNt4tlYCburo7xkwitYYZsVU5dd3CmnS4zBW0IcMzH3YhmtWLouprHszjledEMePWK8is1FN+N3FysC3Qnax6n5O0hmAPgDp8HBTx1LrdVXDko9w4D4e38nJokMlDx9L0PQDCGSxfoKF1jRPNOnzmsVBcFBLl8801aDevAUB09SgnSsyGqzmU2vzu7M/fNuze3paVdyLxbcEUEWgjNRnJlwboso94afS+9ZBtviu63Yc/k5h+WXW47RX8/Z1l8R3R4dFlm9Vz2GMwqSLCaMclPPLNE9Iq3WY8UUwzg9VGtoBqbT7ci1WqlQRksvFSQTcaJVY+U/vKqdw4KpPIwMLlW49qi65tak6l/6V4S9KZYPEgkpKWtNIDRMmQChGsHNukKdwdscQEVgJQ2gq2fe7vadBrQLI66Co80jQgrgUyYemlpVwsbZpDlbVbZu1jo8vh1NXo1Ke6rku4uAbphyWp/xP29Fr3gVeGWbyS3jnaq97fvAm+o0r6KkHMwdryin9xjJB+V9HmYfROAYlF7C/n7L/lNiP1P4bI2ByVeT/Q5/wXyZpE/53054P4o4BVFnfCWkXdZXM28AQzfN3JBrSezBRyN28cb2jtldNqu0mp+kndeT3oPFS5p276Nx+33TOv36JGzOc93O/CXc/cXGW8vd38HdAztFLXVb6p4IdT8uFdvNi5aSJ0rJ9jW1JefJkbPdEmtp225uWe3m1v/I0/vjTwTLfja9OjOHnGfXxZHg3rPCnAKR/xclusaAm8L45s/V4cC2P+X/V0qcjzsXLytAovRFyMvrOBmTwA/sgDg+cR3DBhuv/X7Qw+/+aHBuTucbDtJ363/qB+n3/wKrNoMPciYAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=374c48ba47b8d350273a565a516d4351"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="SLA Percentage Timer">a1a50c4573873300d70877186bf6a762</action_type>
+        <action_type_parent display_value="SLA Percentage Timer">6f0ebf3c73833300d70877186bf6a729</action_type_parent>
+        <attributes/>
+        <comment>Completes when the SLA reaches 50%</comment>
+        <compiled_snapshot>a1a50c4573873300d70877186bf6a762</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>7b4c48ba47b8d350273a565a516d434d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:36</sys_updated_on>
+        <ui_id>9da255d3-8572-499b-b4c7-6353e0707fd3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1abW/iOBD+K1U+IzYNL6H9Vi1CqsRtT6XaL6sqmjgO+GqcnO3Q5VD/+43z1hACS9XeHm3DF5TJ2J555nkmwebHxgKiWSSuhdIgCJ2t1XVgXVr94Sh0hu6F2zMf26bO6MLpDUK7Hw7BJSOrYzHj51zAwCb9gdsbucYvcO2R656Phr7xG/bRT8CSomdMJaFCw5yibQU8McaBjRcBUzGH9feqjSwYDyQV1uWP+44Vg8RJNJXW5aZ269goOPiUo+uf1TCaQtPr2NiY0HSOC2aGaT76urRGMjDhnHcs+lNTEVCMIwSuaMdagghAR3JtXWqZoEFSCG4EX5ceC5wdZ7OM70/F/sEF+7bxCykmRmh2r7z0coQyczgGDTOcmehE5q5kETFCVQZJQENIuP5atWUON7GpdTZEg8+L0RFPluJbBoZVTlAUBC2JwiBobPI0kedphLNF9HhbRDlhIoUkv8kjAry8Aq0l8xNt4tlYCburo7xkwitYYQiQueziTjldYgzeEuKYibkXy2jF0nUxjWV3zvGiG/LoEeNVbC66Gb+7WBHoTtA+Ts3fQTIDwB84DQ5+6lhqrb5yUOoZBsTf+zsxSWSg5Ol7GYJmCJEs1le4wIrmmT51XqsoCA5y+eKZthrUg6c4eJISpGNFVpvNbHp1dmfun3drbk9Pu5J7seCOCLIQnInizIRzW0S5N/xces8y2BbfbcWey885LL/ccoz+es62/oro9uiwyOq96jGcUZBkMWGUm3pmie4RabUeK6YYxumhWkMzMJ1uR67VSoUyWnqpIJmIE60aK//hVe0cFkzlYWRwqcK1R9U1tyZV/9K/IuxNsXyQSEhJWWsCoWHKBAjVCG7WFeoM3uYAKgIraQBdPfN2t+80oF0YcRUcbR4RUgCfMvHQ1KoSNs4mzdmqsnWz1uHx7WjyalTaUyXfXQR0w5TT+oz/eSt6xavAK9tMbhnvVO1t3wfeVKd5FSXlYO54RTm9x0g+KO/zMPsgAseg9BL291v2nxL7mcJnawxMvprsd/gL5sskfcr/dsL7UcQpiDrjKyHtsr6aeQMYumnmhlxLYg8+GrGLN7Z3zO6yWaXV/CTtvJ70Hixe0rR7H43b75vW6dcnYXOe63bmL+HuLzbeWu7+Du4e2ClqqdtS90So+3Gp2G5etJQ8UUq2r6ktOU+OnO2WWEvbdnPLaje3/kee3h9/Ilj2s+nVmTnkPLsujgT3nhXmFIj8vyjRNQbcFMY3f64OB7b9Kf+/UuJ83Ll4WQESpS9CXl7HyZgEfmAHxPGJ6xg22Hjt94MefvdHg3NzOt9wkL5b/1M/SL//F8bFjqdyJgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=7b4c48ba47b8d350273a565a516d434d"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Wait For Condition">89ce8a4187120010663ca1bb36cb0be3</action_type>
+        <action_type_parent display_value="Wait For Condition">8bb9a8160b10030085c083eb37673aec</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>89ce8a4187120010663ca1bb36cb0be3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <order>6</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>7b4c48ba47b8d350273a565a516d4355</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:49:57</sys_updated_on>
+        <ui_id>d5627992-c177-483f-9192-efc15d3d928f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2X227jNhCGXyXQtelSEiVRuQvsBA2QbgDb3V5sFwLFQ0yUlrw6ZNc18u4lJTqSD3GTxhskQHMTaDSk/vk5n0f6snYIrWSeXWdlRTLKp6vymjnnDgux8MIojnzzByH3cOz5gYBIhCTigTNwpMlDMeWYIBdHrgehC8PQp8RNUz+kKUw50nkZWXCdWXCaF0xf3xNVm8B6Pb25OJuR8q/EHVbmX6lI0qY9POhEJsulIqvPNl9H6FwqVvDMOf/ydeAsSaG3rnjhnK93bj1XmyIpVzp1shG3K7ZaLc01y2m94FmVyE3wxq4c2ztn12N9Ry8yctyBw39UPGNc6xBElXzgLEjGSJUXK+e8KmodKDhht5laPWbMZVa1dS7Ij1L+rR/seyZPcF0YtR48XibWnzYsxqQiU70zreri0a5cUl62ljAuSK2qUT/WJtwuTQe0SyqSqs3qXNWL7FNriPO4Qe846lKL4EtTp1HeliWm8/z7ZCPySmaNI7ZElVOiHq9IVRUyrSsjZ+3UcnbI7DZ82G4hlT7+pBGdlHldNCZNLke3k3Hyx8Vs9OvlJJlcTmeT69Hs0qzgijdbL8hyKbO7ZFnk97JRqOtdDO+UvhgKlX/XhZXyLhu2eAz10ZHhlY6Pm/BnUkjz0N/0NnqxUfl7Jr/VvIEHCeH6bhgC14U+QG4aghjzAEAeEBR4KAxCz3kYOOWqHClSlp3H+nCTb7WxqHXceps0x9OW2XSoWUwLuawutLx7bh19GLwa5+AoMqQjpCemQ3pD8T68BvMzzfvLIf53RRuIZ03vHlZoOd6L3fTXnn1qb1iKveMU20iHcdv/ByjG8ANRbMt6PcZbXm9TvOW2LJO2l63oZte3QtVzcYxR6gM/RQFAsRAAQ4wA4gTSwGMRcul/QPXnAXp8pomu/WmeMWkeVfYAnZMySXXH0jlnf9YQ+sw07T6uT+addAKLHryjvtxDJViC92I3hzawBPunmsMIwo/E8Kkm8ZbZ2whv2f0mqHKGwzSAGHCBMUB+hEHseh4IQ8JcF1Em4DudqpAdw0D0XpIrueB5XSVCkbsetnCf0M2v5MuAfIaSDZCXWfMjbRU9KdFimea54iTbnaq6D3+5skotk+iFU/UYlB8IyZON1c7pnZna9/pNgKSUYD0kCYh9ygEKUwqwoAL4PA2EH6Q4jeB7mp30ePPH+z3O6oI0x9+heILv0mfo2EA47gQ8Lc0i2BzqbvxmfyPLYfA/h6/icM/unQ/V7sbPgnGu143JqjRd0b6d7eDJXRIFqfn2JAB5sQtIjDwQhzziSODQJ/F7whO7R7EQ+wyU5vW0Vvy0eD5DxwbPaSfgaWkWz46QbTInvbhFMzwZmnjvvZUusr64Q6D2qvqQwIopJwWdX0muzHnaL9AnMO4fyzbB/YN5m3nqea7POAUu02+5yAs9gH0UgSjGKUS69VKfnxDYr/8AtfSCNv0VAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=7b4c48ba47b8d350273a565a516d4355"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>f08e1f89-5a6d-492a-afee-5c564fdb90e9</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>bf4c48ba47b8d350273a565a516d4351</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:32:00</sys_updated_on>
+        <ui_id>c9d13231-0089-4f10-91ea-2600908e0d7e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VYXW/iOhD9K1GeKTfhK9C3VSukSr1baendl92V5cROsdbYWdtplyL++x3HCUSQArlLJarLm2fG9pnxOWOHbysfJ4ZJcSe0wSKhs6W+I/61H+Jx2htFk6hvf0FAe+NJrz9Mg0E6whGJ/Y7PbByZBJN0MhmOoyCwcaNRP8FhHPdHSRzEeABxAi8oRBoccwrDZ8xzN9Y/keYYTITpjOPl19LzCB5vdv8JPMmccaKo8K+//ej4GVawlqHKv17tuE4Fw3FMebGHQ7MDziyzzRAVPme7r0/zPjuHVMRCCTo+/W2oIBQwpJhr2vEXWBBspFpuLIpi8iD41jBnwsCKvg3+rdkr7DsObFxKIauEOt9miMoiOXN6iw2eGZUnJldlaDKXLKHa1YPQFOfc3NRtLuAhs+ftpri03WzJ84X47MrhbxaozgQsuQYQNLOJWuRlGulsLl++VCinTBQ1KZ1cJphvRtgYxeLcWDwrn3K6gIXQAmcZE08oU/KZFZMBy6L7xGHQTbl8gU01exJdR9Qu1BV3p2C/LcxfsWI2i79hGZgMgBgHhiB3hFrmqijlM0p4rguHwkK7tfx1x9dLfcOx1tvMoeToV25xuzqUGSNXNDslUSwzn2CJZ1omt+78sZCGB7k72XI1kYIwu5WuqQnSQIx8z2EyWa1APJ5VEQq7lcyQogkQtusC1+t92f2XJVrq83iOlT5v6kk2JV4qdc9237RAqdTwbEodBMFH0ipsfnlSbS8+V4L3UmBIDrKTbImopTLIHUJNgvuKai2QEyBUAnmwlPbi5VuoSn2kjHLSdJNNrWPnJuv9P2+yi1QHACLInR4TnIniWQJAL042w4OcjcMdgha8rN1b1oZ1si8e7BnpvbaW0AlwKgnNYG/v0eFpgFjdMAXXdm+Xylgqp3825fR751HOapPmppANNa+esJYGVfyrjce78cDd2oRw3aTMVnuGbffsrfeV328l/TrZnOf2Dc6d+a37hpQ779k75jC13A854aMXRp6o2e5eRRFpXjD/2eQvGYeqgyrSu6R3c3jwmy+uvZtZihZw5CyD7wL3ktUIK4pSmQuCyi+CLQMtBVKmtCmD9zvUFwrCE54ERXtmTr0i2ttEt7z6j+dRncFd6lWJlLtpDxLxikS8TSLt0m7T7QZnfEefu9tNMePFacDHXlY7TqqUVG90vCMHeYARJ7bDE0GFZwX15/2ySQKNffMI1g/xz8EF9bSE4njQw6OoH4ZBEAYkCsZRFI5HsY0bpFtxI6RFAv0bIKXAMcCFKk5VBAn2G5dr4m071AmoKu7eSmH/R+hFxrOwgBheBes48LITxVJyisVOK3qEm+mvaYm/JPrw4trRh/gDLmePu5V2psZav9dLJWf/CPYrp4VAxjTojUOSXI2jMLoapGR0NSF4eIUn8TDqE5oM0nM+Pn78C7IOzHr/FgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=bf4c48ba47b8d350273a565a516d4351"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>f34c48ba47b8d350273a565a516d4356</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:49:57</sys_updated_on>
+        <ui_id>e333b600-57da-4443-9ad7-51adc406f043</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VYXW/iOhD9K1GeKTfhK6Rvq1ZIlXq30tK7L7sry4mdYq2xs7bTLkX89zuOE0CQArlLJarLm2fG9pnxOWOHb0sfp4ZJcSe0wSKl04W+I/61H9Jx1htFcdS3vyCgvXHc6w+zYJCNcERjv+MzG0fiIM7ieDiOgsDGjUb9FIdJ0h+lSZDgAcQJPKcQaXDCKQyfMS/cWP9EmmMwEaZzjhdfK88jeLzp/SfwpDPGiaLCv/72o+PnWMFahir/ernjOhUMxwnl5R4OzQ44s8jXQ1T6nO1+e5r32TmkIhZK0PHpb0MFoYAhw1zTjj/HgmAj1WJtURSTB8E3hhkTBlb0bfBvzV5h33Fg4zIKWaXU+dZDVBXJmbNbbPDUqCI1hapC05lkKdWuHoRmuODmZtvmAh5ye95uikvbzZa8mIvPrhz+eoH6TMBSaABBc5uoRV6lkU1n8uVLjXLCRFmTysllivl6hI1RLCmMxbP0KadzWAjNcZ4z8YRyJZ9ZORmwzLtPHAbdjMsX2FSzJ9F1RO1CXXF3Avbb0vwVK2az+BuWgckAiHFgCHJHqGWhylI+o5QXunQoLLRby191fL3QNxxrvckcSo5+FRa3q0OVMXJFs1NSxXLzCZZ4plVyq84fC2l4kLvxhqupFITZrfSWmiANxMj3AiaT5RLE41kVobBbywwpmgJhuy5wtdqX3X9ZoqU+j+dY6/NmO8mmxCul7tnumxaolBqeTamDIPhIWoXNL0+q7cXnSvBeCgzJQXaSDRG1VAa5Q9iS4L6iWgvkBAi1QB4spb1k8RaqSh8Zo5w03WQT69i5yXr/z5vsItUBgAhyp8cEZ6J8lgDQi5PN8CBnk3CHoCUvt+4ta8M63RcP9oz0XltL6AQ4tYSmsLf36PA0QKxvmJJru7dLbayU0z+bcvq98yhnuU5zXciGmtdPWEuDOv7VxuPdeODu1oRw1aTMVnuGbffsrfaV328l/W2yOc/tG5w781v3DSl33rN3zGBqtR9ywkcvjDxRs9m9jiLSvGD+s8lfMQ7VB1Wmd0nv5vDgN1+y9W5mGZrDkbMcvgvcS1YjrCjKZCEIqr4INgy0FMiY0qYK3u9QXygIT3gSFO2ZGfXKaG8d3fLqP55HfQZ3mVcnUu2mPUjEKxPx1om0S7tNtxuc8R197m43wYyXpwEfe/nWcVKlpHqj4x05yAOMOLEdnggqPCuoP++XTRJo7JtHsH6Ifw4uqKelFCeDHh5F/TAMgjAgUTCOonA8SmzcINuIGyEtUujfACkDjgEuVHOqJkiw37hcE2/boU5AVXP3Vgr7P0IvMp6FBcTwaljHgVedKJGSUyx2WtEj3Ex/TSr8FdGHF9eOPsQfcAV73K20MzXW+r1eKgX7R7BfBS0FMqZBbxyS9GochdHVICOjq5jg4RWOk2HUJzQdZOd8fPz4F1HgzPT/FgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=f34c48ba47b8d350273a565a516d4356"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Fire Event">80a30edeff30311077a95dac793bf19b</action_type>
+        <action_type_parent display_value="Fire Event">15e10e5eff30311077a95dac793bf11e</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>80a30edeff30311077a95dac793bf19b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>f08e1f89-5a6d-492a-afee-5c564fdb90e9</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>f74c48ba47b8d350273a565a516d4353</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:32:00</sys_updated_on>
+        <ui_id>199e40e0-0429-4535-b722-eb6c84cde588</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2XXW/bNhSG/4qga8uQKOrLd0G9DAWydqiz3hSFQJFHMTdacinKiWfkv4/Uhy3bsxMXboChu0mgwyPy5XvOgyN/2dic2RM7psR3gUGe+67veW4UkSRghEaJn+VeAvbILsgCdCasoFBp8zCyV0TUJuhmAQMvznDEYs/3XBT5JAgDEnghw34W6lTGq6Ug68/dG08pQsiPkZ+SZSlEmbrjSpDxI5EFLx7GtK5U2RxB51wwCYU9+fJ1ZC+J1CcrkPZkc7D02nsIkoHQqb+Yi5y4l1ovTUxCDnp/2ofuulc/DeKlZEaNN7LhSUHBQMvIiahgZC9IwYgq5dqeKFnrgATCPhZivc2Ycy1hYk+h4hKYNVtXChZWo8xSc6Ksal7WglkZWLnJsM2mTxX/W6vz0WggcGJX66q9g4QHXhmLButpZ39/b+tTkySJ4mWhE/MpUWSmVVJVS7Nb43zJKVStu9pSUgv1bhhrEz4umz2aVxTJxCkttBT1ovjQum1vd+wbQkfqSuuEpTHR2NJ5lM/m5ePW8VteNH53i6KkRAxSgUg6v+Ug2GFJiVKSZ7Uy4jd2ze+PS9wG/63IIGBh9lqQ5VK3Z7qU5Yo3OvS1FuMHoR/GuSgftf6KPxRjQo0pY11+Mr7V8WkT/kwkNw79prdpPKn5HwX/VsP7Ri64PrAodyKCsYNxkDlZhn2HukGSEBeh3EP288iY+06QqtpZqS+RfquNEa2xnYVpWxbzCpV8qW60qBV0bj2POvSpew4ZgneISKC62wfYbzazuxvrnlR/pd5YmX+a4bRNe34+hv5inF+hTWzL1Yk7FNuxzEpaNzXk7IDmabdivZ/ueEbX4PlX0xetMKvM/gSqrFyWC402WNBC3gBzhuoTEF8f2e8htHXhAkBPQLhfm30M96vzJiDmHtWTC/kO8iPq4ITGToxB/9E4IpzEFNHwO0BsnX6JxrMDjES7Bu9bp4ex5+8YOwOopUm9HL+XxfT43XdqDsR18DWPw+F6N3zN+tAudOj559HrIjv22i7cEhS7/yGCLp9xJxDac3ifoD2P3wSgBGGch3HsZIgwB8ch1pPMjZ3Iwy7S/YT8wP8Bk4zFZ9s127WnbvyFN2DnCqPqFYf3rPzeb2V5x5I6YvS3mS7PAS2zPtiRgi8kZX9K3RRrqzGg/dSUUJViBZWlSotY2/MHXLk/JVlbJ/ap2tbiTYgKAzdxXZQ7LIzBwV6OHOIlsaN/Q2UeCylGYfIjiMJnmzrfb190ZaJePvyYKHQs6RKigv+J+kmIynGIfRpFDtY9pj/yYj2jIggcP2B5hFlEw9i7IlFf/wFL8XF/ahEAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=f74c48ba47b8d350273a565a516d4353"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Fire Event">80a30edeff30311077a95dac793bf19b</action_type>
+        <action_type_parent display_value="Fire Event">15e10e5eff30311077a95dac793bf11e</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>80a30edeff30311077a95dac793bf19b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <generation_source/>
+        <order>8</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>ff4c48ba47b8d350273a565a516d4356</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:49:57</sys_updated_on>
+        <ui_id>0ad10712-9685-41ad-8f21-92dddfd61be6</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2X227bOBCGX0XQtWVIFHXKXdA0iwLZdhFne1MUAkUOY+7SkktRbrxG3r2kDj4mTrxwAyy6Nwk44uHnP/NlmC8rVzD3wqU+CX1gwHnoh0HgJwnJIkZokoUFDwh2R25JZmBmKqCVYma8ILKxgdVqcnPp3JH67zwYa/urliTvpj0+molM1HNJlp/7+SZCp0IyBaV78eXryJ0TZbbWoNyL1d6n12qTpABppt4O4vbF6uXcjllFmxmUOhdD8KZfedV/cT5cmS9mkZWDRi48aCgZGB2cyBpG7oyUjOhKLd0LrRoTUEDYp1Iu1zOmotR2R6iFAub8JgWDTphTFX8B1Q5X1czRU3BgYY/UpJDg2q0favGP0Rkiuy0H4wPtLVsP897OLsyviCYTI4TqRq3drQSFunPQ2EYaqd9tx7oJn+ZaVGW3pFPQra5kMys/dv656w22stfURgTMrS32op0LfDKtvt8OIq9F2RrYOyIrSuR6RLRWomi0lbNyG3H3VG668NPZAQntxBmZz0V5n89VtRDteUb9bHxvDR9zWX03MmtxX44JtVcdm7yR8bWJX7Xhz0QJe+/fzTZmsT3zz1J8a+CDrToeUBIFKPRQmFAPZzT1UgzmR1FghLOUIhq7jyO3XtbvJKnrjWMmVfm3xl648693Km/N7py266gSc31plC2gt+Zx1NOY0mMVn8GmwNsCytvBhsiCFARwynCC/CCMfJSEJIojc52YYbPDIZMPOUIoTFGYk3klZZX7YwNx4PtcqFqfTOwr9A/EvrcXeOY+PbQbEnaRvd2K98AG5wB2sqw1zJz3HZtTop16WjWSOQU43M44hqoph+4OCu5Frdu6eordbvfbdpIiLYlnp/kpLSfj3Xt0At98AkTR6bUAyfZT+gz72yneJX87yW/CPYAfAku4lxCMPYyjwjPEhx71oywjPkI8QP+C+5eQZ+nRJldsEDHwzYIt2s/QYV9x+MDrH8NWTnAoqQfWVLRJzx6tkyHYo4qPo9pHnmP1slw6rQEdoArqSi6gdnTlEGd9/prS1Pf9/1BLPZ25Z7haO7EL1ToXb0JUHPmZ7yPusTgFDwcceSTIUs90nCJgMcUozn4CUfRoEyLJpnyH99dA1PCIPSTLvnId89w9/Q37spiBsLtezZ64nq12uN0gb7aXOR+7Dz1j4YmMdf1xi5pfkZkdh3e52fH4TdjJEMY8TlOvQIR5OI2x6UZ+6iUB9pGpJxRG4c/oRvhoufLdP/3ozN3o5cMPuxE6lHRKN4r+70a/SDfiOMYhTRIPmxoz/9elhqgEIi+MGE8wS2icBmck6usPunbs82IRAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=ff4c48ba47b8d350273a565a516d4356"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=ff4c08ba47b8d350273a565a516d43f1^sys_idNOT IN7f4c48ba47b8d350273a565a516d434b,f74c48ba47b8d350273a565a516d434a"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">a9fd210f47d81310273a565a516d4348</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>9</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>7f4c48ba47b8d350273a565a516d434b</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:54</sys_updated_on>
+        <ui_id>f06d035d-c651-4c1f-9522-ac3c15641c8d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VTU/cMBD9K6nP2cjZJEvhhkBIlaBIgLi0KJrYzq6FY6exA2xX+987jpNlVahaRA899LZ+8/Xm7cxkQ0zv2t7ZG3NsrVxqcvTlLiZSewx/b4iGRpAjwozm0kmjywGIyQOo3htCmODRjYmkjbisa9EJ7SJnogvQsBRdZOpozw2DubStgvXte3KwlVQcvQLjFjrk5URHjjY/mSTHEjWFOj1kKcvmi2xO6fxjnlaLrErnPAMBGSZUUAmFridTq9H5gMS/1MCtW49b10m9HN/nY5brCTQd96xSGhPx5ITmAvnUoKyISQOagzPdeod0AvilVs/ASmqH6Yh3frLyOxacF4V3HDRiIhh3z3LUNsD1KThAKj1zfTe6spWRTNggDhc19Mqd7GPB4bL1rYYQB5Waoo3qG/05KEJ2Caa/EpHeIgnR+k499bGP+nplHq8mlmdSD6qMRmUYqN0LHGpX9c7z2RChRIOJygbaFhUt2848yCEYuTTJUuEjqZV5xKJ+PhJgnniCwkJyhvjpAN9CJ30XF5gGgwPNCqxk5TDtmA5lEmQbE7u2JwqsfW4S1S2/9Z5iaHlsrgz6+BDWydYdY+UHMfaxjV8uz97ebDYiy7JqQemsOOAwy/M8mx0CP5gVKXCW00VN8yy5EgwHKHFg7xMY5790JmnCWiTItZR8u/3wtac04+/MOmV7uaL/Ot23XYNDKOoipcXr1yBfvHYNXrkDbzwB89+cAD9/f3gBKKX/T8C7T4C0ZVjcsbeh+F+8AHd+3UPNndZMWqR247FP01fWG9Y4XJLtQ4+mu/dNPWPbH3LT+IivBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">a1fd210f47d81310273a565a516d4331</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="IT-network_wifi">ff4c08ba47b8d350273a565a516d43f1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>f74c48ba47b8d350273a565a516d434a</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:54</sys_updated_on>
+        <ui_id>f08e1f89-5a6d-492a-afee-5c564fdb90e9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0PPjvFnmuStpBQG3Qpr6ctWzLUkN2Ky5FlS0izkv+/KdpzQZmyle9ybdaR7dc7RPXhHtLONs+ZeXxojnhRZfH0MiFAew+8dUVBzsiBUKyas0KrogICsQTq/gZ9MmEbC9uGI0JWQrOVDtwZarLG8JYvdiy3BsKCKoIrnNKZpMk2TKEpmWVxO0zJOWAocUmwooeQSjy4PND7cdEjwW35223jc2Faop2F9M3S5O4C6ZZ5VHAWEP1uuGEc+FUjDA1KDYmB1ux2RlgO7VfIIrISyveAano34iRcmee4PVhwl0sGNcVkMTvVwdQUWkIqj1rWjcVpQbnpzGK/ASbs8xfoDt42X2pdYKOWhWktXq8+9I2RscPIwziAJ3nilnvqgo7pb6c2XA8troTpXhk2pKchxBRa9K531fHaES15jo6KGpkFHi6bVa9EVI5c6fJK4CCupN3ipn64QqCceorEQXiN+1cEP0Aqv4hO2weKeZglG0KKbRGyHNnGyD4jZmqUEY44i0d3ih/MUe8mDuKL3x5fQVjT2Em9e80HHPng92CczvduxPJ/RLI4mbHaRTbLqgk7KOYMJ5HNKUzbPsoSGxoJ1Zr//5qIoZSi4kTjl7HUi3t3vbXmaQ17lcZSfz1M2PZenM0l6Y4iSP4TIv+BfZiiKov8heneIhCn60R+0dZf/www9+sD0d45eU2GQ2r3HPh7+IX5ji8Ml6Cm00e13L+qI7X8B8rV/qo0GAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>sla_flow_inputs</element>
+        <help/>
+        <hint/>
+        <label>sla_flow_inputs</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ff4c08ba47b8d350273a565a516d43f1</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>7b4c48ba47b8d350273a565a516d4316</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:36</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>task_sla_record</element>
+        <help/>
+        <hint/>
+        <label>task_sla_record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_ff4c08ba47b8d350273a565a516d43f1</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:36</sys_created_on>
+        <sys_id>bb4c48ba47b8d350273a565a516d4322</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 06:07:36</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_ff4c08ba47b8d350273a565a516d43f1"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>d44cc0ba47b8d350273a565a516d430c</sys_id>
+        <latest_snapshot>ff4c08ba47b8d350273a565a516d43f1</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch7-09-17-2026_10-06-2026_0905.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=d44cc0ba47b8d350273a565a516d430c^sys_idNOT IN805c48ba47b8d350273a565a516d43da"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.RunAlways</binding_strategy>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"805c48ba47b8d350273a565a516d43da","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <plan_id>d44cc0ba47b8d350273a565a516d430c</plan_id>
+        <snapshot>dac0d53a47741750273a565a516d430a</snapshot>
+        <sys_created_by>fateh.meena</sys_created_by>
+        <sys_created_on>2026-11-30 06:07:37</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>805c48ba47b8d350273a565a516d43da</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>fateh.meena</sys_updated_by>
+        <sys_updated_on>2026-11-30 11:05:55</sys_updated_on>
+        <trigger display_value="sla_task">885c48ba47b8d350273a565a516d43cc</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=d44cc0ba47b8d350273a565a516d430c"/>
+</record_update>
