@@ -28,6 +28,7 @@ If you find yourself unable to import your repository due to the presence of fil
    * Customer Service Base Entities
    * Asset Management
    * System (apps/system_user)
+   * Service Management Basics
    * External User Self-Registration
    * Grievances Case Management
    * Change Request
