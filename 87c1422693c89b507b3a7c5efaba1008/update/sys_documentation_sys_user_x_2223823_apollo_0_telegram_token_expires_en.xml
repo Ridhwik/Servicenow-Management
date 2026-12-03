@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="x_2223823_apollo_0_telegram_token_expires" label="Telegram Token Expires" language="en" table="sys_user">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>x_2223823_apollo_0_telegram_token_expires</element>
+            <help/>
+            <hint/>
+            <label>Telegram Token Expires</label>
+            <language>en</language>
+            <name>sys_user</name>
+            <plural>Telegram Token Expires</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>jenish.jain</sys_created_by>
+            <sys_created_on>2026-12-01 11:47:55</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Telegram Token Expires</sys_name>
+            <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+            <sys_update_name>sys_documentation_sys_user_x_2223823_apollo_0_telegram_token_expires_en</sys_update_name>
+            <sys_updated_by>jenish.jain</sys_updated_by>
+            <sys_updated_on>2026-12-01 11:47:55</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

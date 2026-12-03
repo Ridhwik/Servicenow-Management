@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2223823_apollo_0.TelegramNotificationHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Reusable server-side helper for sending Telegram Bot notifications to linked ServiceNow users and Apollo Patients.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>TelegramNotificationHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var TelegramNotificationHelper = Class.create();
+TelegramNotificationHelper.prototype = {
+
+    initialize: function() {
+        this.SCOPE = 'x_2223823_apollo_0';
+        this.REST_MESSAGE = 'x_2223823_apollo_0.Telegram Bot API';
+        this.REST_METHOD = 'sendMessage';
+        this.PROP_BOT_TOKEN = 'x_2223823_apollo_0.telegram.bot_token';
+        this.PROP_BOT_USERNAME = 'x_2223823_apollo_0.telegram.bot_username';
+        this.FIELD_CHAT_ID = 'x_2223823_apollo_0_telegram_chat_id';
+        this.PATIENT_TABLE = 'x_2223823_apollo_0_patient';
+        this.MAX_MESSAGE_LENGTH = 4096;
+    },
+
+    /**
+     * Send a Telegram message to a sys_user who has linked their Telegram account.
+     *
+     * @param {string|GlideRecord} userId - sys_user sys_id (or GlideRecord/GlideElement).
+     * @param {string} message - Plain text or formatted message (max 4096 chars).
+     * @param {Object} [options] - Optional { parse_mode: 'HTML'|'MarkdownV2', disable_web_page_preview: Boolean }.
+     * @returns {Object} { success: Boolean, skipped: Boolean, status_code: Number, message_id: Number|null, message: String }
+     */
+    sendToUser: function(userId, message, options) {
+        var resolvedUserId = this._extractSysId(userId);
+        if (!resolvedUserId) {
+            return { success: false, skipped: false, message: 'Valid sys_user sys_id is required.' };
+        }
+
+        var userGr = new GlideRecord('sys_user');
+        if (!userGr.get(resolvedUserId)) {
+            return { success: false, skipped: false, message: 'User not found: ' + resolvedUserId };
+        }
+
+        if (!userGr.active) {
+            return { success: false, skipped: true, message: 'Target user is inactive.' };
+        }
+
+        var chatId = (userGr.getValue(this.FIELD_CHAT_ID) || '').trim();
+        if (!chatId) {
+            return { success: false, skipped: true, message: 'User has not linked a Telegram account.' };
+        }
+
+        return this.sendMessage(chatId, message, options);
+    },
+
+    /**
+     * Send a Telegram message to an Apollo Patient (x_2223823_apollo_0_patient) via their linked sys_user.
+     *
+     * @param {string|GlideRecord} patientId - x_2223823_apollo_0_patient sys_id (or GlideRecord/GlideElement).
+     * @param {string} message - Plain text or formatted message (max 4096 chars).
+     * @param {Object} [options] - Optional { parse_mode: 'HTML'|'MarkdownV2', disable_web_page_preview: Boolean }.
+     * @returns {Object} { success: Boolean, skipped: Boolean, status_code: Number, message_id: Number|null, message: String }
+     */
+    sendToPatient: function(patientId, message, options) {
+        var resolvedPatientId = this._extractSysId(patientId);
+        if (!resolvedPatientId) {
+            return { success: false, skipped: false, message: 'Valid patient sys_id is required.' };
+        }
+
+        var patientGr = new GlideRecord(this.PATIENT_TABLE);
+        if (!patientGr.get(resolvedPatientId)) {
+            return { success: false, skipped: false, message: 'Patient record not found: ' + resolvedPatientId };
+        }
+
+        var userId = patientGr.getValue('user');
+        if (!userId) {
+            return { success: false, skipped: true, message: 'Patient record has no linked sys_user.' };
+        }
+
+        return this.sendToUser(userId, message, options);
+    },
+
+    /**
+     * Check whether a sys_user has a linked Telegram chat_id.
+     *
+     * @param {string|GlideRecord} userId
+     * @returns {boolean}
+     */
+    isUserLinked: function(userId) {
+        var resolvedUserId = this._extractSysId(userId);
+        if (!resolvedUserId) {
+            return false;
+        }
+        var userGr = new GlideRecord('sys_user');
+        if (!userGr.get(resolvedUserId)) {
+            return false;
+        }
+        return Boolean((userGr.getValue(this.FIELD_CHAT_ID) || '').trim());
+    },
+
+    /**
+     * Check whether an Apollo Patient has a linked Telegram chat_id.
+     *
+     * @param {string|GlideRecord} patientId
+     * @returns {boolean}
+     */
+    isPatientLinked: function(patientId) {
+        var resolvedPatientId = this._extractSysId(patientId);
+        if (!resolvedPatientId) {
+            return false;
+        }
+        var patientGr = new GlideRecord(this.PATIENT_TABLE);
+        if (!patientGr.get(resolvedPatientId)) {
+            return false;
+        }
+        return this.isUserLinked(patientGr.getValue('user'));
+    },
+
+    /**
+     * Send a message directly to a Telegram chat_id via Outbound REST Message.
+     * Note: Prefer sendToUser() or sendToPatient() in application logic.
+     *
+     * @param {string|number} chatId - Telegram chat ID.
+     * @param {string} message - Message body (1..4096 chars).
+     * @param {Object} [options] - Optional { parse_mode: 'HTML'|'MarkdownV2', disable_web_page_preview: Boolean }.
+     * @returns {Object} { success: Boolean, skipped: Boolean, status_code: Number, message_id: Number|null, message: String }
+     */
+    sendMessage: function(chatId, message, options) {
+        try {
+            var cleanChatId = (chatId === null || chatId === undefined) ? '' : String(chatId).trim();
+            if (!cleanChatId) {
+                return { success: false, skipped: false, status_code: 0, message_id: null, message: 'Telegram chat_id is required.' };
+            }
+
+            var cleanMessage = (message === null || message === undefined) ? '' : String(message);
+            if (!cleanMessage || !cleanMessage.trim()) {
+                return { success: false, skipped: false, status_code: 0, message_id: null, message: 'Notification message cannot be empty.' };
+            }
+
+            if (cleanMessage.length > this.MAX_MESSAGE_LENGTH) {
+                return {
+                    success: false,
+                    skipped: false,
+                    status_code: 0,
+                    message_id: null,
+                    message: 'Message exceeds Telegram ' + this.MAX_MESSAGE_LENGTH + '-character limit.'
+                };
+            }
+
+            var botToken = (gs.getProperty(this.PROP_BOT_TOKEN, '') || '').trim();
+            if (!botToken) {
+                gs.warn('[TelegramNotificationHelper] Telegram bot token property is not configured.');
+                return {
+                    success: false,
+                    skipped: false,
+                    status_code: 0,
+                    message_id: null,
+                    message: 'Telegram bot token is not configured.'
+                };
+            }
+
+            var payload = {
+                chat_id: cleanChatId,
+                text: cleanMessage
+            };
+
+            if (options && typeof options === 'object') {
+                if (options.parse_mode) {
+                    payload.parse_mode = String(options.parse_mode);
+                }
+                if (typeof options.disable_web_page_preview === 'boolean') {
+                    payload.disable_web_page_preview = options.disable_web_page_preview;
+                }
+            }
+
+            var rm = new sn_ws.RESTMessageV2(this.REST_MESSAGE, this.REST_METHOD);
+            rm.setStringParameterNoEscape('bot_token', botToken);
+            rm.setRequestHeader('Content-Type', 'application/json');
+            rm.setRequestHeader('Accept', 'application/json');
+            rm.setRequestBody(JSON.stringify(payload));
+
+            var response = rm.execute();
+            var statusCode = response.getStatusCode();
+            var responseBody = response.getBody();
+
+            if (response.haveError() && !responseBody) {
+                var transportErr = response.getErrorMessage() || 'Unknown REST transport error';
+                gs.error('[TelegramNotificationHelper] REST transport error (status ' + statusCode + '): ' + transportErr);
+                return {
+                    success: false,
+                    skipped: false,
+                    status_code: statusCode,
+                    message_id: null,
+                    message: 'Telegram API connection failed: ' + transportErr
+                };
+            }
+
+            var parsed = null;
+            if (responseBody) {
+                try {
+                    parsed = JSON.parse(responseBody);
+                } catch (parseEx) {
+                    parsed = null;
+                }
+            }
+
+            if (statusCode >= 200 && statusCode < 300 && parsed && parsed.ok === true) {
+                var msgId = (parsed.result && parsed.result.message_id) ? parsed.result.message_id : null;
+                return {
+                    success: true,
+                    skipped: false,
+                    status_code: statusCode,
+                    message_id: msgId,
+                    message: 'Telegram notification sent successfully.'
+                };
+            }
+
+            var apiErr = (parsed && parsed.description) ? parsed.description : ('HTTP ' + statusCode);
+            gs.error('[TelegramNotificationHelper] Telegram API error (status ' + statusCode + '): ' + apiErr);
+            return {
+                success: false,
+                skipped: false,
+                status_code: statusCode,
+                message_id: null,
+                message: apiErr
+            };
+        } catch (ex) {
+            gs.error('[TelegramNotificationHelper] Exception in sendMessage: ' + ex.message);
+            return {
+                success: false,
+                skipped: false,
+                status_code: 0,
+                message_id: null,
+                message: 'Exception: ' + ex.message
+            };
+        }
+    },
+
+    _extractSysId: function(value) {
+        if (!value) {
+            return '';
+        }
+        if (typeof value === 'object' && typeof value.getUniqueValue === 'function') {
+            return String(value.getUniqueValue() || '').trim();
+        }
+        return String(value).trim();
+    },
+
+    type: 'TelegramNotificationHelper'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-01 11:52:20</sys_created_on>
+        <sys_id>57c4664747b0d750273a565a516d4358</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>TelegramNotificationHelper</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_include_57c4664747b0d750273a565a516d4358</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-01 11:52:20</sys_updated_on>
+    </sys_script_include>
+</record_update>
