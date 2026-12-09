@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_2223823_apollo_0.CaseHospitalHelper</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Shared helper for receptionist_cashier hospital auto-population and case hospital/patient reference validation.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CaseHospitalHelper</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CaseHospitalHelper = Class.create();
+CaseHospitalHelper.prototype = {
+    initialize: function() {
+        this.REF_TABLES = [
+            { field: 'admission', table: 'x_2223823_apollo_0_admissions', label: 'Admission' },
+            { field: 'appointment', table: 'x_2223823_apollo_0_appointment', label: 'Appointment' },
+            { field: 'invoice', table: 'x_2223823_apollo_0_invoice', label: 'Invoice' },
+            { field: 'lab_test_result', table: 'x_2223823_apollo_0_lab_test_result', label: 'Lab Test Result' }
+        ];
+    },
+
+    /**
+     * Returns { sys_id, name } of the active receptionist_cashier staff member's hospital,
+     * or null for admins, corporate executives, non-staff, or other staff roles.
+     */
+    getReceptionistHospital: function(userId) {
+        if (!userId) {
+            return null;
+        }
+        if (gs.hasRole('admin') || gs.hasRole('x_2223823_apollo_0.corporate_executive')) {
+            return null;
+        }
+
+        var staffGr = new GlideRecord('x_2223823_apollo_0_staff');
+        staffGr.addQuery('user', userId);
+        staffGr.addQuery('active', true);
+        staffGr.addQuery('staff_role', 'receptionist_cashier');
+        staffGr.setLimit(1);
+        staffGr.query();
+        if (!staffGr.next()) {
+            return null;
+        }
+
+        var hospId = String(staffGr.getValue('hospital') || '');
+        if (!hospId) {
+            return null;
+        }
+
+        return {
+            sys_id: hospId,
+            name: String(staffGr.hospital.getDisplayValue() || '')
+        };
+    },
+
+    /**
+     * Validates that:
+     * 1. If userId is an active receptionist_cashier, uHospital matches their staff hospital.
+     * 2. Each populated reference in refs belongs to both uHospital and uPatient.
+     * Returns an array of error messages (empty when valid).
+     */
+    validateCaseHospitalAndRefs: function(uHospital, uPatient, userId, refs) {
+        var errors = [];
+        var hospitalId = uHospital ? String(uHospital) : '';
+        var patientId = uPatient ? String(uPatient) : '';
+
+        var staffHosp = this.getReceptionistHospital(userId);
+        if (staffHosp && hospitalId !== staffHosp.sys_id) {
+            errors.push('Selected Hospital must match your assigned staff hospital (' + (staffHosp.name || staffHosp.sys_id) + ').');
+        }
+
+        if (!refs) {
+            return errors;
+        }
+
+        for (var i = 0; i < this.REF_TABLES.length; i++) {
+            var cfg = this.REF_TABLES[i];
+            var refId = refs[cfg.field] ? String(refs[cfg.field]) : '';
+            if (!refId) {
+                continue;
+            }
+
+            var rec = new GlideRecord(cfg.table);
+            if (!rec.get(refId)) {
+                errors.push(cfg.label + ' record could not be found.');
+                continue;
+            }
+
+            var recHosp = String(rec.getValue('hospital') || '');
+            var recPat = String(rec.getValue('patient') || '');
+
+            if (!hospitalId || recHosp !== hospitalId) {
+                errors.push(cfg.label + ' does not belong to the selected Hospital.');
+            }
+            if (staffHosp && recHosp !== staffHosp.sys_id) {
+                errors.push(cfg.label + ' does not belong to your assigned staff hospital.');
+            }
+            if (!patientId || recPat !== patientId) {
+                errors.push(cfg.label + ' does not belong to the selected Patient.');
+            }
+        }
+
+        return errors;
+    },
+
+    type: 'CaseHospitalHelper'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-04 11:44:39</sys_created_on>
+        <sys_id>40dfbd8847c1df50273a565a516d432f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CaseHospitalHelper</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_include_40dfbd8847c1df50273a565a516d432f</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-04 11:44:39</sys_updated_on>
+    </sys_script_include>
+</record_update>
