@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables>//=Apollo Hospitals Theme Variables
+//==Text color
+$text-primary: #2d3748;
+$text-secondary: #4a5568;
+$text-tertiary: #718096;
+$text-white: #ffffff;
+
+//==Backgrounds
+$background-primary: #ffffff;
+$background-secondary: #f7fafc;
+$background-tertiary: #eaf1f4;
+$border-tertiary-actionable: #2b7a8a;
+
+//==Borders
+$border-primary: #cbd5e0;
+$border-secondary: #cbd5e0;
+$border-tertiary: #e2e8f0;
+
+//==Colors for selected
+$select-primary: #005f73;
+$select-primary-lighter: #eaf1f4;
+$select-primary-darker: #014d5a;
+
+//==Primary color
+$brand-primary-darkest: #014d5a;
+$brand-primary-darker: #014d5a;
+$brand-primary-lighter: #0a9396;
+$brand-primary-lightest: #eaf1f4;
+
+$btn-secondary-color-hover: $brand-primary-darker !default;
+
+//==Brand Darker colors
+$brand-danger-darker: #B31B2C!default;
+$brand-warning-darker: #8A7500!default;
+$brand-moderate-darker: #6245CC!default;
+$brand-low-darker: #585961!default;
+$brand-success-darker: #306700!default;
+$brand-info-darker: #005F9D!default;
+
+//==Spacing
+$sp-space--3xs: 1px;
+$sp-space--xxs: 2px;
+$sp-space--xs: 4px;
+$sp-space--sm: 8px;
+$sp-space--md: 12px;
+$sp-space--lg: 16px;
+$sp-space--xl: 24px;
+$sp-space--xxl: 32px;
+$sp-space--3xl: 40px;
+
+//==Box shadow
+$sp-panel-box-shadow: 0 4px 16px rgba(0, 77, 90, 0.08);
+
+//==Subnav background-color
+$sp-nav-subnav: $sp-navbar-divider-color;
+$navbar-default-link-hover-color: #eaf1f4;
+
+// Define NavBar
+$sp-navbar-height: 60px;
+$sp-navbar-divider-color: #f7fafc !default;
+$sp-navbar-inverse-bg: $navbar-inverse-bg !default;
+$navbar-inverse-bg: #ffffff !default;
+$navbar-inverse-link-hover-color: #014d5a !default;
+$sp-logo-margin-x: 6px !default;
+$sp-logo-margin-y: 0px !default;
+$sp-logo-max-height: 44px;
+$sp-logo-max-width: 200px;
+$sp-tagline-color: $text-color !default;
+$container-min-height: 420px;
+
+// Define Body
+$body-bg: $background-secondary!default;
+$sp-body-bg: $background-secondary;
+$table-hover: #eaf1f4;
+
+$text-color: $text-primary!default;
+$text-muted: $text-tertiary!default;
+
+//## Gray and brand colors
+$gray-base: #000000;
+$gray-darker: #10171A;
+$gray-dark: #2d3748;
+$gray: #4a5568;
+$gray-light: #718096;
+$gray-lighter: #f7fafc;
+
+$brand-primary: #005f73!default;
+$brand-danger: #E52239!default;
+$brand-warning: #e09f3e!default;
+$brand-moderate: #7B56FF!default;
+$brand-low: #757681!default;
+$brand-success: #3E8600!default;
+$brand-info: #0a9396!default;
+
+$primary: $brand-primary;
+$warning: $brand-warning;
+$success: $brand-success;
+$info: $brand-info;
+$danger: $brand-danger;
+$error: $danger;
+
+$color-darkest: #10171A;
+$color-darker: #2d3748;
+$color-dark: #4a5568;
+$color-disabled: #97A2A6;
+$color-light: #cbd5e0;
+$color-lighter: #e2e8f0;
+$color-lightest: #ffffff;
+$color-accent: #e09f3e;
+$color-accent-light: #e9b86b;
+$color-accent-lightest: #fdf6e9;
+
+$border: $border-tertiary;
+$panel-primary: $border;
+
+$overdue: $brand-danger;
+$due-today: $brand-warning;
+$due-later: $brand-success;
+$complete: $brand-low;
+$in-progress: $brand-success;
+
+$color-blue-lightest: #eaf1f4;
+$color-blue-light: #89B7FD;
+$color-blue-dark: #005f73;
+$color-grey: #B8BCBC;
+$color-green-dark: #014d5a;
+
+$progress-bar: $brand-primary;
+
+$preview-outline: #005f73;
+$preview-outline-text-color: #ffffff;
+
+////Bootstrap variable
+$link-color: #005f73;
+$link-hover-color: #014d5a;
+
+//== Typography
+$font-family-sans-serif: "Lato", Arial, sans-serif;
+
+$font-size-base: 16px;
+$font-size-3xl: ceil(($font-size-base * 2.25));
+$font-size-xxl: ceil(($font-size-base * 1.875));
+$font-size-xl: ceil(($font-size-base * 1.5));
+$font-size-2xl: ceil(($font-size-base * 1.375));
+$font-size-large: ceil(($font-size-base * 1.25));
+$font-size-md: $font-size-base;
+$font-size-small: ceil(($font-size-base * 0.875));
+$font-size-sm: ceil(($font-size-base * 0.938));
+$font-size-xs: ceil(($font-size-base * 0.75));
+
+$font-size-h1-3x: ceil(($font-size-base * 2.812));
+$font-size-h1: ceil(($font-size-base * 2));
+$font-size-h2: ceil(($font-size-base * 1.5));
+$font-size-h3: ceil(($font-size-base * 1.25));
+$font-size-h4: ceil(($font-size-base * 1.125));
+$font-size-h5: $font-size-base;
+$font-size-h6: ceil(($font-size-base * 0.875));
+
+$line-height-base: 1.4;
+$line-height-small: 1.1;
+
+$headings-font-family: "Lato", Arial, sans-serif;
+$headings-font-weight: 600;
+$headings-line-height: 1.1;
+
+$font-weight-small: 500;
+
+//== Components
+$padding-base-vertical: 6px;
+$padding-base-horizontal: $sp-space--lg;
+$padding-large-vertical: $sp-space--sm;
+$padding-large-horizontal: $sp-space--xl;
+$padding-small-vertical: $sp-space--xs;
+$padding-small-horizontal: $sp-space--md;
+$padding-xs-vertical: $sp-space--xs;
+$padding-xs-horizontal: $sp-space--sm;
+
+$border-radius-base: 6px;
+$border-radius-large: 12px;
+$border-radius-small: 4px;
+
+$sp-page-padding-top: 10px;
+$sp-page-padding-bottom: 10px;
+$sp-page-padding-left: 10px;
+$sp-page-padding-right: 10px;
+
+//== Global color for active items
+$component-active-color: $text-white;
+$component-active-bg: $select-primary;
+
+//== Tables
+$table-cell-padding: $sp-space--sm;
+$table-condensed-cell-padding: $sp-space--xs;
+$table-bg: transparent;
+$table-bg-accent: $background-secondary;
+$table-bg-hover: $background-tertiary;
+$table-border-color: $border-tertiary;
+
+//== Buttons
+$btn-font-weight: 600;
+$btn-default-color: $brand-primary;
+$btn-default-bg: $background-primary;
+$btn-default-border: $brand-primary;
+
+$btn-primary-color: $text-white;
+$btn-primary-bg: $brand-primary;
+$btn-primary-border: $brand-primary;
+
+$btn-success-color: $text-white;
+$btn-success-bg: #3E8600;
+$btn-success-border: $btn-success-bg;
+
+$btn-info-color: $text-white;
+$btn-info-bg: #0a9396;
+$btn-info-border: $btn-info-bg;
+
+$btn-warning-color: #10171A;
+$btn-warning-bg: #e09f3e;
+$btn-warning-border: $btn-warning-bg;
+
+$btn-danger-color: $text-white;
+$btn-danger-bg: #E52239;
+$btn-danger-border: $btn-danger-bg;
+
+$btn-link-disabled-color: $text-muted;
+
+//TinyMCE tox buttons
+$tox-secondary-bg: $background-primary;
+$tox-secondary-hover-bg: #eaf1f4;
+$tox-primary-bg: $brand-primary;
+$tox-primary-hover-bg: $brand-primary-darker;
+
+$btn-border-radius-base: $border-radius-base;
+$btn-border-radius-large: $border-radius-base;
+$btn-border-radius-small: $border-radius-base;
+
+//== Forms
+$input-bg: $background-primary;
+$input-bg-disabled: $background-secondary;
+$input-color: $text-primary;
+$input-border: $border-primary;
+$input-border-focus: #0a9396;
+$input-color-placeholder: $text-tertiary;
+
+$form-group-margin-bottom: $sp-space--lg;
+$label-margin-bottom: $sp-space--xs;
+$legend-color: $text-secondary;
+$legend-border-color: $border-tertiary;
+$input-group-addon-bg: $background-secondary;
+$input-group-addon-border-color: $input-border;
+
+//== Dropdowns
+$dropdown-bg: $background-primary;
+$dropdown-border: $border-tertiary;
+$dropdown-fallback-border: $border-tertiary;
+$dropdown-divider-bg: $dropdown-border;
+$dropdown-link-color: $text-primary;
+$dropdown-link-hover-color: $brand-primary;
+$dropdown-link-hover-bg: $background-tertiary;
+$dropdown-link-active-color: $component-active-color;
+$dropdown-link-active-bg: $component-active-bg;
+$dropdown-link-disabled-color: $text-muted;
+$dropdown-header-color: $text-muted;
+
+//== Grid system
+$grid-gutter-width: 32px;
+
+//== Navbar
+$navbar-height: $sp-navbar-height;
+$navbar-inverse-color: $text-tertiary !default;
+$navbar-inverse-bg: #ffffff !default;
+$navbar-inverse-border: #ffffff !default;
+$navbar-inverse-link-color: #005f73 !default;
+$navbar-inverse-link-hover-color: #014d5a !default;
+$navbar-inverse-link-hover-bg: #eaf1f4 !default;
+$navbar-inverse-link-active-color: $navbar-inverse-link-hover-color !default;
+$navbar-inverse-link-active-bg: #eaf1f4;
+$navbar-inverse-link-disabled-color: #cbd5e0;
+$navbar-inverse-link-disabled-bg: transparent;
+$navbar-inverse-brand-color: $navbar-inverse-link-color;
+$navbar-inverse-brand-hover-color: $navbar-inverse-link-hover-color;
+$navbar-inverse-brand-hover-bg: transparent;
+
+//== Navs
+$nav-link-padding: $sp-space--sm $sp-space--lg;
+$nav-link-hover-bg: $background-tertiary;
+$nav-disabled-link-color: $text-muted;
+$nav-disabled-link-hover-color: $text-muted;
+
+//== Tabs
+$nav-tabs-border-color: $border-tertiary;
+$nav-tabs-link-hover-border-color: transparent;
+$nav-tabs-active-link-hover-bg: $select-primary;
+$nav-tabs-active-link-hover-color: $text-white;
+$nav-tabs-active-link-hover-border-color: $select-primary;
+$nav-tabs-justified-link-border-color: transparent;
+$nav-tabs-justified-active-link-border-color: $select-primary;
+
+//== Pills
+$nav-pills-border-radius: $border-radius-base !default;
+$nav-pills-active-link-hover-bg: $select-primary;
+$nav-pills-active-link-hover-color: $text-white;
+
+//== Pagination
+$pagination-color: $link-color;
+$pagination-bg: $background-primary;
+$pagination-border: $border-tertiary;
+$pagination-hover-color: $link-hover-color;
+$pagination-hover-bg: $background-tertiary;
+$pagination-hover-border: $border-secondary;
+$pagination-active-color: $text-white;
+$pagination-active-bg: $brand-primary;
+$pagination-active-border: $brand-primary;
+$pagination-disabled-color: $text-muted;
+$pagination-disabled-bg: $background-primary;
+$pagination-disabled-border: $border-tertiary;
+
+//== Pager
+$pager-border-radius: $sp-space--lg;
+
+//== Form states and alerts
+$state-success-text: $text-primary;
+$state-success-bg: #C7DCB5;
+$state-success-border: $brand-success;
+$state-info-text: $text-primary;
+$state-info-bg: #eaf1f4;
+$state-info-border: $brand-info;
+$state-warning-text: $text-primary;
+$state-warning-bg: #fdf6e9;
+$state-warning-border: $brand-warning;
+$state-danger-text: #10171A;
+$state-danger-bg: #F9C8CE;
+$state-danger-border: $brand-danger;
+
+//== Popovers
+$popover-bg: $background-primary;
+$popover-border-color: #e2e8f0;
+$popover-fallback-border-color: $border-tertiary;
+$popover-title-bg: $background-secondary;
+
+//== Labels
+$label-default-bg: #e2e8f0;
+$label-primary-bg: #eaf1f4;
+$label-success-bg: $state-success-bg;
+$label-info-bg: $state-info-bg;
+$label-warning-bg: $state-warning-bg;
+$label-danger-bg: $state-danger-bg;
+$label-color: $text-primary;
+$label-link-hover-color: $text-primary;
+
+//== Modals
+$modal-inner-padding: $sp-space--lg;
+$modal-title-padding: $sp-space--lg;
+$modal-content-bg: $background-primary;
+$modal-content-border-color: $border-tertiary;
+$modal-content-fallback-border-color: $border-tertiary;
+$modal-backdrop-bg: $gray-base;
+$modal-backdrop-opacity: .5 !default;
+$modal-header-border-color: $border-tertiary;
+$modal-footer-border-color: $modal-header-border-color !default;
+
+//== Alerts
+$alert-padding: $sp-space--lg;
+$alert-success-bg: $state-success-bg;
+$alert-success-text: $state-success-text;
+$alert-success-border: $state-success-border;
+$alert-info-bg: $state-info-bg;
+$alert-info-text: $state-info-text;
+$alert-info-border: $state-info-border;
+$alert-warning-bg: $state-warning-bg;
+$alert-warning-text: $state-warning-text;
+$alert-warning-border: $state-warning-border;
+$alert-danger-bg: $state-danger-bg;
+$alert-danger-text: $state-danger-text;
+$alert-danger-border: $state-danger-border;
+
+//== Progress bars
+$progress-bg: $background-tertiary;
+$progress-bar-color: $text-white;
+
+//== List group
+$list-group-bg: $background-primary;
+$list-group-border: $border-tertiary;
+$list-group-hover-bg: $background-secondary;
+$list-group-active-color: $component-active-color;
+$list-group-active-bg: $component-active-bg;
+$list-group-active-border: $list-group-active-bg;
+$list-group-active-text-color: $list-group-active-color;
+$list-group-disabled-color: $text-tertiary;
+$list-group-disabled-bg: $background-secondary;
+$list-group-disabled-text-color: $list-group-disabled-color;
+$list-group-link-color: $text-primary;
+$list-group-link-hover-color: $list-group-link-color;
+$list-group-link-heading-color: $text-primary;
+
+//== Panels
+$panel-bg: $background-primary!default;
+$panel-body-padding: 0 $sp-space--xl $sp-space--xl $sp-space--xl;
+$panel-heading-padding: $sp-space--xl;
+$panel-border-radius: $border-radius-large;
+$panel-inner-border: $border-tertiary;
+$panel-footer-bg: $background-secondary;
+$panel-default-text: $text-primary;
+$panel-default-border: $border-tertiary;
+$panel-default-heading-bg: $background-primary;
+$panel-primary-text: $text-white;
+
+//== Thumbnails
+$thumbnail-padding: $sp-space--xs;
+$thumbnail-border: $border;
+$thumbnail-caption-padding: $sp-space--sm;
+
+//== Wells
+$well-bg: $body-bg;
+$well-border: $border;
+
+//== Badges
+$badge-color: $text-white;
+$badge-link-hover-color: $text-white;
+$badge-bg: $brand-primary;
+$badge-active-color: $link-color;
+$badge-active-bg: $background-primary;
+
+//== Breadcrumbs
+$breadcrumb-padding-vertical: $sp-space--sm;
+$breadcrumb-padding-horizontal: $sp-space--lg;
+$breadcrumb-bg: $body-bg;
+$breadcrumb-color: $text-tertiary;
+$breadcrumb-active-color: $text-primary;
+
+//== Carousel
+$carousel-indicator-active-bg: $brand-primary;
+
+//== Code
+$code-color: #B31B2C;
+$code-bg: $background-tertiary;
+$kbd-color: $text-white;
+$kbd-bg: $gray-dark;
+$pre-bg: $background-secondary;
+$pre-color: $gray-dark;
+$pre-border-color: $border-tertiary;
+
+//== Type
+$abbr-border-color: $border-tertiary;
+$headings-small-color: $text-muted;
+$blockquote-small-color: $text-muted;
+$blockquote-border-color: $border-tertiary;
+$page-header-border-color: $border-tertiary;
+$hr-border: $border-tertiary;
+$sp-b-border-color: $border;
+$sc-field-error-color: $text-secondary;
+
+//== Star colors
+$fav-star-color: #e09f3e;
+$fav-star-color-off: #ffffff;
+$fav-star-outline-color: #C28C00;
+$fav-star-outline: -1px 0 $fav-star-outline-color, 0 1px $fav-star-outline-color, 1px 0 $fav-star-outline-color, 0 -1px $fav-star-outline-color;
+
+//==AI Search
+$now-sp-font-family-sans-serif: "Lato", Arial, sans-serif;
+$now-sp-tabs--selected--color: $select-primary;
+$now-sp-tabs--color--hover: $select-primary;
+$now-sp-tabs--border-color: $sp-b-border-color;
+$now-sp-tabs--selected--background-color: $select-primary;
+
+//==Chat
+$sp-agent-chat-bg: $brand-primary;
+
+//==Standard ticket flex item
+$flex-paperclip-margin-left: 15px;
+$line-separator-color: #e2e8f0;
+$rp-default-bg: $background-primary;
+$label-success-background: #C7DCB5;
+$alert-info-message-bg: #eaf1f4;
+$alert-info-message-border: #0a9396;
+$form-label-bg-color: #eaf1f4;
+$kb-tile-border: $border-tertiary;
+$form-textbox-button-height: 36px;
+$secondary-button-hover-border-color: #005f73;
+$secondary-button-active-border-color: #014d5a;
+$navbar-secondary-color: $text-tertiary;
+
+//NASS variables
+$now-sp-nass-base-shadow-color: #014d5a;
+$now-sp-nass-bg-color: transparent;
+$now-sp-nass-overlay-area-color: transparent;
+$now-sp-nass-color-alert-moderate-3: #7B56FF;
+$now-sp-nass-color-text-primary-actionable: #FFFFFF;
+$now-sp-nass-color-primary-0: #eaf1f4;
+$now-sp-nass-color-primary-2: #005f73;
+$now-sp-nass-color-alert-info-2: #0a9396;
+$now-sp-nass-color-text-tertiary: #4a5568;
+$now-sp-nass-color-neutral-10: #4a5568;
+$now-sp-nass-color-background-secondary-actionable: #2d3748;
+$sp-loading-color: #005f73;
+$sc-reqd-focus-outline-offset: 0px !default;
+$sc-reqd-focus-outline: 0px solid $brand-primary !default;
+$filter-group-and-color: #005f73;
+$filter-group-or-color: #e09f3e;
+</css_variables>
+        <footer display_value="Portal Next Experience Footer">5cf9e3234305ce107b228dc226b8f2a2</footer>
+        <footer_fixed>false</footer_fixed>
+        <header display_value="Portal Coral Header">45306dec93131210aa3886075489187d</header>
+        <icon/>
+        <logo/>
+        <logo_alt_text/>
+        <matching_now_experience_theme/>
+        <name>Apollo Hospital Theme</name>
+        <navbar_fixed>true</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-09 08:43:56</sys_created_on>
+        <sys_id>a96687a147411f90273a565a516d439c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Apollo Hospital Theme</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sp_theme_a96687a147411f90273a565a516d439c</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:13:57</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+    <sys_translated_text action="delete_multiple" query="documentkey=a96687a147411f90273a565a516d439c"/>
+</record_update>
