@@ -1,0 +1,1291 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($scope, $document) {
+    var c = this;
+
+    c.sections = [
+        { id: 'appointment', label: 'Appointment', dataKey: 'appointments' },
+        { id: 'admissions', label: 'Admissions', dataKey: 'admissions' },
+        { id: 'invoices', label: 'Invoices', dataKey: 'invoices' }
+    ];
+
+    var SECTION_META = {
+        appointment: {
+            title: 'Appointment',
+            subtitle: 'Click any appointment to view details',
+            searchPlaceholder: 'Search doctor, hospital, number...'
+        },
+        admissions: {
+            title: 'Admissions',
+            subtitle: 'Click any admission record to view details',
+            searchPlaceholder: 'Search number, doctor, hospital, room...'
+        },
+        invoices: {
+            title: 'Invoices',
+            subtitle: 'Click any invoice to view billing details',
+            searchPlaceholder: 'Search invoice number, hospital, status...'
+        }
+    };
+
+    var FILTER_OPTIONS = {
+        appointment: [
+            { key: 'all', label: 'All' },
+            { key: 'upcoming', label: 'Active / Upcoming' },
+            { key: 'completed', label: 'Completed' },
+            { key: 'cancelled', label: 'Cancelled' }
+        ],
+        admissions: [
+            { key: 'all', label: 'All' },
+            { key: 'active', label: 'Active' },
+            { key: 'discharged', label: 'Discharged' },
+            { key: 'cancelled', label: 'Cancelled' }
+        ],
+        invoices: [
+            { key: 'all', label: 'All' },
+            { key: 'unpaid', label: 'Pending / Unpaid' },
+            { key: 'paid', label: 'Paid' },
+            { key: 'closed', label: 'Refunded / Cancelled' }
+        ]
+    };
+
+    c.selectedSection = 'appointment';
+    c.statusFilter = 'all';
+    c.searchText = '';
+    c.loading = false;
+    c.modalOpen = false;
+    c.modalType = '';
+    c.selectedItem = null;
+
+    c.getSectionMeta = function() {
+        return SECTION_META[c.selectedSection] || SECTION_META.appointment;
+    };
+
+    c.getSectionCount = function(sec) {
+        var list = (c.data && c.data[sec.dataKey]) ? c.data[sec.dataKey] : [];
+        return list.length;
+    };
+
+    c.selectSection = function(sectionId) {
+        if (c.selectedSection === sectionId) return;
+        c.selectedSection = sectionId;
+        c.statusFilter = 'all';
+        c.searchText = '';
+    };
+
+    c.getFilterOptions = function() {
+        return FILTER_OPTIONS[c.selectedSection] || FILTER_OPTIONS.appointment;
+    };
+
+    c.setStatusFilter = function(filterKey) {
+        c.statusFilter = filterKey;
+    };
+
+    c._getActiveList = function() {
+        if (!c.data) return [];
+        if (c.selectedSection === 'admissions') return c.data.admissions || [];
+        if (c.selectedSection === 'invoices') return c.data.invoices || [];
+        return c.data.appointments || [];
+    };
+
+    c._matchesCategory = function(item, filterKey, sectionId) {
+        if (!item) return false;
+        if (filterKey === 'all') return true;
+        var st = String(item.status || '').toLowerCase();
+
+        if (sectionId === 'admissions') {
+            if (filterKey === 'discharged') return st === '5';
+            if (filterKey === 'cancelled') return st === '6';
+            if (filterKey === 'active') return (st !== '5' && st !== '6');
+            return true;
+        }
+
+        if (sectionId === 'invoices') {
+            if (filterKey === 'unpaid') return (st === 'issued' || st === 'partially_paid');
+            if (filterKey === 'paid') return st === 'paid';
+            if (filterKey === 'closed') return (st === 'refunded' || st === 'cancelled');
+            return true;
+        }
+
+        if (filterKey === 'completed') return st === '6';
+        if (filterKey === 'cancelled') return (st === '7' || st === '8' || st === '9');
+        if (filterKey === 'upcoming') {
+            return (st !== '6' && st !== '7' && st !== '8' && st !== '9');
+        }
+        return true;
+    };
+
+    c.getCategoryCount = function(filterKey) {
+        var list = c._getActiveList();
+        if (filterKey === 'all') return list.length;
+        var count = 0;
+        for (var i = 0; i < list.length; i++) {
+            if (c._matchesCategory(list[i], filterKey, c.selectedSection)) {
+                count++;
+            }
+        }
+        return count;
+    };
+
+    c._getSearchHaystack = function(item, sectionId) {
+        if (sectionId === 'admissions') {
+            return [
+                item.number,
+                item.hospital_name,
+                item.admitting_doctor,
+                item.admission_type_label,
+                item.room_bed_display,
+                item.admission_date_display,
+                item.status_label
+            ].join(' ').toLowerCase();
+        }
+        if (sectionId === 'invoices') {
+            return [
+                item.number,
+                item.hospital_name,
+                item.patient_type_label,
+                item.total_amount,
+                item.paid_amount,
+                item.total_balance,
+                item.status_label,
+                item.created_display
+            ].join(' ').toLowerCase();
+        }
+        return [
+            item.number,
+            item.doctor_name,
+            item.hospital_name,
+            item.appointment_type_label,
+            item.mode_label,
+            item.status_label,
+            item.start_display
+        ].join(' ').toLowerCase();
+    };
+
+    c.getFilteredItems = function() {
+        var list = c._getActiveList();
+        var query = String(c.searchText || '').toLowerCase().trim();
+        var result = [];
+
+        for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            if (!c._matchesCategory(item, c.statusFilter, c.selectedSection)) {
+                continue;
+            }
+            if (query && c._getSearchHaystack(item, c.selectedSection).indexOf(query) === -1) {
+                continue;
+            }
+            result.push(item);
+        }
+        return result;
+    };
+
+    c.getModalTitlePrefix = function() {
+        if (c.modalType === 'admissions') return 'Admission ';
+        if (c.modalType === 'invoices') return 'Invoice ';
+        return 'Appointment ';
+    };
+
+    c.openDetails = function(item, type) {
+        if (!item) return;
+        c.selectedItem = item;
+        c.modalType = type || c.selectedSection;
+        c.modalOpen = true;
+    };
+
+    c.onRowKeyDown = function($event, item, type) {
+        if ($event.which === 13 || $event.which === 32) {
+            $event.preventDefault();
+            c.openDetails(item, type);
+        }
+    };
+
+    c.closeDetails = function() {
+        c.modalOpen = false;
+        c.modalType = '';
+        c.selectedItem = null;
+    };
+
+    c.refresh = function() {
+        if (c.loading) return;
+        c.loading = true;
+        c.server.get({ action: 'refresh' }).then(function(response) {
+            if (response && response.data) {
+                c.data.appointments = response.data.appointments || [];
+                c.data.admissions = response.data.admissions || [];
+                c.data.invoices = response.data.invoices || [];
+                c.data.hasPatientProfile = response.data.hasPatientProfile;
+                c.data.isLoggedIn = response.data.isLoggedIn;
+            }
+            c.loading = false;
+        }, function() {
+            c.loading = false;
+        });
+    };
+
+    c.statusBadgeClass = function(status, sectionId) {
+        var st = String(status || '').toLowerCase();
+        if (sectionId === 'admissions') {
+            if (st === '3' || st === '4') return 'badge-confirmed';
+            if (st === '5') return 'badge-completed';
+            if (st === '6') return 'badge-cancelled';
+            if (st === '1' || st === '2') return 'badge-pending';
+            return 'badge-default';
+        }
+        if (sectionId === 'invoices') {
+            if (st === 'paid') return 'badge-confirmed';
+            if (st === 'refunded') return 'badge-completed';
+            if (st === 'cancelled') return 'badge-cancelled';
+            if (st === 'issued' || st === 'partially_paid') return 'badge-pending';
+            return 'badge-default';
+        }
+        if (st === '3' || st === '4' || st === '5') return 'badge-confirmed';
+        if (st === '6') return 'badge-completed';
+        if (st === '7' || st === '8') return 'badge-cancelled';
+        if (st === '11' || st === '10') return 'badge-pending';
+        return 'badge-default';
+    };
+
+    function onKeyDown(e) {
+        if (e.key === 'Escape' && c.modalOpen) {
+            $scope.$apply(function() {
+                c.closeDetails();
+            });
+        }
+    }
+
+    $document.on('keydown', onKeyDown);
+    $scope.$on('$destroy', function() {
+        $document.off('keydown', onKeyDown);
+    });
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.apollo-mylists-wrap {
+  padding: 18px 0 44px 0;
+}
+
+.apollo-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.apollo-breadcrumb a {
+  color: #0f5c6e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.apollo-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.apollo-sidebar-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.apollo-sidebar-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f5c6e;
+  margin: 0;
+}
+
+.apollo-sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.apollo-sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.apollo-sidebar-item:hover {
+  background-color: #f8fafc;
+  color: #0f5c6e;
+}
+
+.apollo-sidebar-item.active {
+  background-color: #eef7f8;
+  color: #0f5c6e;
+  font-weight: 600;
+  border-left-color: #0f5c6e;
+}
+
+.apollo-count-pill {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.apollo-sidebar-item.active .apollo-count-pill {
+  background: #0f5c6e;
+  color: #ffffff;
+}
+
+.apollo-main-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  padding: 22px 24px;
+}
+
+.apollo-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.apollo-list-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.apollo-list-sub {
+  margin: 2px 0 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.apollo-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.apollo-search-input {
+  min-width: 220px;
+  height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.apollo-search-input:focus {
+  outline: none;
+  border-color: #0f5c6e;
+  box-shadow: 0 0 0 2px rgba(15, 92, 110, 0.14);
+}
+
+.apollo-refresh-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f5c6e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apollo-refresh-btn:hover {
+  background: #f0f9fa;
+  border-color: #0f5c6e;
+}
+
+.apollo-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.apollo-filter-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apollo-filter-pill:hover {
+  border-color: #0f5c6e;
+  color: #0f5c6e;
+}
+
+.apollo-filter-pill.active {
+  background: #0f5c6e;
+  border-color: #0f5c6e;
+  color: #ffffff;
+}
+
+.apollo-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.apollo-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 13px;
+}
+
+.apollo-table thead th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.apollo-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.apollo-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.apollo-table tbody tr:hover,
+.apollo-table tbody tr:focus {
+  background-color: #f0f9fa;
+  outline: none;
+}
+
+.apollo-table tbody td {
+  padding: 12px 14px;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.apt-number-link {
+  color: #0f5c6e;
+  font-weight: 600;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-confirmed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-completed {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.badge-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-default {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.apollo-empty-box {
+  padding: 32px 18px;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 14px;
+}
+
+.apollo-alert-warn {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Modal */
+.apollo-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 16px;
+}
+
+.apollo-modal-dialog {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.24);
+}
+
+.apollo-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.apollo-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.apollo-modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.apollo-modal-close {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.apollo-modal-close:hover {
+  color: #0f172a;
+}
+
+.apollo-modal-body {
+  padding: 20px 22px;
+}
+
+.apollo-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .apollo-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.apollo-detail-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.apollo-detail-full {
+  grid-column: 1 / -1;
+}
+
+.apollo-detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.apollo-detail-value {
+  font-size: 14px;
+  color: #0f172a;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.apollo-meet-btn {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #0f5c6e;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.apollo-meet-btn:hover {
+  background: #0b4755;
+  text-decoration: none;
+}
+
+.apollo-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.apollo-btn-secondary {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.apollo-btn-secondary:hover {
+  background: #f1f5f9;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Patient-facing My Lists widget in Apollo-Hospitals scope displaying logged-in patient appointments, admissions, and non-draft invoices with essential details.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>apollo-my-lists</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Apollo My Lists</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>snc_external,snc_internal</roles>
+        <script><![CDATA[(function() {
+    data.isLoggedIn = gs.isLoggedIn();
+    data.hasPatientProfile = false;
+    data.appointments = [];
+    data.admissions = [];
+    data.invoices = [];
+
+    if (!data.isLoggedIn) {
+        return;
+    }
+
+    var patGr = new GlideRecord('x_2223823_apollo_0_patient');
+    patGr.addQuery('user', gs.getUserID());
+    patGr.addQuery('active', true);
+    patGr.setLimit(1);
+    patGr.query();
+
+    if (!patGr.next()) {
+        return;
+    }
+
+    data.hasPatientProfile = true;
+    var patId = patGr.getUniqueValue();
+
+    // 1. Fetch Patient Appointments
+    var aptGr = new GlideRecord('x_2223823_apollo_0_appointment');
+    aptGr.addQuery('patient', patId);
+    aptGr.orderByDesc('start_time');
+    aptGr.query();
+
+    while (aptGr.next()) {
+        data.appointments.push({
+            number: aptGr.getValue('number') || '-',
+            doctor_name: aptGr.getDisplayValue('doctor') || '-',
+            hospital_name: aptGr.getDisplayValue('hospital') || '-',
+            appointment_type_label: aptGr.getDisplayValue('appointment_type') || '-',
+            mode: String(aptGr.getValue('mode') || ''),
+            mode_label: aptGr.getDisplayValue('mode') || '-',
+            start_display: aptGr.getDisplayValue('start_time') || '-',
+            end_display: aptGr.getDisplayValue('end_time') || '',
+            duration_minutes: aptGr.getValue('duration_minutes') || '',
+            status: String(aptGr.getValue('status') || ''),
+            status_label: aptGr.getDisplayValue('status') || '-',
+            reason: aptGr.getValue('reason') || '',
+            meeting_link: aptGr.getValue('meeting_link') || '',
+            invoice_number: aptGr.getDisplayValue('invoice') || '',
+            refund_status: String(aptGr.getValue('refund_status') || ''),
+            refund_status_label: aptGr.getDisplayValue('refund_status') || '',
+            checked_in_at: aptGr.getDisplayValue('checked_in_at') || '',
+            cancellation_reason: aptGr.getValue('cancellation_reason') || '',
+            cancelled_by_label: aptGr.getDisplayValue('cancelled_by') || ''
+        });
+    }
+
+    // 2. Fetch Patient Admissions
+    var admGr = new GlideRecord('x_2223823_apollo_0_admissions');
+    admGr.addQuery('patient', patId);
+    admGr.orderByDesc('admission_date');
+    admGr.query();
+
+    while (admGr.next()) {
+        var roomName = admGr.getDisplayValue('room') || '';
+        var bedName = admGr.getDisplayValue('bed') || '';
+        var roomCategoryLabel = admGr.getDisplayValue('room_category') || '';
+        var roomBedDisplay = '-';
+        if (roomName && bedName) {
+            roomBedDisplay = roomName + ' / ' + bedName;
+        } else if (roomName || bedName) {
+            roomBedDisplay = roomName || bedName;
+        } else if (roomCategoryLabel) {
+            roomBedDisplay = roomCategoryLabel;
+        }
+
+        data.admissions.push({
+            number: admGr.getValue('number') || '-',
+            hospital_name: admGr.getDisplayValue('hospital') || '-',
+            department_name: admGr.getDisplayValue('department') || '',
+            admitting_doctor: admGr.getDisplayValue('admitting_doctor') || '-',
+            operating_surgeon: admGr.getDisplayValue('operating_surgeon') || '',
+            diagnosed_by: admGr.getDisplayValue('diagnosed_by') || '',
+            admission_type_label: admGr.getDisplayValue('admission_type') || '-',
+            room_category_label: roomCategoryLabel,
+            room_name: roomName,
+            bed_name: bedName,
+            room_bed_display: roomBedDisplay,
+            admission_date_display: admGr.getDisplayValue('admission_date') || '-',
+            expected_discharge_display: admGr.getDisplayValue('expected_discharge_date') || '',
+            discharge_date_display: admGr.getDisplayValue('discharge_date') || '',
+            reason: admGr.getValue('reason') || '',
+            attendant_name: admGr.getValue('attendant_name') || '',
+            attendant_phone: admGr.getDisplayValue('attendant_phone') || admGr.getValue('attendant_phone') || '',
+            final_invoice: admGr.getDisplayValue('final_invoice') || '',
+            status: String(admGr.getValue('status') || ''),
+            status_label: admGr.getDisplayValue('status') || '-'
+        });
+    }
+
+    // 3. Fetch Patient Invoices (excluding Draft)
+    var invGr = new GlideRecord('x_2223823_apollo_0_invoice');
+    invGr.addQuery('patient', patId);
+    invGr.addQuery('status', 'IN', 'issued,partially_paid,paid,refunded,cancelled');
+    invGr.orderByDesc('sys_created_on');
+    invGr.query();
+
+    while (invGr.next()) {
+        var isFinalRaw = invGr.getValue('is_final');
+        var isFinal = (isFinalRaw === '1' || isFinalRaw === 'true' || isFinalRaw === true);
+
+        data.invoices.push({
+            number: invGr.getValue('number') || '-',
+            hospital_name: invGr.getDisplayValue('hospital') || '-',
+            patient_type_label: invGr.getDisplayValue('patient_type') || '-',
+            total_amount: invGr.getDisplayValue('total_amount') || '-',
+            paid_amount: invGr.getDisplayValue('paid_amount') || '-',
+            total_balance: invGr.getDisplayValue('total_balance') || '-',
+            is_final: isFinal,
+            appointment_number: invGr.getDisplayValue('appointment') || '',
+            admission_number: invGr.getDisplayValue('admission') || '',
+            external_reference: invGr.getValue('external_reference') || '',
+            created_display: invGr.getDisplayValue('sys_created_on') || '-',
+            status: String(invGr.getValue('status') || ''),
+            status_label: invGr.getDisplayValue('status') || '-'
+        });
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-16 05:51:48</sys_created_on>
+        <sys_id>1822ea77470dd310273a565a516d43df</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Apollo My Lists</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sp_widget_1822ea77470dd310273a565a516d43df</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-16 12:45:03</sys_updated_on>
+        <template><![CDATA[<div class="apollo-mylists-wrap">
+  <div class="apollo-breadcrumb">
+    <a href="?id=csp_index">Home</a>
+    <span>&rsaquo;</span>
+    <span>My Lists</span>
+  </div>
+
+  <div class="apollo-alert-warn" ng-if="!c.data.isLoggedIn">
+    Please sign in to view your records.
+  </div>
+
+  <div class="apollo-alert-warn" ng-if="c.data.isLoggedIn && !c.data.hasPatientProfile">
+    No active patient profile is linked to your account yet. Please contact hospital support for assistance.
+  </div>
+
+  <div class="row" ng-if="c.data.isLoggedIn && c.data.hasPatientProfile">
+    <!-- Left Sidebar -->
+    <div class="col-md-3">
+      <div class="apollo-sidebar-panel">
+        <h2 class="apollo-sidebar-header">My Lists</h2>
+        <ul class="apollo-sidebar-list" role="tablist" aria-label="My Lists">
+          <li ng-repeat="sec in c.sections"
+              role="tab"
+              tabindex="0"
+              aria-selected="{{c.selectedSection === sec.id}}"
+              class="apollo-sidebar-item"
+              ng-class="{'active': c.selectedSection === sec.id}"
+              ng-click="c.selectSection(sec.id)">
+            <span>{{sec.label}}</span>
+            <span class="apollo-count-pill">{{c.getSectionCount(sec)}}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9">
+      <div class="apollo-main-card">
+        <div class="apollo-list-header">
+          <div>
+            <h1 class="apollo-list-title">{{c.getSectionMeta().title}}</h1>
+            <p class="apollo-list-sub">{{c.getSectionMeta().subtitle}}</p>
+          </div>
+          <div class="apollo-toolbar-actions">
+            <input type="text"
+                   class="apollo-search-input"
+                   ng-model="c.searchText"
+                   placeholder="{{c.getSectionMeta().searchPlaceholder}}"
+                   aria-label="Search records" />
+            <button type="button"
+                    class="apollo-refresh-btn"
+                    ng-click="c.refresh()"
+                    ng-disabled="c.loading">
+              {{c.loading ? 'Refreshing...' : 'Refresh'}}
+            </button>
+          </div>
+        </div>
+
+        <div class="apollo-filter-pills">
+          <button type="button"
+                  class="apollo-filter-pill"
+                  ng-repeat="opt in c.getFilterOptions()"
+                  ng-class="{'active': c.statusFilter === opt.key}"
+                  ng-click="c.setStatusFilter(opt.key)">
+            {{opt.label}} ({{c.getCategoryCount(opt.key)}})
+          </button>
+        </div>
+
+        <!-- Appointment Table -->
+        <div ng-if="c.selectedSection === 'appointment'">
+          <div class="apollo-empty-box" ng-if="c.getFilteredItems().length === 0">
+            No appointments found.
+          </div>
+
+          <div class="apollo-table-wrap" ng-if="c.getFilteredItems().length > 0">
+            <table class="apollo-table">
+              <thead>
+                <tr>
+                  <th>Number</th>
+                  <th>Doctor</th>
+                  <th>Hospital</th>
+                  <th>Date &amp; Time</th>
+                  <th>Type</th>
+                  <th>Mode</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="apt in c.getFilteredItems()"
+                    tabindex="0"
+                    role="button"
+                    ng-click="c.openDetails(apt, 'appointment')"
+                    ng-keydown="c.onRowKeyDown($event, apt, 'appointment')">
+                  <td><span class="apt-number-link">{{apt.number}}</span></td>
+                  <td>{{apt.doctor_name}}</td>
+                  <td>{{apt.hospital_name}}</td>
+                  <td>{{apt.start_display}}</td>
+                  <td>{{apt.appointment_type_label}}</td>
+                  <td>{{apt.mode_label}}</td>
+                  <td>
+                    <span class="status-badge" ng-class="c.statusBadgeClass(apt.status, 'appointment')">
+                      {{apt.status_label}}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admissions Table -->
+        <div ng-if="c.selectedSection === 'admissions'">
+          <div class="apollo-empty-box" ng-if="c.getFilteredItems().length === 0">
+            No admission records found.
+          </div>
+
+          <div class="apollo-table-wrap" ng-if="c.getFilteredItems().length > 0">
+            <table class="apollo-table">
+              <thead>
+                <tr>
+                  <th>Number</th>
+                  <th>Hospital</th>
+                  <th>Admitting Doctor</th>
+                  <th>Admission Type</th>
+                  <th>Room / Bed</th>
+                  <th>Admission Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="adm in c.getFilteredItems()"
+                    tabindex="0"
+                    role="button"
+                    ng-click="c.openDetails(adm, 'admissions')"
+                    ng-keydown="c.onRowKeyDown($event, adm, 'admissions')">
+                  <td><span class="apt-number-link">{{adm.number}}</span></td>
+                  <td>{{adm.hospital_name}}</td>
+                  <td>{{adm.admitting_doctor}}</td>
+                  <td>{{adm.admission_type_label}}</td>
+                  <td>{{adm.room_bed_display}}</td>
+                  <td>{{adm.admission_date_display}}</td>
+                  <td>
+                    <span class="status-badge" ng-class="c.statusBadgeClass(adm.status, 'admissions')">
+                      {{adm.status_label}}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Invoices Table -->
+        <div ng-if="c.selectedSection === 'invoices'">
+          <div class="apollo-empty-box" ng-if="c.getFilteredItems().length === 0">
+            No invoices found.
+          </div>
+
+          <div class="apollo-table-wrap" ng-if="c.getFilteredItems().length > 0">
+            <table class="apollo-table">
+              <thead>
+                <tr>
+                  <th>Number</th>
+                  <th>Hospital</th>
+                  <th>Visit Type</th>
+                  <th>Total Amount</th>
+                  <th>Paid Amount</th>
+                  <th>Balance</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="inv in c.getFilteredItems()"
+                    tabindex="0"
+                    role="button"
+                    ng-click="c.openDetails(inv, 'invoices')"
+                    ng-keydown="c.onRowKeyDown($event, inv, 'invoices')">
+                  <td><span class="apt-number-link">{{inv.number}}</span></td>
+                  <td>{{inv.hospital_name}}</td>
+                  <td>{{inv.patient_type_label}}</td>
+                  <td>{{inv.total_amount}}</td>
+                  <td>{{inv.paid_amount}}</td>
+                  <td>{{inv.total_balance}}</td>
+                  <td>
+                    <span class="status-badge" ng-class="c.statusBadgeClass(inv.status, 'invoices')">
+                      {{inv.status_label}}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Detail Pop-up -->
+  <div class="apollo-modal-backdrop"
+       ng-if="c.modalOpen && c.selectedItem"
+       ng-click="c.closeDetails()">
+    <div class="apollo-modal-dialog"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="apolloDetailModalTitle"
+         ng-click="$event.stopPropagation()">
+      <div class="apollo-modal-head">
+        <div class="apollo-modal-title-wrap">
+          <h3 id="apolloDetailModalTitle" class="apollo-modal-title">
+            {{c.getModalTitlePrefix()}}{{c.selectedItem.number}}
+          </h3>
+          <span class="status-badge" ng-class="c.statusBadgeClass(c.selectedItem.status, c.modalType)">
+            {{c.selectedItem.status_label}}
+          </span>
+        </div>
+        <button type="button" class="apollo-modal-close" aria-label="Close" ng-click="c.closeDetails()">&times;</button>
+      </div>
+
+      <!-- Appointment Details -->
+      <div class="apollo-modal-body" ng-if="c.modalType === 'appointment'">
+        <div class="apollo-detail-grid">
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Doctor</div>
+            <div class="apollo-detail-value">{{c.selectedItem.doctor_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Hospital</div>
+            <div class="apollo-detail-value">{{c.selectedItem.hospital_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Start Time</div>
+            <div class="apollo-detail-value">{{c.selectedItem.start_display}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.end_display || c.selectedItem.duration_minutes">
+            <div class="apollo-detail-label">End Time / Duration</div>
+            <div class="apollo-detail-value">
+              <span ng-if="c.selectedItem.end_display">{{c.selectedItem.end_display}}</span>
+              <span ng-if="c.selectedItem.duration_minutes"> ({{c.selectedItem.duration_minutes}} min)</span>
+            </div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Consultation Mode</div>
+            <div class="apollo-detail-value">{{c.selectedItem.mode_label}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Appointment Type</div>
+            <div class="apollo-detail-value">{{c.selectedItem.appointment_type_label}}</div>
+          </div>
+
+          <div class="apollo-detail-item apollo-detail-full" ng-if="c.selectedItem.reason">
+            <div class="apollo-detail-label">Reason for Visit</div>
+            <div class="apollo-detail-value">{{c.selectedItem.reason}}</div>
+          </div>
+
+          <div class="apollo-detail-item apollo-detail-full" ng-if="c.selectedItem.mode === '2' && c.selectedItem.meeting_link">
+            <div class="apollo-detail-label">Video Consultation Link</div>
+            <div class="apollo-detail-value">
+              <a class="apollo-meet-btn" ng-href="{{c.selectedItem.meeting_link}}" target="_blank" rel="noopener">
+                Join Video Consultation
+              </a>
+            </div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.checked_in_at">
+            <div class="apollo-detail-label">Checked-In At</div>
+            <div class="apollo-detail-value">{{c.selectedItem.checked_in_at}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.invoice_number">
+            <div class="apollo-detail-label">Invoice</div>
+            <div class="apollo-detail-value">{{c.selectedItem.invoice_number}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.refund_status && c.selectedItem.refund_status !== '1'">
+            <div class="apollo-detail-label">Refund Status</div>
+            <div class="apollo-detail-value">{{c.selectedItem.refund_status_label}}</div>
+          </div>
+
+          <div class="apollo-detail-item apollo-detail-full" ng-if="c.selectedItem.status === '7' && (c.selectedItem.cancelled_by_label || c.selectedItem.cancellation_reason)">
+            <div class="apollo-detail-label">Cancellation Details</div>
+            <div class="apollo-detail-value">
+              <span ng-if="c.selectedItem.cancelled_by_label">Cancelled by {{c.selectedItem.cancelled_by_label}}</span>
+              <span ng-if="c.selectedItem.cancelled_by_label && c.selectedItem.cancellation_reason"> — </span>
+              <span ng-if="c.selectedItem.cancellation_reason">{{c.selectedItem.cancellation_reason}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admissions Details -->
+      <div class="apollo-modal-body" ng-if="c.modalType === 'admissions'">
+        <div class="apollo-detail-grid">
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Hospital</div>
+            <div class="apollo-detail-value">{{c.selectedItem.hospital_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.department_name">
+            <div class="apollo-detail-label">Department</div>
+            <div class="apollo-detail-value">{{c.selectedItem.department_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Admitting Doctor</div>
+            <div class="apollo-detail-value">{{c.selectedItem.admitting_doctor}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.operating_surgeon">
+            <div class="apollo-detail-label">Operating Surgeon</div>
+            <div class="apollo-detail-value">{{c.selectedItem.operating_surgeon}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.diagnosed_by">
+            <div class="apollo-detail-label">Diagnosed By</div>
+            <div class="apollo-detail-value">{{c.selectedItem.diagnosed_by}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Admission Type</div>
+            <div class="apollo-detail-value">{{c.selectedItem.admission_type_label}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.room_category_label">
+            <div class="apollo-detail-label">Requested Room Category</div>
+            <div class="apollo-detail-value">{{c.selectedItem.room_category_label}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.room_name">
+            <div class="apollo-detail-label">Room</div>
+            <div class="apollo-detail-value">{{c.selectedItem.room_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.bed_name">
+            <div class="apollo-detail-label">Bed</div>
+            <div class="apollo-detail-value">{{c.selectedItem.bed_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Admission Date &amp; Time</div>
+            <div class="apollo-detail-value">{{c.selectedItem.admission_date_display}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.expected_discharge_display">
+            <div class="apollo-detail-label">Expected Discharge Date</div>
+            <div class="apollo-detail-value">{{c.selectedItem.expected_discharge_display}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.discharge_date_display">
+            <div class="apollo-detail-label">Discharge Date &amp; Time</div>
+            <div class="apollo-detail-value">{{c.selectedItem.discharge_date_display}}</div>
+          </div>
+
+          <div class="apollo-detail-item apollo-detail-full" ng-if="c.selectedItem.reason">
+            <div class="apollo-detail-label">Reason for Admission</div>
+            <div class="apollo-detail-value">{{c.selectedItem.reason}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.attendant_name">
+            <div class="apollo-detail-label">Attendant Name</div>
+            <div class="apollo-detail-value">{{c.selectedItem.attendant_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.attendant_phone">
+            <div class="apollo-detail-label">Attendant Phone</div>
+            <div class="apollo-detail-value">{{c.selectedItem.attendant_phone}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.final_invoice">
+            <div class="apollo-detail-label">Final Invoice</div>
+            <div class="apollo-detail-value">{{c.selectedItem.final_invoice}}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invoice Details -->
+      <div class="apollo-modal-body" ng-if="c.modalType === 'invoices'">
+        <div class="apollo-detail-grid">
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Hospital</div>
+            <div class="apollo-detail-value">{{c.selectedItem.hospital_name}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Visit Type</div>
+            <div class="apollo-detail-value">{{c.selectedItem.patient_type_label}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Total Amount</div>
+            <div class="apollo-detail-value">{{c.selectedItem.total_amount}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Paid Amount</div>
+            <div class="apollo-detail-value">{{c.selectedItem.paid_amount}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Remaining Balance</div>
+            <div class="apollo-detail-value">{{c.selectedItem.total_balance}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Final Invoice</div>
+            <div class="apollo-detail-value">{{c.selectedItem.is_final ? 'Yes' : 'No'}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.appointment_number">
+            <div class="apollo-detail-label">Linked Appointment</div>
+            <div class="apollo-detail-value">{{c.selectedItem.appointment_number}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.admission_number">
+            <div class="apollo-detail-label">Linked Admission</div>
+            <div class="apollo-detail-value">{{c.selectedItem.admission_number}}</div>
+          </div>
+
+          <div class="apollo-detail-item" ng-if="c.selectedItem.external_reference">
+            <div class="apollo-detail-label">Reference</div>
+            <div class="apollo-detail-value">{{c.selectedItem.external_reference}}</div>
+          </div>
+
+          <div class="apollo-detail-item">
+            <div class="apollo-detail-label">Created Date</div>
+            <div class="apollo-detail-value">{{c.selectedItem.created_display}}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="apollo-modal-foot">
+        <button type="button" class="apollo-btn-secondary" ng-click="c.closeDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

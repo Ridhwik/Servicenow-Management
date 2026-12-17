@@ -120,6 +120,30 @@
         gs.error('Create Patient From Self Registration: Failed to insert patient for user ' + userGr.getUniqueValue());
     } else {
         gs.info('Create Patient From Self Registration: Successfully created patient ' + patientId + ' for user ' + userGr.getUniqueValue());
+        // Assign Apollo Hospital Patient role to the self-registered user
+        try {
+            var roleGr = new GlideRecord('sys_user_role');
+            roleGr.addQuery('name', 'x_2223823_apollo_0.patient');
+            roleGr.setLimit(1);
+            roleGr.query();
+            if (roleGr.next()) {
+                var roleSysId = roleGr.getUniqueValue();
+                var hasRoleGr = new GlideRecord('sys_user_has_role');
+                hasRoleGr.addQuery('user', userGr.getUniqueValue());
+                hasRoleGr.addQuery('role', roleSysId);
+                hasRoleGr.setLimit(1);
+                hasRoleGr.query();
+                if (!hasRoleGr.hasNext()) {
+                    hasRoleGr.initialize();
+                    hasRoleGr.setValue('user', userGr.getUniqueValue());
+                    hasRoleGr.setValue('role', roleSysId);
+                    hasRoleGr.setValue('state', 'active');
+                    hasRoleGr.insert();
+                }
+            }
+        } catch (roleEx) {
+            gs.warn('Create Patient From Self Registration: Could not assign patient role: ' + roleEx.message);
+        }
     }
 })(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
@@ -128,7 +152,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>af0e3cfa47b01750273a565a516d43b9</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>3</sys_mod_count>
         <sys_name>Create Patient From Self Registration</sys_name>
         <sys_overrides/>
         <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
@@ -136,7 +160,7 @@
         <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
         <sys_update_name>sys_script_af0e3cfa47b01750273a565a516d43b9</sys_update_name>
         <sys_updated_by>jenish.jain</sys_updated_by>
-        <sys_updated_on>2026-11-30 10:54:16</sys_updated_on>
+        <sys_updated_on>2026-12-14 12:24:59</sys_updated_on>
         <template/>
         <when>async_always</when>
     </sys_script>
