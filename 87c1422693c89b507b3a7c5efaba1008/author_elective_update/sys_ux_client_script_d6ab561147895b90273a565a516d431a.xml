@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Coverage Page default">254dc29947c55b90273a565a516d43ad</macroponent>
+        <name>getStartDate</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({ api, event, helpers, imports }) {
+    console.log("-------------------------------------------");
+    console.log("context.props:", JSON.stringify(api && api.context && api.context.props));
+    console.log("state:", JSON.stringify(api && api.state));
+    console.log("event.payload:", JSON.stringify(event && event.payload));
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 11:01:47</sys_created_on>
+        <sys_id>d6ab561147895b90273a565a516d431a</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>getStartDate</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_client_script_d6ab561147895b90273a565a516d431a</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 11:15:26</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_client_script_d6ab561147895b90273a565a516d431a</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Coverage Page default"&gt;254dc29947c55b90273a565a516d43ad&lt;/macroponent&gt;&lt;name&gt;getStartDate&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[function handler({ api, event, helpers, imports }) {
+    console.log("-------------------------------------------");
+    console.log("context.props:", JSON.stringify(api &amp;&amp; api.context &amp;&amp; api.context.props));
+    console.log("state:", JSON.stringify(api &amp;&amp; api.state));
+    console.log("event.payload:", JSON.stringify(event &amp;&amp; event.payload));
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;nilesh.chaurasia&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-08 11:01:47&lt;/sys_created_on&gt;&lt;sys_id&gt;d6ab561147895b90273a565a516d431a&lt;/sys_id&gt;&lt;sys_mod_count&gt;4&lt;/sys_mod_count&gt;&lt;sys_name&gt;getStartDate&lt;/sys_name&gt;&lt;sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Apollo-Hospitals"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_d6ab561147895b90273a565a516d431a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;nilesh.chaurasia&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-08 11:15:26&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;default&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1559808749</payload_hash>
+        <record_name>getStartDate</record_name>
+        <reverted_from/>
+        <source>a28a0c0947059790273a565a516d437a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 11:15:26</sys_created_on>
+        <sys_id>477f525d47895b90273a565a516d4321</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2555d98600000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 11:15:26</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>037f525d5f895b9067c933f64e7ef620</update_guid>
+        <update_guid_history>037f525d5f895b9067c933f64e7ef620:-1559808749,dc0f5ed901895b904d62fb4b75eab071:1886232875,9fbe52d9e9895b9072d8d9800972fc0f:-1496244744,352e9a59d2895b9091645a999a8dba3d:-1752827571,875c9a1534895b901b7d566fc5f26225:-133940947</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 11:22:44</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>b3df3d42413541c89b4981b05064e3e9</sys_id>
+        <sys_metadata>d6ab561147895b90273a565a516d431a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>getStartDate</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_d6ab561147895b90273a565a516d431a</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_d6ab561147895b90273a565a516d431a">477f525d47895b90273a565a516d4321</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 11:22:44</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

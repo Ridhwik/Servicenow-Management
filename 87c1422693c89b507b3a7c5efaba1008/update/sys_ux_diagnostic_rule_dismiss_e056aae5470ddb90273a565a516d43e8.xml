@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_diagnostic_rule_dismiss">
+    <sys_ux_diagnostic_rule_dismiss action="INSERT_OR_UPDATE">
+        <dismiss_targets>{
+  "55b74c5270408210f877603d6fa53cf8": [
+    {
+      "button_1": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-09T06:23:24.100Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ],
+  "d2e524a4ffa52210763dffffffffff7d": [
+    {
+      "get_coverage_data_1": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-09T06:23:44.248Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    },
+    {
+      "get_patients_data_1": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-09T07:04:20.327Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    },
+    {
+      "get_coverage_patients_data_1": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-09T10:07:42.023Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ],
+  "d1538f5043e64a101f2bf7bb68b8f248": [
+    {
+      "button_1": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-09T06:23:45.361Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ],
+  "cfe61cc9a313121096a7a462a51e6120": [
+    {
+      "presentational_list_1": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-09T07:04:22.413Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    },
+    {
+      "presentational_list_2": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-09T07:04:23.927Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ],
+  "945ff4359f3b1210763d485bf90a1ccb": [
+    {
+      "record_list_footer_container_1": {
+        "queryId": "now_default",
+        "dismissTimestamp": "2026-12-09T10:07:40.914Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    },
+    {
+      "record_list_footer_container_2": {
+        "queryId": "now_default",
+        "dismissTimestamp": "2026-12-09T10:07:42.606Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ]
+}</dismiss_targets>
+        <sys_class_name>sys_ux_diagnostic_rule_dismiss</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 06:23:47</sys_created_on>
+        <sys_id>e056aae5470ddb90273a565a516d43e8</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_diagnostic_rule_dismiss_e056aae5470ddb90273a565a516d43e8</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 10:07:42</sys_updated_on>
+        <table_name>sys_ux_macroponent</table_name>
+        <target_id>1b45a265470ddb90273a565a516d4306</target_id>
+    </sys_ux_diagnostic_rule_dismiss>
+</record_update>

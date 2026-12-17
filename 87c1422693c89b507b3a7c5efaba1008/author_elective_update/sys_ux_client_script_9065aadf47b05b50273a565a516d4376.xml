@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Home default">4f556adf47b05b50273a565a516d4384</macroponent>
+        <name>stylized_text_3/now_default/text</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({api, helpers}) {
+	const now = new Date();
+	const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+	const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+	const dayName = days[now.getDay()];
+	const monthName = months[now.getMonth()];
+	const dateNum = now.getDate();
+	const yearNum = now.getFullYear();
+
+	return `${dayName}, ${monthName} ${dateNum}, ${yearNum}`;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-02 06:53:15</sys_created_on>
+        <sys_id>9065aadf47b05b50273a565a516d4376</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>stylized_text_3/now_default/text</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_client_script_9065aadf47b05b50273a565a516d4376</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:53:15</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_client_script_9065aadf47b05b50273a565a516d4376</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Home default"&gt;4f556adf47b05b50273a565a516d4384&lt;/macroponent&gt;&lt;name&gt;stylized_text_3/now_default/text&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[function evaluateProperty({api, helpers}) {
+	const now = new Date();
+	const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+	const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+	const dayName = days[now.getDay()];
+	const monthName = months[now.getMonth()];
+	const dateNum = now.getDate();
+	const yearNum = now.getFullYear();
+
+	return `${dayName}, ${monthName} ${dateNum}, ${yearNum}`;
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;nilesh.chaurasia&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-02 06:53:15&lt;/sys_created_on&gt;&lt;sys_id&gt;9065aadf47b05b50273a565a516d4376&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;stylized_text_3/now_default/text&lt;/sys_name&gt;&lt;sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Apollo-Hospitals"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_9065aadf47b05b50273a565a516d4376&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;nilesh.chaurasia&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-02 06:53:15&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;transform&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1215249033</payload_hash>
+        <record_name>stylized_text_3/now_default/text</record_name>
+        <reverted_from/>
+        <source>63616e1747b05b50273a565a516d43bf</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-02 06:53:15</sys_created_on>
+        <sys_id>00f9a65f47f05b50273a565a516d432e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23587654a0000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:53:15</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>8cf9a65f80f05b5058ea52a5e2a3902c</update_guid>
+        <update_guid_history>8cf9a65f80f05b5058ea52a5e2a3902c:1215249033</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-11 06:42:10</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>04038e404ad048b9ba0de2222bdf3b31</sys_id>
+        <sys_metadata>9065aadf47b05b50273a565a516d4376</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>stylized_text_3/now_default/text</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_9065aadf47b05b50273a565a516d4376</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_9065aadf47b05b50273a565a516d4376">00f9a65f47f05b50273a565a516d432e</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:42:10</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

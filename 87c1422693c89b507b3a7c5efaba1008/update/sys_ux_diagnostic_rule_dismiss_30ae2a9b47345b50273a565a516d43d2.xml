@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_diagnostic_rule_dismiss">
+    <sys_ux_diagnostic_rule_dismiss action="INSERT_OR_UPDATE">
+        <dismiss_targets>{
+  "945ff4359f3b1210763d485bf90a1ccb": [
+    {
+      "record_list_footer_container_1": {
+        "queryId": "now_default",
+        "dismissTimestamp": "2026-12-02T07:13:44.693Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ],
+  "a49d1884ff156210763dffffffffff8b": [
+    {
+      "880c221747345b50273a565a516d433f": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-02T07:13:45.605Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ],
+  "cfe61cc9a313121096a7a462a51e6120": [
+    {
+      "presentational_list_1": {
+        "queryId": "",
+        "dismissTimestamp": "2026-12-02T07:13:46.438Z",
+        "dismissedBy": "207168b047509310273a565a516d437e"
+      }
+    }
+  ]
+}</dismiss_targets>
+        <sys_class_name>sys_ux_diagnostic_rule_dismiss</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-02 07:13:47</sys_created_on>
+        <sys_id>30ae2a9b47345b50273a565a516d43d2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_diagnostic_rule_dismiss_30ae2a9b47345b50273a565a516d43d2</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-02 07:13:47</sys_updated_on>
+        <table_name>sys_ux_macroponent</table_name>
+        <target_id>400c221747345b50273a565a516d4338</target_id>
+    </sys_ux_diagnostic_rule_dismiss>
+</record_update>

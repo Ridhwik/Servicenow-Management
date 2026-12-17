@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_2223823_apollo_0.Get Coverage Data</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>This will bring the hospital and date records  if available only then show the records else no </description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Coverage Data</name>
+        <output_schema>{&#13;
+  "type": "object",&#13;
+  "properties": {&#13;
+    "coverage": {&#13;
+      "type": "string"&#13;
+    },&#13;
+    "clickable": {&#13;
+      "type": "string"&#13;
+    },&#13;
+    "hospitalRecordJson": {&#13;
+      "type": "string"&#13;
+    },&#13;
+    "hospitalRecords": {&#13;
+      "type": "array",&#13;
+      "items": {&#13;
+        "type": "object",&#13;
+        "properties": {&#13;
+          "id": { "type": "string" },&#13;
+          "HospitalName": { "type": "string" },&#13;
+          "HospitalSysId": { "type": "string" },&#13;
+          "coverageStart": { "type": "string" },&#13;
+          "coverageEnd": { "type": "string" }&#13;
+        }&#13;
+      }&#13;
+    }&#13;
+  }&#13;
+}</output_schema>
+        <private>false</private>
+        <props/>
+        <required_translations/>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+    var coverageTable = 'x_2223823_apollo_0_doctor_request';
+    var includeStaticTestRecords = true; // End mein false kar dena ya dummy block hata dena
+
+    var emptyResult = {
+        coverage: 'no',
+        clickable: 'no',
+        hospitalRecordJson: '',
+        hospitalRecords: []
+    };
+
+    var hospitalRecords = [];
+    var hospitalSysIdList = [];
+    var seenHospitalIds = {};
+
+    function addHospitalEntry(entry) {
+        var hospId = String(entry.HospitalSysId || '').trim();
+        if (!hospId || seenHospitalIds[hospId]) {
+            return;
+        }
+        seenHospitalIds[hospId] = true;
+        hospitalSysIdList.push(hospId);
+        hospitalRecords.push({
+            id: hospId,
+            HospitalName: String(entry.HospitalName || '').trim(),
+            HospitalSysId: hospId,
+            coverageStart: String(entry.coverageStart || '').trim(),
+            coverageEnd: String(entry.coverageEnd || '').trim()
+        });
+    }
+
+    // 1. Testing ke liye starting 3 static records
+    if (includeStaticTestRecords) {
+        addHospitalEntry({
+            HospitalName: 'Apollo Delhi',
+            HospitalSysId: '99d318be47505b10273a565a516d437c',
+            coverageStart: '2026-12-05 00:00:00',
+            coverageEnd: '2026-12-10 23:59:59'
+        });
+        addHospitalEntry({
+            HospitalName: 'Apollo Jaipur',
+            HospitalSysId: '83b18cbe479c1b10273a565a516d43f8',
+            coverageStart: '2026-12-05 00:00:00',
+            coverageEnd: '2026-12-10 23:59:59'
+        });
+        addHospitalEntry({
+            HospitalName: 'Apollo Dholakpur',
+            HospitalSysId: '4a3c55d547e49350273a565a516d4335',
+            coverageStart: '2026-12-05 00:00:00',
+            coverageEnd: '2026-12-10 23:59:59'
+        });
+    }
+
+    // 2. Dynamic records from x_2223823_apollo_0_doctor_request
+    var targetUserId = String(gs.getUserID() || '').trim();
+    if (targetUserId) {
+        var todayStr = new GlideDate().getByFormat('yyyy-MM-dd');
+
+        var reqGr = new GlideRecord(coverageTable);
+        reqGr.addQuery('doctor.user', targetUserId);
+        reqGr.addQuery('request_type', 'cover');
+        reqGr.addQuery('status', 'approved');
+        reqGr.query();
+
+        while (reqGr.next()) {
+            var rawStart = reqGr.getValue('start_date') || '';
+            var rawEnd = reqGr.getValue('end_date') || '';
+
+            var startGdt = rawStart ? new GlideDateTime(rawStart) : null;
+            var endGdt = rawEnd ? new GlideDateTime(rawEnd) : null;
+
+            var startDateOnly = startGdt ? startGdt.getDate().getByFormat('yyyy-MM-dd') : '';
+            var endDateOnly = endGdt ? endGdt.getDate().getByFormat('yyyy-MM-dd') : '';
+
+            var isStartValid = startDateOnly ? (startDateOnly <= todayStr) : false;
+            var isEndValid = endDateOnly ? (endDateOnly >= todayStr) : false;
+
+            if (isStartValid && isEndValid) {
+                addHospitalEntry({
+                    HospitalName: reqGr.getDisplayValue('hospital'),
+                    HospitalSysId: reqGr.getValue('hospital'),
+                    coverageStart: startGdt ? startGdt.getValue() : '',
+                    coverageEnd: endGdt ? endGdt.getValue() : ''
+                });
+            }
+        }
+    }
+
+    if (hospitalRecords.length === 0) {
+        return emptyResult;
+    }
+
+    return {
+        coverage: 'yes',
+        clickable: 'yes',
+        hospitalRecordJson: hospitalSysIdList.join(','),
+        hospitalRecords: hospitalRecords
+    };
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 08:56:31</sys_created_on>
+        <sys_id>b81f7d1947455b90273a565a516d43d1</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>Get Coverage Data</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_b81f7d1947455b90273a565a516d43d1</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 10:20:58</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=b81f7d1947455b90273a565a516d43d1"/>
+</record_update>

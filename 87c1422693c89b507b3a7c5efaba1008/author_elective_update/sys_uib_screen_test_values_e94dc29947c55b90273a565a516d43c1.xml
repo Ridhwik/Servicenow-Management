@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_screen_test_values">
+    <sys_uib_screen_test_values action="DELETE">
+        <macroponent/>
+        <macroponent_config>{
+    "HospitalSys_Ids": "99d318be47505b10273a565a516d437c,83b18cbe479c1b10273a565a516d43f8,e04b76724764df50273a565a516d4352",
+    "StartDate": "2026-12-01 00:00:00",
+    "EndDate": "2026-12-21 21:30:00",
+    "hospitalSys_Ids": "99d318be47505b10273a565a516d437c,83b18cbe479c1b10273a565a516d43f8,4a3c55d547e49350273a565a516d4335",
+    "startDate": "2026-12-01 14:07:05",
+    "endDate": "2026-12-21 14:07:05"
+}</macroponent_config>
+        <screen display_value="Coverage Page default">254dc29947c55b90273a565a516d43b9</screen>
+        <sys_class_name>sys_uib_screen_test_values</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 09:55:52</sys_created_on>
+        <sys_id>e94dc29947c55b90273a565a516d43c1</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_uib_screen_test_values_e94dc29947c55b90273a565a516d43c1</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 11:09:37</sys_updated_on>
+    </sys_uib_screen_test_values>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_uib_screen_test_values_e94dc29947c55b90273a565a516d43c1</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_screen_test_values"><sys_uib_screen_test_values action="INSERT_OR_UPDATE"><macroponent/><macroponent_config>{
+    "HospitalSys_Ids": "99d318be47505b10273a565a516d437c,83b18cbe479c1b10273a565a516d43f8,e04b76724764df50273a565a516d4352",
+    "StartDate": "2026-12-01 00:00:00",
+    "EndDate": "2026-12-21 21:30:00",
+    "hospitalSys_Ids": "99d318be47505b10273a565a516d437c,83b18cbe479c1b10273a565a516d43f8,4a3c55d547e49350273a565a516d4335",
+    "startDate": "2026-12-01 14:07:05",
+    "endDate": "2026-12-21 14:07:05"
+}</macroponent_config><screen display_value="Coverage Page default">254dc29947c55b90273a565a516d43b9</screen><sys_class_name>sys_uib_screen_test_values</sys_class_name><sys_created_by>nilesh.chaurasia</sys_created_by><sys_created_on>2026-12-08 09:55:52</sys_created_on><sys_id>e94dc29947c55b90273a565a516d43c1</sys_id><sys_mod_count>4</sys_mod_count><sys_name/><sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package><sys_policy/><sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope><sys_update_name>sys_uib_screen_test_values_e94dc29947c55b90273a565a516d43c1</sys_update_name><sys_updated_by>nilesh.chaurasia</sys_updated_by><sys_updated_on>2026-12-08 11:09:37</sys_updated_on></sys_uib_screen_test_values></record_update>]]></payload>
+        <payload_hash>1238270769</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>a28a0c0947059790273a565a516d437a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 11:09:37</sys_created_on>
+        <sys_id>f92e9a5947895b90273a565a516d4343</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25558446e0000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 11:09:37</sys_updated_on>
+        <type>UIB Test Values</type>
+        <update_guid>752e9a59b1895b90f42234647472fa42</update_guid>
+        <update_guid_history>752e9a59b1895b90f42234647472fa42:1238270769,8c59de9955495b9041d8fd8d721e6290:-1013420892,d8871a95a9495b90e714e620314ee47b:1435675746,4e059edd44095b90e29163fe96785624:-474850909,294dc29908c55b901ff6d8ef71a8a2c4:-1640258949</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 06:00:34</sys_created_on>
+        <sys_db_object display_value="" name="sys_uib_screen_test_values">sys_uib_screen_test_values</sys_db_object>
+        <sys_id>1d636d9ef22a4ed4ad7eba9d37eb2a24</sys_id>
+        <sys_metadata>e94dc29947c55b90273a565a516d43c1</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_uib_screen_test_values_e94dc29947c55b90273a565a516d43c1</sys_update_name>
+        <sys_update_version display_value="sys_uib_screen_test_values_e94dc29947c55b90273a565a516d43c1">f92e9a5947895b90273a565a516d4343</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:00:34</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

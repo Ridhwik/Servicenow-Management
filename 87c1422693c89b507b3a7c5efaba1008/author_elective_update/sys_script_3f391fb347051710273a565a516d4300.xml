@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="DELETE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>sc_req_item</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>updatetingRequest</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/ ) {
+	var catHospital = current.variables.hospital;
+    gs.info('updating request data '+current.request);
+    var gr = new GlideRecord('sc_request');
+    gr.addQuery('sys_id', current.request);
+    gr.query();
+    if (gr.next()) {
+        gr.x_2223823_apollo_0_hospital = catHospital;
+        gr.x_2223823_apollo_0_request_type = 3;
+        gr.x_2223823_apollo_0_estimated_value = current.price*current.quantity;
+        gr.update();
+        gs.info('updatedSuccesfully');
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-16 09:54:01</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3f391fb347051710273a565a516d4300</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_name>updatetingRequest</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_3f391fb347051710273a565a516d4300</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-16 10:46:40</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="DELETE" query="documentkey=3f391fb347051710273a565a516d4300"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_script_3f391fb347051710273a565a516d4300</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;true&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;sc_req_item&lt;/collection&gt;&lt;condition/&gt;&lt;description/&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition/&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;updatetingRequest&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[(function executeRule(current, previous /*null when async*/ ) {
+	var catHospital = current.variables.hospital;
+    gs.info('updating request data '+current.request);
+    var gr = new GlideRecord('sc_request');
+    gr.addQuery('sys_id', current.request);
+    gr.query();
+    if (gr.next()) {
+        gr.x_2223823_apollo_0_hospital = catHospital;
+        gr.x_2223823_apollo_0_request_type = 3;
+        gr.x_2223823_apollo_0_estimated_value = current.price*current.quantity;
+        gr.update();
+        gs.info('updatedSuccesfully');
+    }
+})(current, previous);]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;nilesh.chaurasia&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 09:54:01&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;3f391fb347051710273a565a516d4300&lt;/sys_id&gt;&lt;sys_mod_count&gt;14&lt;/sys_mod_count&gt;&lt;sys_name&gt;updatetingRequest&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Apollo-Hospitals"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_3f391fb347051710273a565a516d4300&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;nilesh.chaurasia&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 10:46:40&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;before&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=3f391fb347051710273a565a516d4300"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-959860731</payload_hash>
+        <record_name>updatetingRequest</record_name>
+        <reverted_from/>
+        <source>a28a0c0947059790273a565a516d437a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-16 10:46:41</sys_created_on>
+        <sys_id>7795afff47451710273a565a516d43c1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a27e7622c60000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-16 10:46:41</sys_updated_on>
+        <type>Business Rule</type>
+        <update_guid>fb95afff77451710d91a7ef20c994abf</update_guid>
+        <update_guid_history>fb95afff77451710d91a7ef20c994abf:-959860731,0c35afbfdc451710fb34a14528837225:2087626148,d7b4af7f0e4517106743bd52545cd67f:982741605,3464237fda451710ded80b320c5dfc8e:2087626148,56b36bfb204517104f32ffd6a199aab2:57511973,57a3e7fbc645171047a695bbe998a7d7:-1047372570,f592a37b14451710b8367c9f1c129bc4:1834438672,b9022ff75f4517107a49c83f2c8049bb:-196458388,3f812fb7e4451710e3132c6d9b13607b:1225144619,a32fd373234517104fce093f6080794a:-861380773,282f5373dd451710f63c159c62ac9a30:2110021212,8f4e17ffb4051710930dd2a28fc63572:-1409618950,160d173f45051710898f194554b12e78:1701043385,23fb9b7b41051710aaab4da6179c05da:-953320065,a0999b731c0517107f8c1a2a615cbc1d:-1506505892</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-16 10:48:04</sys_created_on>
+        <sys_db_object display_value="" name="sys_script">sys_script</sys_db_object>
+        <sys_id>1c1abb45fe524aa0a9c7216e42e26640</sys_id>
+        <sys_metadata>3f391fb347051710273a565a516d4300</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>updatetingRequest</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent display_value="Requested Item">5afeef89f077031001ffe61a9d6c4896</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_script_3f391fb347051710273a565a516d4300</sys_update_name>
+        <sys_update_version display_value="sys_script_3f391fb347051710273a565a516d4300">7795afff47451710273a565a516d43c1</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-16 10:48:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

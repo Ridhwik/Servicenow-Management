@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_app_route">
+    <sys_ux_app_route action="DELETE">
+        <app_config display_value="Apollo Hospital">7213e65747b05b50273a565a516d4393</app_config>
+        <description/>
+        <extension_point/>
+        <fields/>
+        <icon/>
+        <interoperable>false</interoperable>
+        <name>List Records</name>
+        <optional_parameters/>
+        <order>0</order>
+        <parent_macroponent display_value="Workspace App Shell">c276387cc331101080d6d3658940ddd2</parent_macroponent>
+        <parent_macroponent_composition_element_id/>
+        <route_type>list-records</route_type>
+        <screen_type display_value="List Records">73fb6ad347345b50273a565a516d43e8</screen_type>
+        <sys_class_name>sys_ux_app_route</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-02 07:02:15</sys_created_on>
+        <sys_id>3bfb6ad347345b50273a565a516d43ed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>List Records</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_app_route_3bfb6ad347345b50273a565a516d43ed</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-02 07:02:15</sys_updated_on>
+    </sys_ux_app_route>
+    <sys_translated_text action="DELETE" query="documentkey=3bfb6ad347345b50273a565a516d43ed"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_app_route_3bfb6ad347345b50273a565a516d43ed</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_app_route"><sys_ux_app_route action="INSERT_OR_UPDATE"><app_config display_value="Apollo Hospital">7213e65747b05b50273a565a516d4393</app_config><description/><extension_point/><fields/><icon/><interoperable>false</interoperable><name>List Records</name><optional_parameters/><order>0</order><parent_macroponent display_value="Workspace App Shell">c276387cc331101080d6d3658940ddd2</parent_macroponent><parent_macroponent_composition_element_id/><route_type>list-records</route_type><screen_type display_value="List Records">73fb6ad347345b50273a565a516d43e8</screen_type><sys_class_name>sys_ux_app_route</sys_class_name><sys_created_by>nilesh.chaurasia</sys_created_by><sys_created_on>2026-12-02 07:02:15</sys_created_on><sys_id>3bfb6ad347345b50273a565a516d43ed</sys_id><sys_mod_count>0</sys_mod_count><sys_name>List Records</sys_name><sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package><sys_policy/><sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope><sys_update_name>sys_ux_app_route_3bfb6ad347345b50273a565a516d43ed</sys_update_name><sys_updated_by>nilesh.chaurasia</sys_updated_by><sys_updated_on>2026-12-02 07:02:15</sys_updated_on></sys_ux_app_route><sys_translated_text action="delete_multiple" query="documentkey=3bfb6ad347345b50273a565a516d43ed"/></record_update>]]></payload>
+        <payload_hash>542272719</payload_hash>
+        <record_name>List Records</record_name>
+        <reverted_from/>
+        <source>63616e1747b05b50273a565a516d43bf</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-02 07:02:15</sys_created_on>
+        <sys_id>bffb221747345b50273a565a516d431d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2358fa2b40000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-02 07:02:15</sys_updated_on>
+        <type>UX App Route</type>
+        <update_guid>37fb6ad3ab345b50b61cf824edd820f1</update_guid>
+        <update_guid_history>37fb6ad3ab345b50b61cf824edd820f1:542272719</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-02 07:14:59</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_app_route">sys_ux_app_route</sys_db_object>
+        <sys_id>015e5050f4b940b2800269c1de856ea9</sys_id>
+        <sys_metadata>3bfb6ad347345b50273a565a516d43ed</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>List Records</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_app_route_3bfb6ad347345b50273a565a516d43ed</sys_update_name>
+        <sys_update_version display_value="sys_ux_app_route_3bfb6ad347345b50273a565a516d43ed">bffb221747345b50273a565a516d431d</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-02 07:14:59</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Home default">4f556adf47b05b50273a565a516d4384</macroponent>
+        <name>callListRecordPage</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[
+/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({ api, event, helpers, imports }) {
+
+    var paramsObj = (event && event.payload && event.payload.params) || {};
+
+    var tableName = paramsObj.table || 'incident';
+    var filter = paramsObj.query || 'active=true';
+
+    console.log('tableName:', tableName);
+    console.log('filter:', filter);
+
+    helpers.navigate.to(
+        'list-page',
+        {
+            tableName: tableName,
+            query: filter
+        },
+        {},
+        false,
+        true
+    );
+}
+]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:55</sys_created_on>
+        <sys_id>e9fcd7e747f8db50273a565a516d43ee</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_name>callListRecordPage</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_client_script_e9fcd7e747f8db50273a565a516d43ee</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-03 06:22:19</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_client_script_e9fcd7e747f8db50273a565a516d43ee</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Home default"&gt;4f556adf47b05b50273a565a516d4384&lt;/macroponent&gt;&lt;name&gt;callListRecordPage&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[
+/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({ api, event, helpers, imports }) {
+
+    var paramsObj = (event &amp;&amp; event.payload &amp;&amp; event.payload.params) || {};
+
+    var tableName = paramsObj.table || 'incident';
+    var filter = paramsObj.query || 'active=true';
+
+    console.log('tableName:', tableName);
+    console.log('filter:', filter);
+
+    helpers.navigate.to(
+        'list-page',
+        {
+            tableName: tableName,
+            query: filter
+        },
+        {},
+        false,
+        true
+    );
+}
+]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;nilesh.chaurasia&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-03 05:22:55&lt;/sys_created_on&gt;&lt;sys_id&gt;e9fcd7e747f8db50273a565a516d43ee&lt;/sys_id&gt;&lt;sys_mod_count&gt;16&lt;/sys_mod_count&gt;&lt;sys_name&gt;callListRecordPage&lt;/sys_name&gt;&lt;sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Apollo-Hospitals"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_e9fcd7e747f8db50273a565a516d43ee&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;nilesh.chaurasia&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-03 06:22:19&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;default&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1376085895</payload_hash>
+        <record_name>callListRecordPage</record_name>
+        <reverted_from/>
+        <source>63616e1747b05b50273a565a516d43bf</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-03 06:22:19</sys_created_on>
+        <sys_id>e87c6f6b477cdb50273a565a516d43f7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23a916ddf0000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-03 06:22:19</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>e07c6f6bd37cdb5044c706fbc4f84ad1</update_guid>
+        <update_guid_history>e07c6f6bd37cdb5044c706fbc4f84ad1:-1376085895,e53c276be57cdb502bd31333a4f6c7f4:305673641,6e786763f87cdb503ecdb7aea2e5b900:-1376085895,c7c76bef813cdb5096770e4f73cfa9c6:-1840110463,4167ebafa33cdb500547e7f8bcbcee45:-1809378810,c407e76f773cdb506e8e2f6a6bc4622c:-1333593151,20e3efa7373cdb50f2b8ed47662bd859:305673641,1183a3a7753cdb509ab1813f8285e1a7:-692287677,ef526fe3a63cdb50c9c3529f06be0e34:1697317286,1b1227e3583cdb505fed2882ea287cb6:-1436013214,4ab1e7a3513cdb509bd2491831fa092d:714635401,1611a363153cdb50a0b5c0c22bcdb191:-985706497,dd90a323c03cdb50df5664397d630d15:-247985618,10efdbaf6bf8db5006897ba00bde668d:1377797387,51afd3af36f8db50816cbaec0717532b:-1755653461,703f936f45f8db5061a539d494b52794:-2073637429,6ade172f62f8db502c86f7a791294d11:-1572903984</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-03 06:23:22</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>6ec5920358fa4090839f22490333dc39</sys_id>
+        <sys_metadata>e9fcd7e747f8db50273a565a516d43ee</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>callListRecordPage</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_e9fcd7e747f8db50273a565a516d43ee</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_e9fcd7e747f8db50273a565a516d43ee">e87c6f6b477cdb50273a565a516d43f7</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-03 06:23:22</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

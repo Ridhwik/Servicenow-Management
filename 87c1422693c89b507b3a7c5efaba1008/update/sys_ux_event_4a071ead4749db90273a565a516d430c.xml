@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_event">
+    <sys_ux_event action="INSERT_OR_UPDATE">
+        <description/>
+        <event_name>UXR_APP_SHELL_DATA_SOURCE_1_REFRESH_RELAY_254dc29947c55b90273a565a516d43ad</event_name>
+        <explicit_api_name/>
+        <interfaces/>
+        <label>UXR App Shell Data Source 1 REFRESH Relay (Coverage Page default)</label>
+        <props>[]</props>
+        <required_translations/>
+        <schema_version>1.0.0</schema_version>
+        <sys_class_name>sys_ux_event</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 05:40:24</sys_created_on>
+        <sys_id>4a071ead4749db90273a565a516d430c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>UXR App Shell Data Source 1 REFRESH Relay (Coverage Page default)</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_event_4a071ead4749db90273a565a516d430c</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:40:24</sys_updated_on>
+    </sys_ux_event>
+    <sys_translated_text action="delete_multiple" query="documentkey=4a071ead4749db90273a565a516d430c"/>
+</record_update>

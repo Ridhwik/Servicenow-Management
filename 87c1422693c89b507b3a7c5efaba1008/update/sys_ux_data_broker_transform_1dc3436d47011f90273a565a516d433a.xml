@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_2223823_apollo_0.Get Coverage Patients Data</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>it will bring patient's sysIds based on hospital with start and end date boundaries  where doctor is current logged in user .</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Coverage Patients Data</name>
+        <output_schema>{&#13;
+  "type": "object",&#13;
+  "properties": {&#13;
+    "patientSysIds": {&#13;
+      "type": "string"&#13;
+    },&#13;
+    "patientIds": {&#13;
+      "type": "array",&#13;
+      "items": {&#13;
+        "type": "string"&#13;
+      }&#13;
+    },&#13;
+    "patients": {&#13;
+      "type": "array",&#13;
+      "items": {&#13;
+        "type": "object",&#13;
+        "properties": {&#13;
+          "id": { "type": "string" },&#13;
+          "label": { "type": "string" }&#13;
+        }&#13;
+      }&#13;
+    },&#13;
+    "debug": {&#13;
+      "type": "string"&#13;
+    }&#13;
+  }&#13;
+}</output_schema>
+        <private>false</private>
+        <props>[&#13;
+  {&#13;
+    "name": "DoctorId",&#13;
+    "label": "Doctor User Sys ID",&#13;
+    "description": "Current doctor user sys_id",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "string",&#13;
+    "valueType": "string",&#13;
+    "mandatory": false,&#13;
+    "defaultValue": ""&#13;
+  },&#13;
+  {&#13;
+    "name": "hospitalID",&#13;
+    "label": "Hospital Sys ID",&#13;
+    "description": "Selected coverage hospital sys_id",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "string",&#13;
+    "valueType": "string",&#13;
+    "mandatory": false,&#13;
+    "defaultValue": ""&#13;
+  },&#13;
+  {&#13;
+    "name": "startDate",&#13;
+    "label": "Coverage Start Date",&#13;
+    "description": "Start datetime boundary for filtering",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "string",&#13;
+    "valueType": "string",&#13;
+    "mandatory": false,&#13;
+    "defaultValue": ""&#13;
+  },&#13;
+  {&#13;
+    "name": "endDate",&#13;
+    "label": "Coverage End Date",&#13;
+    "description": "End datetime boundary for filtering",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "string",&#13;
+    "valueType": "string",&#13;
+    "mandatory": false,&#13;
+    "defaultValue": ""&#13;
+  }&#13;
+]</props>
+        <required_translations/>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+    var appointmentTable = 'x_2223823_apollo_0_appointment';
+    var admissionTable = 'x_2223823_apollo_0_admissions';
+
+    var doctorId = String((input && input.DoctorId) || '').trim();
+    var hospitalId = String((input && input.hospitalID) || '').trim();
+    var startRaw = String((input && input.startDate) || '').trim();
+    var endRaw = String((input && input.endDate) || '').trim();
+
+    if (!doctorId || !hospitalId) {
+        return {
+            patientSysIds: '',
+            patientIds: [],
+            patients: [],
+            debug: 'Missing DoctorId or hospitalID'
+        };
+    }
+
+    function normalizeGdt(val, isEndOfDay) {
+        if (!val) return null;
+        var s = String(val).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+            s = s + (isEndOfDay ? ' 23:59:59' : ' 00:00:00');
+        }
+        var gdt = new GlideDateTime();
+        gdt.setDisplayValue(s);
+        return gdt.isValid() ? gdt : null;
+    }
+
+    var startGdt = normalizeGdt(startRaw, false);
+    var endGdt = normalizeGdt(endRaw, true);
+
+    var patientMap = {};
+    var aptCount = 0;
+    var admCount = 0;
+
+    function addPatientFromRecord(gr) {
+        var patId = String(gr.getValue('patient') || '').trim();
+        var patName = String(gr.getDisplayValue('patient') || patId).trim();
+        if (patId && !patientMap[patId]) {
+            patientMap[patId] = {
+                id: patId,
+                label: patName
+            };
+        }
+    }
+
+    var aptGr = new GlideRecord(appointmentTable);
+    if (aptGr.isValid()) {
+        aptGr.addQuery('doctor.user', doctorId);
+        aptGr.addQuery('hospital', hospitalId);
+        if (startGdt) {
+            aptGr.addQuery('start_time', '>=', startGdt.getValue());
+        }
+        if (endGdt) {
+            aptGr.addQuery('end_time', '<=', endGdt.getValue());
+        }
+        aptGr.query();
+        while (aptGr.next()) {
+            aptCount++;
+            addPatientFromRecord(aptGr);
+        }
+    }
+
+    var admGr = new GlideRecord(admissionTable);
+    if (admGr.isValid()) {
+        admGr.addQuery('admitting_doctor.user', doctorId);
+        admGr.addQuery('hospital', hospitalId);
+        if (startGdt) {
+            admGr.addQuery('admission_date', '>=', startGdt.getValue());
+        }
+        if (endGdt) {
+            admGr.addQuery('admission_date', '<=', endGdt.getValue());
+        }
+        admGr.query();
+        while (admGr.next()) {
+            admCount++;
+            addPatientFromRecord(admGr);
+        }
+    }
+
+    var patientIds = [];
+    var patients = [];
+    for (var pid in patientMap) {
+        if (patientMap.hasOwnProperty(pid)) {
+            patientIds.push(pid);
+            patients.push(patientMap[pid]);
+        }
+    }
+
+    return {
+        patientSysIds: patientIds.join(','),
+        patientIds: patientIds,
+        patients: patients,
+        debug: 'aptMatches=' + aptCount + ', admMatches=' + admCount
+    };
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 08:47:01</sys_created_on>
+        <sys_id>1dc3436d47011f90273a565a516d433a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Get Coverage Patients Data</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_1dc3436d47011f90273a565a516d433a</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 08:56:19</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=1dc3436d47011f90273a565a516d433a"/>
+</record_update>

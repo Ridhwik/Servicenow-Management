@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Coverage Page default">254dc29947c55b90273a565a516d43ad</macroponent>
+        <name>dropdown_1/now_default/items</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({ api }) {
+  const raw = api && api.state && api.state.hospitalIDs;
+  if (!raw) return [];
+
+  const list = Array.isArray(raw) ? raw : String(raw).split(',');
+  const seen = {};
+  const items = [];
+
+  for (let i = 0; i < list.length; i++) {
+    const entry = list[i];
+    const id = entry && typeof entry === 'object'
+      ? String(entry.id || entry.sys_id || entry.value || '').trim()
+      : String(entry || '').trim();
+
+    if (id && !seen[id]) {
+      seen[id] = true;
+      items.push({
+        id: id,
+        label: id
+      });
+    }
+  }
+
+  return items;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 12:04:01</sys_created_on>
+        <sys_id>5137a61d47c95b90273a565a516d437e</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>dropdown_1/now_default/items</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_client_script_5137a61d47c95b90273a565a516d437e</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 12:19:50</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_client_script_5137a61d47c95b90273a565a516d437e</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Coverage Page default"&gt;254dc29947c55b90273a565a516d43ad&lt;/macroponent&gt;&lt;name&gt;dropdown_1/now_default/items&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[function evaluateProperty({ api }) {
+  const raw = api &amp;&amp; api.state &amp;&amp; api.state.hospitalIDs;
+  if (!raw) return [];
+
+  const list = Array.isArray(raw) ? raw : String(raw).split(',');
+  const seen = {};
+  const items = [];
+
+  for (let i = 0; i &lt; list.length; i++) {
+    const entry = list[i];
+    const id = entry &amp;&amp; typeof entry === 'object'
+      ? String(entry.id || entry.sys_id || entry.value || '').trim()
+      : String(entry || '').trim();
+
+    if (id &amp;&amp; !seen[id]) {
+      seen[id] = true;
+      items.push({
+        id: id,
+        label: id
+      });
+    }
+  }
+
+  return items;
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;nilesh.chaurasia&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-08 12:04:01&lt;/sys_created_on&gt;&lt;sys_id&gt;5137a61d47c95b90273a565a516d437e&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;dropdown_1/now_default/items&lt;/sys_name&gt;&lt;sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Apollo-Hospitals"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_5137a61d47c95b90273a565a516d437e&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;nilesh.chaurasia&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-08 12:19:50&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;transform&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1115947709</payload_hash>
+        <record_name>dropdown_1/now_default/items</record_name>
+        <reverted_from/>
+        <source>a28a0c0947059790273a565a516d437a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-08 12:19:50</sys_created_on>
+        <sys_id>963e66dd470d5b90273a565a516d433e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a255988c2f0000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 12:19:50</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>523e66dd0b0d5b90815698e5c601b83d</update_guid>
+        <update_guid_history>523e66dd0b0d5b90815698e5c601b83d:1115947709,da5b2e19050d5b90b9b955e6e39f109d:-193828926,a0ba66d55c0d5b90cce667ea1e775674:-2134837992,fa9aa2d5e20d5b90c9addd034488ba0f:850805819</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 06:00:37</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>46cf5a09fd7646a2a2738979ed6480a4</sys_id>
+        <sys_metadata>5137a61d47c95b90273a565a516d437e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>dropdown_1/now_default/items</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_5137a61d47c95b90273a565a516d437e</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_5137a61d47c95b90273a565a516d437e">963e66dd470d5b90273a565a516d433e</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:00:37</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

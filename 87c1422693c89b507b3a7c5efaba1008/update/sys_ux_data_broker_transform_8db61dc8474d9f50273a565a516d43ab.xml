@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_transform">
+    <sys_ux_data_broker_transform action="INSERT_OR_UPDATE">
+        <acl_failure_result/>
+        <api_name>x_2223823_apollo_0.Get Patients Data</api_name>
+        <batch_exclude>false</batch_exclude>
+        <description>It will query dynamically the patients detail where either admiting doctor or appointment's doctor is current logged in user .</description>
+        <mutates_server_data>false</mutates_server_data>
+        <name>Get Patients Data</name>
+        <output_schema>{&#13;
+  "type": "object",&#13;
+  "properties": {&#13;
+    "userSysId": {&#13;
+      "type": "string"&#13;
+    },&#13;
+    "sysIds": {&#13;
+      "type": "string"&#13;
+    }&#13;
+  }&#13;
+}</output_schema>
+        <private>false</private>
+        <props/>
+        <required_translations/>
+        <schema_version>1.0.0</schema_version>
+        <script><![CDATA[function transform(input) {
+    var admissionTable = 'x_2223823_apollo_0_admissions';
+    var appointmentTable = 'x_2223823_apollo_0_appointment';
+
+    var rawUserId =''||gs.getUserID();
+    var targetUserId = String(rawUserId).trim();
+
+    if (!targetUserId) {
+        return {
+            userSysId: '',
+            sysIds: ''
+        };
+    }
+
+    var patientMap = {};
+
+    // 1. Admissions table: admitting_doctor -> user == targetUserId
+    var admGr = new GlideRecord(admissionTable);
+    admGr.addQuery('admitting_doctor.user', targetUserId);
+    admGr.addNotNullQuery('patient');
+    admGr.query();
+    while (admGr.next()) {
+        var admPatient = admGr.getValue('patient');
+        if (admPatient) {
+            patientMap[admPatient] = true;
+        }
+    }
+
+    // 2. Appointment table: doctor -> user == targetUserId
+    var aptGr = new GlideRecord(appointmentTable);
+    aptGr.addQuery('doctor.user', targetUserId);
+    aptGr.addNotNullQuery('patient');
+    aptGr.query();
+    while (aptGr.next()) {
+        var aptPatient = aptGr.getValue('patient');
+        if (aptPatient) {
+            patientMap[aptPatient] = true;
+        }
+    }
+
+    var uniqueIds = [];
+    for (var pid in patientMap) {
+        if (patientMap.hasOwnProperty(pid)) {
+            uniqueIds.push(pid);
+        }
+    }
+
+    return {
+        userSysId: targetUserId,
+        sysIds: uniqueIds.join(',')
+    };
+}]]></script>
+        <sys_class_name>sys_ux_data_broker_transform</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-04 08:50:51</sys_created_on>
+        <sys_id>8db61dc8474d9f50273a565a516d43ab</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>Get Patients Data</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_data_broker_transform_8db61dc8474d9f50273a565a516d43ab</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-08 06:11:18</sys_updated_on>
+    </sys_ux_data_broker_transform>
+    <sys_translated_text action="delete_multiple" query="documentkey=8db61dc8474d9f50273a565a516d43ab"/>
+</record_update>

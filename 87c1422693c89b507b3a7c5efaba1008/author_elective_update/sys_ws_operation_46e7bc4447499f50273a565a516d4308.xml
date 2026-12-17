@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="DELETE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>GET</http_method>
+        <name>Get My Patients IDs</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    var admissionTable = 'x_2223823_apollo_0_admissions';
+    var appointmentTable = 'x_2223823_apollo_0_appointment';
+
+    var qp = request.queryParams || {};
+    var rawDoctorId = (qp.doctorSysId && qp.doctorSysId[0]) || '';
+    var targetDoctorId = String(rawDoctorId).trim();
+
+    if (!targetDoctorId) {
+        response.setBody({
+            doctorSysId: '',
+            sysIds: ''
+        });
+        return;
+    }
+
+    var patientMap = {};
+
+    // Admissions table check (admitting_doctor)
+    var admGr = new GlideRecord(admissionTable);
+    admGr.addQuery('admitting_doctor', targetDoctorId);
+    admGr.addNotNullQuery('patient');
+    admGr.query();
+    while (admGr.next()) {
+        var admPatient = admGr.getValue('patient');
+        if (admPatient) {
+            patientMap[admPatient] = true;
+        }
+    }
+
+    // Appointment table check (doctor)
+    var aptGr = new GlideRecord(appointmentTable);
+    aptGr.addQuery('doctor', targetDoctorId);
+    aptGr.addNotNullQuery('patient');
+    aptGr.query();
+    while (aptGr.next()) {
+        var aptPatient = aptGr.getValue('patient');
+        if (aptPatient) {
+            patientMap[aptPatient] = true;
+        }
+    }
+
+    var uniqueIds = [];
+    for (var pid in patientMap) {
+        if (patientMap.hasOwnProperty(pid)) {
+            uniqueIds.push(pid);
+        }
+    }
+
+    response.setBody({
+        doctorSysId: targetDoctorId,
+        sysIds: uniqueIds.join(',')
+    });
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_2223823_apollo_0/apollo_my_patients_api/ids</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/ids</relative_path>
+        <request_example/>
+        <requires_acl_authorization>false</requires_acl_authorization>
+        <requires_authentication>false</requires_authentication>
+        <requires_snc_internal_role>false</requires_snc_internal_role>
+        <short_description/>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-04 06:31:23</sys_created_on>
+        <sys_id>46e7bc4447499f50273a565a516d4308</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Get My Patients IDs</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ws_operation_46e7bc4447499f50273a565a516d4308</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:09:47</sys_updated_on>
+        <web_service_definition display_value="Apollo My Patients API">1ea7744447499f50273a565a516d4315</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ws_operation_46e7bc4447499f50273a565a516d4308</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ws_operation"&gt;&lt;sys_ws_operation action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;consumes&gt;application/json,application/xml,text/xml&lt;/consumes&gt;&lt;consumes_customized&gt;false&lt;/consumes_customized&gt;&lt;default_operation_uri/&gt;&lt;enforce_acl/&gt;&lt;http_method&gt;GET&lt;/http_method&gt;&lt;name&gt;Get My Patients IDs&lt;/name&gt;&lt;operation_script&gt;&lt;![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    var admissionTable = 'x_2223823_apollo_0_admissions';
+    var appointmentTable = 'x_2223823_apollo_0_appointment';
+
+    var qp = request.queryParams || {};
+    var rawDoctorId = (qp.doctorSysId &amp;&amp; qp.doctorSysId[0]) || '';
+    var targetDoctorId = String(rawDoctorId).trim();
+
+    if (!targetDoctorId) {
+        response.setBody({
+            doctorSysId: '',
+            sysIds: ''
+        });
+        return;
+    }
+
+    var patientMap = {};
+
+    // Admissions table check (admitting_doctor)
+    var admGr = new GlideRecord(admissionTable);
+    admGr.addQuery('admitting_doctor', targetDoctorId);
+    admGr.addNotNullQuery('patient');
+    admGr.query();
+    while (admGr.next()) {
+        var admPatient = admGr.getValue('patient');
+        if (admPatient) {
+            patientMap[admPatient] = true;
+        }
+    }
+
+    // Appointment table check (doctor)
+    var aptGr = new GlideRecord(appointmentTable);
+    aptGr.addQuery('doctor', targetDoctorId);
+    aptGr.addNotNullQuery('patient');
+    aptGr.query();
+    while (aptGr.next()) {
+        var aptPatient = aptGr.getValue('patient');
+        if (aptPatient) {
+            patientMap[aptPatient] = true;
+        }
+    }
+
+    var uniqueIds = [];
+    for (var pid in patientMap) {
+        if (patientMap.hasOwnProperty(pid)) {
+            uniqueIds.push(pid);
+        }
+    }
+
+    response.setBody({
+        doctorSysId: targetDoctorId,
+        sysIds: uniqueIds.join(',')
+    });
+})(request, response);]]&gt;&lt;/operation_script&gt;&lt;operation_uri&gt;/api/x_2223823_apollo_0/apollo_my_patients_api/ids&lt;/operation_uri&gt;&lt;produces&gt;application/json,application/xml,text/xml&lt;/produces&gt;&lt;produces_customized&gt;false&lt;/produces_customized&gt;&lt;relative_path&gt;/ids&lt;/relative_path&gt;&lt;request_example/&gt;&lt;requires_acl_authorization&gt;false&lt;/requires_acl_authorization&gt;&lt;requires_authentication&gt;false&lt;/requires_authentication&gt;&lt;requires_snc_internal_role&gt;false&lt;/requires_snc_internal_role&gt;&lt;short_description/&gt;&lt;support_trailing_slash&gt;false&lt;/support_trailing_slash&gt;&lt;sys_class_name&gt;sys_ws_operation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;nilesh.chaurasia&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-04 06:31:23&lt;/sys_created_on&gt;&lt;sys_id&gt;46e7bc4447499f50273a565a516d4308&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;Get My Patients IDs&lt;/sys_name&gt;&lt;sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Apollo-Hospitals"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ws_operation_46e7bc4447499f50273a565a516d4308&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;nilesh.chaurasia&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-04 07:09:47&lt;/sys_updated_on&gt;&lt;web_service_definition display_value="Apollo My Patients API"&gt;1ea7744447499f50273a565a516d4315&lt;/web_service_definition&gt;&lt;web_service_version/&gt;&lt;/sys_ws_operation&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1445894708</payload_hash>
+        <record_name>Get My Patients IDs</record_name>
+        <reverted_from/>
+        <source>63616e1747b05b50273a565a516d43bf</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-04 07:09:47</sys_created_on>
+        <sys_id>f5e08d8847899f50273a565a516d4353</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23fe341f10000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:09:47</sys_updated_on>
+        <type>Scripted REST Resource</type>
+        <update_guid>35e08d8884899f50062dd83350d6a252</update_guid>
+        <update_guid_history>35e08d8884899f50062dd83350d6a252:1445894708,dd30c548f3899f50e6741d95ad6598f3:-2147472777,1b187484fe499f50658e19b4dc1083f9:-1487971850</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-04 09:04:23</sys_created_on>
+        <sys_db_object display_value="" name="sys_ws_operation">sys_ws_operation</sys_db_object>
+        <sys_id>1ed4b125cc04495f9ca267e3129e6469</sys_id>
+        <sys_metadata>46e7bc4447499f50273a565a516d4308</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get My Patients IDs</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ws_operation_46e7bc4447499f50273a565a516d4308</sys_update_name>
+        <sys_update_version display_value="sys_ws_operation_46e7bc4447499f50273a565a516d4308">f5e08d8847899f50273a565a516d4353</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-04 09:04:23</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

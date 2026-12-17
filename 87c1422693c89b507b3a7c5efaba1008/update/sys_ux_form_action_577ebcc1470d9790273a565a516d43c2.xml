@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_form_action">
+    <sys_ux_form_action action="INSERT_OR_UPDATE">
+        <action_type>ui_action</action_type>
+        <active>true</active>
+        <declarative_action/>
+        <description/>
+        <name>No Show</name>
+        <specificity>10</specificity>
+        <sys_class_name>sys_ux_form_action</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-07 09:34:08</sys_created_on>
+        <sys_id>577ebcc1470d9790273a565a516d43c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>No Show</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_form_action_577ebcc1470d9790273a565a516d43c2</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-07 09:34:08</sys_updated_on>
+        <table>x_2223823_apollo_0_appointment</table>
+        <ui_action display_value="No Show">a2fdf881470d9790273a565a516d43c6</ui_action>
+    </sys_ux_form_action>
+    <sys_translated_text action="delete_multiple" query="documentkey=577ebcc1470d9790273a565a516d43c2"/>
+</record_update>

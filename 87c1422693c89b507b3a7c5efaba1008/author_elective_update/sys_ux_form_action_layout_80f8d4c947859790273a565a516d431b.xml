@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_form_action_layout">
+    <sys_ux_form_action_layout action="DELETE">
+        <action_config display_value="Apollo Hospital(Doctor)">2ba21c0d47459790273a565a516d4359</action_config>
+        <active>true</active>
+        <description/>
+        <name>Appointments Apollo Workspace(Doctor)</name>
+        <order>0</order>
+        <specificity>10</specificity>
+        <sys_class_name>sys_ux_form_action_layout</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-07 06:49:45</sys_created_on>
+        <sys_id>80f8d4c947859790273a565a516d431b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Appointments Apollo Workspace(Doctor)</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_form_action_layout_80f8d4c947859790273a565a516d431b</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-07 06:49:45</sys_updated_on>
+        <table>global</table>
+        <use_layout_items_only>true</use_layout_items_only>
+    </sys_ux_form_action_layout>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_form_action_layout_80f8d4c947859790273a565a516d431b</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_form_action_layout"><sys_ux_form_action_layout action="INSERT_OR_UPDATE"><action_config display_value="Apollo Hospital(Doctor)">2ba21c0d47459790273a565a516d4359</action_config><active>true</active><description/><name>Appointments Apollo Workspace(Doctor)</name><order>0</order><specificity>10</specificity><sys_class_name>sys_ux_form_action_layout</sys_class_name><sys_created_by>nilesh.chaurasia</sys_created_by><sys_created_on>2026-12-07 06:49:45</sys_created_on><sys_id>80f8d4c947859790273a565a516d431b</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Appointments Apollo Workspace(Doctor)</sys_name><sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package><sys_policy/><sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope><sys_update_name>sys_ux_form_action_layout_80f8d4c947859790273a565a516d431b</sys_update_name><sys_updated_by>nilesh.chaurasia</sys_updated_by><sys_updated_on>2026-12-07 06:49:45</sys_updated_on><table>global</table><use_layout_items_only>true</use_layout_items_only></sys_ux_form_action_layout></record_update>]]></payload>
+        <payload_hash>-1818898465</payload_hash>
+        <record_name>Appointments Apollo Workspace(Doctor)</record_name>
+        <reverted_from/>
+        <source>a28a0c0947059790273a565a516d437a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-07 06:49:46</sys_created_on>
+        <sys_id>a1191cc947859790273a565a516d432c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24f4400040000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-07 06:49:46</sys_updated_on>
+        <type>UX Form Actions Layout</type>
+        <update_guid>21191cc98c859790a6e5b90121da172b</update_guid>
+        <update_guid_history>21191cc98c859790a6e5b90121da172b:-1818898465</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-07 06:50:29</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_form_action_layout">sys_ux_form_action_layout</sys_db_object>
+        <sys_id>5f781944e81d4074b913db6ce4ff4310</sys_id>
+        <sys_metadata>80f8d4c947859790273a565a516d431b</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Appointments Apollo Workspace(Doctor)</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_form_action_layout_80f8d4c947859790273a565a516d431b</sys_update_name>
+        <sys_update_version display_value="sys_ux_form_action_layout_80f8d4c947859790273a565a516d431b">a1191cc947859790273a565a516d432c</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-07 06:50:29</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
