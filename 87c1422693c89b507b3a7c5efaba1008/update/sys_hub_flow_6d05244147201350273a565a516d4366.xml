@@ -2,7 +2,7 @@
     <sys_hub_flow action="INSERT_OR_UPDATE">
         <access>public</access>
         <acls/>
-        <active>true</active>
+        <active>false</active>
         <allow_high_security_roles>false</allow_high_security_roles>
         <annotation/>
         <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=72550000,viewActivatedIn=diagramming</attributes>
@@ -29,7 +29,7 @@
         <sc_callable>false</sc_callable>
         <show_draft_actions>false</show_draft_actions>
         <show_triggered_flows>false</show_triggered_flows>
-        <status>published</status>
+        <status>draft</status>
         <substatus/>
         <sys_class_name>sys_hub_flow</sys_class_name>
         <sys_created_by>vikas.singh</sys_created_by>
@@ -37,7 +37,7 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>6d05244147201350273a565a516d4366</sys_id>
-        <sys_mod_count>77</sys_mod_count>
+        <sys_mod_count>81</sys_mod_count>
         <sys_name>Equipment Request SLA escalation</sys_name>
         <sys_overrides/>
         <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
@@ -45,11 +45,11 @@
         <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
         <sys_update_name>sys_hub_flow_6d05244147201350273a565a516d4366</sys_update_name>
         <sys_updated_by>vikas.singh</sys_updated_by>
-        <sys_updated_on>2026-11-13 07:19:45</sys_updated_on>
+        <sys_updated_on>2026-12-02 08:19:47</sys_updated_on>
         <type>flow</type>
         <updation_source/>
         <version>2</version>
-        <version_record>08d9b81947a09350273a565a516d43c8</version_record>
+        <version_record>84cd32df47b45b50273a565a516d43c8</version_record>
     </sys_hub_flow>
     <sys_translated_text action="delete_multiple" query="documentkey=6d05244147201350273a565a516d4366"/>
     <sys_variable_value action="delete_multiple" query="document_key=6d05244147201350273a565a516d4366"/>
@@ -82,7 +82,7 @@
         <trigger_definition/>
     </sys_flow_record_trigger>
     <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
-        <active>true</active>
+        <active>false</active>
         <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
         <identifier>6d05244147201350273a565a516d4366</identifier>
         <identifier_type>flow</identifier_type>
@@ -90,9 +90,9 @@
         <sys_created_by>vikas.singh</sys_created_by>
         <sys_created_on>2026-11-13 07:19:44</sys_created_on>
         <sys_id>3ac9781947a09350273a565a516d4320</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_updated_by>vikas.singh</sys_updated_by>
-        <sys_updated_on>2026-11-13 07:19:44</sys_updated_on>
+        <sys_updated_on>2026-12-02 08:19:48</sys_updated_on>
         <trigger display_value="">76c9781947a09350273a565a516d4306</trigger>
     </sys_trigger_runner_mapping>
     <sys_trigger_runner_mapping action="delete_multiple" query="identifier=6d05244147201350273a565a516d4366^sys_idNOT IN3ac9781947a09350273a565a516d4320"/>

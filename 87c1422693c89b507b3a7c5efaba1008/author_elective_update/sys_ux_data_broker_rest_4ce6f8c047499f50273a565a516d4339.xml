@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_rest">
+    <sys_ux_data_broker_rest action="DELETE">
+        <api_name>x_2223823_apollo_0.apollo_my_patients_rest</api_name>
+        <api_url>{&#13;
+  "path": "/api/x_2223823_apollo_0/apollo_my_patients_api/ids",&#13;
+  "queryParams": {&#13;
+    "doctorSysId": "{{doctorSysId}}"&#13;
+  }&#13;
+}</api_url>
+        <batch_exclude>false</batch_exclude>
+        <description>Fetch comma-separated patient sys_ids for a given doctorSysId</description>
+        <http_method>GET</http_method>
+        <mutates_server_data>false</mutates_server_data>
+        <name>apollo_my_patients_rest</name>
+        <output_schema>{&#13;
+  "type": "object",&#13;
+  "properties": {&#13;
+    "doctorSysId": {&#13;
+      "type": "string"&#13;
+    },&#13;
+    "sysIds": {&#13;
+      "type": "string"&#13;
+    }&#13;
+  }&#13;
+}</output_schema>
+        <parameters>{&#13;
+  "doctorSysId": {&#13;
+    "type": "string",&#13;
+    "in": "query",&#13;
+    "required": false&#13;
+  }&#13;
+}</parameters>
+        <private>false</private>
+        <props>[&#13;
+  {&#13;
+    "name": "doctorSysId",&#13;
+    "label": "Doctor Sys ID",&#13;
+    "description": "Doctor record sys_id to fetch assigned patients from admissions and appointments",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "string",&#13;
+    "mandatory": false&#13;
+  }&#13;
+]</props>
+        <request_body/>
+        <required_translations/>
+        <schema_version>1.0.0</schema_version>
+        <sys_class_name>sys_ux_data_broker_rest</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-04 06:37:11</sys_created_on>
+        <sys_id>4ce6f8c047499f50273a565a516d4339</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>apollo_my_patients_rest</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_data_broker_rest_4ce6f8c047499f50273a565a516d4339</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:26:42</sys_updated_on>
+    </sys_ux_data_broker_rest>
+    <sys_translated_text action="DELETE" query="documentkey=4ce6f8c047499f50273a565a516d4339"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_data_broker_rest_4ce6f8c047499f50273a565a516d4339</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_data_broker_rest"><sys_ux_data_broker_rest action="INSERT_OR_UPDATE"><api_name>x_2223823_apollo_0.apollo_my_patients_rest</api_name><api_url>{&#13;
+  "path": "/api/x_2223823_apollo_0/apollo_my_patients_api/ids",&#13;
+  "queryParams": {&#13;
+    "doctorSysId": "{{doctorSysId}}"&#13;
+  }&#13;
+}</api_url><batch_exclude>false</batch_exclude><description>Fetch comma-separated patient sys_ids for a given doctorSysId</description><http_method>GET</http_method><mutates_server_data>false</mutates_server_data><name>apollo_my_patients_rest</name><output_schema>{&#13;
+  "type": "object",&#13;
+  "properties": {&#13;
+    "doctorSysId": {&#13;
+      "type": "string"&#13;
+    },&#13;
+    "sysIds": {&#13;
+      "type": "string"&#13;
+    }&#13;
+  }&#13;
+}</output_schema><parameters>{&#13;
+  "doctorSysId": {&#13;
+    "type": "string",&#13;
+    "in": "query",&#13;
+    "required": false&#13;
+  }&#13;
+}</parameters><private>false</private><props>[&#13;
+  {&#13;
+    "name": "doctorSysId",&#13;
+    "label": "Doctor Sys ID",&#13;
+    "description": "Doctor record sys_id to fetch assigned patients from admissions and appointments",&#13;
+    "readOnly": false,&#13;
+    "fieldType": "string",&#13;
+    "mandatory": false&#13;
+  }&#13;
+]</props><request_body/><required_translations/><schema_version>1.0.0</schema_version><sys_class_name>sys_ux_data_broker_rest</sys_class_name><sys_created_by>nilesh.chaurasia</sys_created_by><sys_created_on>2026-12-04 06:37:11</sys_created_on><sys_id>4ce6f8c047499f50273a565a516d4339</sys_id><sys_mod_count>8</sys_mod_count><sys_name>apollo_my_patients_rest</sys_name><sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package><sys_policy/><sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope><sys_update_name>sys_ux_data_broker_rest_4ce6f8c047499f50273a565a516d4339</sys_update_name><sys_updated_by>nilesh.chaurasia</sys_updated_by><sys_updated_on>2026-12-04 07:26:42</sys_updated_on></sys_ux_data_broker_rest><sys_translated_text action="delete_multiple" query="documentkey=4ce6f8c047499f50273a565a516d4339"/></record_update>]]></payload>
+        <payload_hash>-1395791418</payload_hash>
+        <record_name>apollo_my_patients_rest</record_name>
+        <reverted_from/>
+        <source>63616e1747b05b50273a565a516d43bf</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-04 07:26:42</sys_created_on>
+        <sys_id>69c40dc047c99f50273a565a516d4364</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23ff2be2d0000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-04 07:26:42</sys_updated_on>
+        <type>REST Data Broker</type>
+        <update_guid>a1c4c5c09dc99f5078eda1372e4ee9eb</update_guid>
+        <update_guid_history>a1c4c5c09dc99f5078eda1372e4ee9eb:-1395791418,2d53850058c99f50435634d9cc730714:-940899759,f371c90856899f507318b472291c4e70:-1392409601,333fb0c4e8899f505c86a65eec8ba272:-232022207,5dcef4c02f899f5052895192569c6c52:144450859,819df080a6899f50cd0fd962d2a9108e:2054101012,62cc7000a5899f50f710c9f04b05849b:-764499302,7e7ab0c8e4499f5049840c03529fd60a:2054101012,8479b4085e499f508bf963abdbc3aca4:-764499302</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-04 09:05:10</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_data_broker_rest">sys_ux_data_broker_rest</sys_db_object>
+        <sys_id>5d3cb58c46d444489b49362f7e053b90</sys_id>
+        <sys_metadata>4ce6f8c047499f50273a565a516d4339</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>apollo_my_patients_rest</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_data_broker_rest_4ce6f8c047499f50273a565a516d4339</sys_update_name>
+        <sys_update_version display_value="sys_ux_data_broker_rest_4ce6f8c047499f50273a565a516d4339">69c40dc047c99f50273a565a516d4364</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-04 09:05:10</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

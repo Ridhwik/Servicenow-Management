@@ -1,0 +1,1194 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($rootScope, $scope, $timeout, $location, nowAttachmentHandler, spUtil) {
+  var c = this;
+  c.caseType = c.data.selectedType || 'grievance';
+  c.submitting = false;
+  c.errorMsg = '';
+  c.attachments = [];
+
+  c.form = {
+    u_hospital: '',
+    category: '',
+    subcategory: '',
+    admission: '',
+    appointment: '',
+    invoice: '',
+    lab_test_result: '',
+    location: '',
+    service_catalog: '',
+    service_request: '',
+    needed_at: '',
+    description: ''
+  };
+
+  // Grievance visibility rules mirroring Manage Case Reference Visibility
+  var MANDATORY_ADMISSION_SUBCATS = ['131', '132', '133', '102', '103', '111', '112', '145'];
+  var SHARED_ADMISSION_APPT_SUBCATS = ['134', '135', '101', '104', '105', '121', '124', '125', '146'];
+  var EITHER_ADMISSION_APPT_SUBCATS = ['121', '125'];
+
+  c.refRules = {
+    showAdmission: false,
+    reqAdmission: false,
+    showAppointment: false,
+    reqAppointment: false,
+    showInvoice: false,
+    reqInvoice: false,
+    showLabTest: false,
+    reqLabTest: false,
+    eitherHint: ''
+  };
+
+  function getCurrentTable() {
+    return c.caseType === 'service_request'
+      ? 'x_617936_service_1_service_request_case'
+      : 'x_617936_grievan_0_grievance_case';
+  }
+
+  // Attachment handler using temporary GUID before case insert
+  var attachmentHandler = null;
+  function initAttachmentHandler() {
+    if (!c.data.attachmentGuid) return;
+    attachmentHandler = new nowAttachmentHandler(function() {
+      loadAttachments();
+    }, function(err) {
+      c.errorMsg = (err && err.msg) ? (err.msg + ' ' + (err.fileName || '')) : 'Attachment upload failed.';
+    });
+    $timeout(function() {
+      attachmentHandler.setParams(getCurrentTable(), c.data.attachmentGuid, 1024 * 1024 * 24);
+    }, 0);
+  }
+
+  function loadAttachments() {
+    if (!c.data.attachmentGuid) return;
+    c.server.get({
+      action: 'list_attachments',
+      attachmentGuid: c.data.attachmentGuid
+    }).then(function(res) {
+      if (res && res.data && res.data.attachments) {
+        c.attachments = res.data.attachments;
+      }
+    });
+  }
+
+  c.onFilesSelected = function(files) {
+    if (files && files.length && attachmentHandler) {
+      attachmentHandler.setParams(getCurrentTable(), c.data.attachmentGuid, 1024 * 1024 * 24);
+      attachmentHandler.onFileSelect(files);
+    }
+  };
+
+  c.removeAttachment = function(attSysId) {
+    c.server.get({
+      action: 'delete_attachment',
+      attachmentGuid: c.data.attachmentGuid,
+      attSysId: attSysId
+    }).then(function(res) {
+      if (res && res.data && res.data.attachments) {
+        c.attachments = res.data.attachments;
+      }
+    });
+  };
+
+  c.selectCaseType = function(type) {
+    if (c.caseType === type || c.submitting) return;
+    c.caseType = type;
+    c.errorMsg = '';
+    if (attachmentHandler && c.data.attachmentGuid) {
+      attachmentHandler.setParams(getCurrentTable(), c.data.attachmentGuid, 1024 * 1024 * 24);
+    }
+  };
+
+  c.getSubcategories = function() {
+    if (!c.form.category || !c.data.subcategories) return [];
+    return c.data.subcategories.filter(function(sc) {
+      return String(sc.dependent_value) === String(c.form.category);
+    });
+  };
+
+  c.getFilteredByHospital = function(list) {
+    if (!list) return [];
+    if (!c.form.u_hospital) return list;
+    return list.filter(function(item) {
+      return !item.hospital || String(item.hospital) === String(c.form.u_hospital);
+    });
+  };
+
+  c.getFilteredServices = function() {
+    if (!c.form.u_hospital || !c.data.services || !c.data.hospitalServices) return [];
+    var allowedIds = c.data.hospitalServices[String(c.form.u_hospital)] || [];
+    return c.data.services.filter(function(svc) {
+      return allowedIds.indexOf(String(svc.sys_id)) > -1;
+    });
+  };
+
+  c.getFilteredServiceRequests = function() {
+    var list = c.data.serviceRequests || [];
+    if (!c.form.u_hospital || !c.form.service_catalog) return [];
+    return list.filter(function(sr) {
+      var matchSvc = String(sr.cat_item) === String(c.form.service_catalog);
+      var matchHosp = !sr.hospital || String(sr.hospital) === String(c.form.u_hospital);
+      return matchSvc && matchHosp;
+    });
+  };
+
+  c.onHospitalChange = function() {
+    c.form.admission = '';
+    c.form.appointment = '';
+    c.form.invoice = '';
+    c.form.lab_test_result = '';
+    c.form.service_catalog = '';
+    c.form.service_request = '';
+  };
+
+  c.onCategoryChange = function() {
+    c.form.subcategory = '';
+    c.onSubcategoryChange();
+  };
+
+  c.onSubcategoryChange = function() {
+    var sub = String(c.form.subcategory || '');
+    c.refRules = {
+      showAdmission: false,
+      reqAdmission: false,
+      showAppointment: false,
+      reqAppointment: false,
+      showInvoice: false,
+      reqInvoice: false,
+      showLabTest: false,
+      reqLabTest: false,
+      eitherHint: ''
+    };
+
+    if (!sub) {
+      c.form.admission = '';
+      c.form.appointment = '';
+      c.form.invoice = '';
+      c.form.lab_test_result = '';
+      return;
+    }
+
+    if (MANDATORY_ADMISSION_SUBCATS.indexOf(sub) > -1) {
+      c.refRules.showAdmission = true;
+      c.refRules.reqAdmission = true;
+    } else if (SHARED_ADMISSION_APPT_SUBCATS.indexOf(sub) > -1) {
+      c.refRules.showAdmission = true;
+      c.refRules.showAppointment = true;
+      if (EITHER_ADMISSION_APPT_SUBCATS.indexOf(sub) > -1) {
+        c.refRules.eitherHint = 'Please provide either an Admission or an Appointment record.';
+      }
+    } else if (sub === '122' || sub === '113') {
+      c.refRules.showAdmission = true;
+    } else if (sub === '123') {
+      c.refRules.showAdmission = true;
+      c.refRules.showInvoice = true;
+      c.refRules.eitherHint = 'Please provide either an Admission or an Invoice record.';
+    } else if (sub === '142') {
+      c.refRules.showAppointment = true;
+      c.refRules.reqAppointment = true;
+    } else if (sub === '141') {
+      c.refRules.showAppointment = true;
+    } else if (sub === '143') {
+      c.refRules.showLabTest = true;
+      c.refRules.reqLabTest = true;
+    } else if (sub === '144') {
+      c.refRules.showInvoice = true;
+      c.refRules.reqInvoice = true;
+    }
+
+    if (!c.refRules.showAdmission) c.form.admission = '';
+    if (!c.refRules.showAppointment) c.form.appointment = '';
+    if (!c.refRules.showInvoice) c.form.invoice = '';
+    if (!c.refRules.showLabTest) c.form.lab_test_result = '';
+  };
+
+  c.onServiceChange = function() {
+    c.form.service_request = '';
+  };
+
+  c.getRequiredPills = function() {
+    var pills = ['Patient', 'Hospital'];
+    if (c.caseType === 'grievance') {
+      pills.push('Category', 'Subcategory');
+      if (c.refRules.reqAdmission) pills.push('Admission');
+      if (c.refRules.reqAppointment) pills.push('Appointment');
+      if (c.refRules.reqInvoice) pills.push('Invoice');
+      if (c.refRules.reqLabTest) pills.push('Lab Test Result');
+      if (EITHER_ADMISSION_APPT_SUBCATS.indexOf(String(c.form.subcategory)) > -1) {
+        pills.push('Admission or Appointment');
+      } else if (String(c.form.subcategory) === '123') {
+        pills.push('Admission or Invoice');
+      }
+    } else {
+      pills.push('Service', 'Needed at');
+    }
+    pills.push('Description');
+    return pills;
+  };
+
+  c.submitForm = function() {
+    if (c.submitting) return;
+    c.errorMsg = '';
+
+    if (!c.form.u_hospital) {
+      c.errorMsg = 'Please select a Hospital.';
+      return;
+    }
+
+    if (c.caseType === 'grievance') {
+      if (!c.form.category) {
+        c.errorMsg = 'Please select a Category.';
+        return;
+      }
+      if (!c.form.subcategory) {
+        c.errorMsg = 'Please select a Subcategory.';
+        return;
+      }
+      if (c.refRules.reqAdmission && !c.form.admission) {
+        c.errorMsg = 'Please select an Admission record for this grievance.';
+        return;
+      }
+      if (c.refRules.reqAppointment && !c.form.appointment) {
+        c.errorMsg = 'Please select an Appointment record for this grievance.';
+        return;
+      }
+      if (c.refRules.reqInvoice && !c.form.invoice) {
+        c.errorMsg = 'Please select an Invoice record for this grievance.';
+        return;
+      }
+      if (c.refRules.reqLabTest && !c.form.lab_test_result) {
+        c.errorMsg = 'Please select a Lab Test Result record for this grievance.';
+        return;
+      }
+      if (EITHER_ADMISSION_APPT_SUBCATS.indexOf(String(c.form.subcategory)) > -1 && !c.form.admission && !c.form.appointment) {
+        c.errorMsg = 'Please provide either an Admission or an Appointment record for this grievance.';
+        return;
+      }
+      if (String(c.form.subcategory) === '123' && !c.form.admission && !c.form.invoice) {
+        c.errorMsg = 'Please provide either an Admission or an Invoice record for this grievance.';
+        return;
+      }
+    } else {
+      if (!c.form.service_catalog) {
+        c.errorMsg = 'Please select a Service.';
+        return;
+      }
+      if (!c.form.needed_at) {
+        c.errorMsg = 'Please select when the service is needed (Needed at).';
+        return;
+      }
+      var neededDt = new Date(c.form.needed_at);
+      if (isNaN(neededDt.getTime()) || neededDt <= new Date()) {
+        c.errorMsg = 'Needed at must be a valid future date and time.';
+        return;
+      }
+    }
+
+    if (!c.form.description || !String(c.form.description).trim()) {
+      c.errorMsg = 'Please enter a Description of your issue or request.';
+      return;
+    }
+
+    c.submitting = true;
+    c.server.get({
+      action: 'submit_case',
+      caseType: c.caseType,
+      attachmentGuid: c.data.attachmentGuid,
+      form: c.form
+    }).then(function(response) {
+      c.submitting = false;
+      var res = response && response.data ? response.data.submitResult : null;
+      if (res && res.success && res.sys_id) {
+        $location.search({
+          id: 'csm_ticket',
+          table: res.table,
+          sys_id: res.sys_id
+        });
+      } else {
+        c.errorMsg = (res && res.error) ? res.error : 'Unable to submit case. Please try again.';
+      }
+    }, function() {
+      c.submitting = false;
+      c.errorMsg = 'A network error occurred while submitting your case.';
+    });
+  };
+
+  initAttachmentHandler();
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.apollo-case-page {
+  padding: 20px 0 40px 0;
+}
+
+.apollo-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  padding: 28px 32px;
+  margin-bottom: 20px;
+}
+
+.apollo-sidebar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  padding: 22px 24px;
+}
+
+.apollo-case-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 6px 0;
+}
+
+.apollo-case-subtitle {
+  font-size: 14px;
+  color: #475569;
+  margin: 0 0 18px 0;
+}
+
+.apollo-required-legend {
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.req-star {
+  color: #dc2626;
+  font-weight: 700;
+  margin-right: 3px;
+}
+
+.apollo-type-selector {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.apollo-type-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.apollo-type-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.apollo-type-btn {
+  flex: 1 1 220px;
+  text-align: left;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.apollo-type-btn:hover {
+  border-color: #0f5c6e;
+  background: #f0f9fa;
+}
+
+.apollo-type-btn.active {
+  border-color: #0f5c6e;
+  background: #eef7f8;
+  box-shadow: 0 0 0 1px #0f5c6e;
+}
+
+.apollo-type-btn-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.apollo-type-btn-desc {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.apollo-form-group {
+  margin-bottom: 18px;
+}
+
+.apollo-form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.apollo-form-group .form-control {
+  border-radius: 6px;
+  border-color: #cbd5e1;
+  box-shadow: none;
+}
+
+.apollo-form-group .form-control:focus {
+  border-color: #0f5c6e;
+  box-shadow: 0 0 0 2px rgba(15, 92, 110, 0.15);
+}
+
+.apollo-either-hint {
+  font-size: 12px;
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.apollo-attach-box {
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 12px 14px;
+  background: #f8fafc;
+}
+
+.apollo-attach-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+}
+
+.apollo-attach-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.apollo-submit-btn {
+  width: 100%;
+  background-color: #0f5c6e;
+  border-color: #0f5c6e;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+.apollo-submit-btn:hover,
+.apollo-submit-btn:focus {
+  background-color: #0b4755;
+  border-color: #0b4755;
+  color: #ffffff;
+}
+
+.apollo-req-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin: 18px 0 8px 0;
+}
+
+.apollo-req-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.apollo-req-pill {
+  display: inline-block;
+  font-size: 12px;
+  color: #0f5c6e;
+  background: #f0f9fa;
+  border: 1px solid #0f5c6e;
+  border-radius: 4px;
+  padding: 2px 8px;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>apollo-case-submission</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Case Submission</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>snc_external,snc_internal</roles>
+        <script><![CDATA[(function() {
+  data.isLoggedIn = gs.isLoggedIn();
+  data.patientExists = false;
+  data.patientSysId = '';
+  data.patientDisplay = '';
+
+  var requestedType = $sp.getParameter('case_type') || 'grievance';
+  if (requestedType !== 'grievance' && requestedType !== 'service_request') {
+    requestedType = 'grievance';
+  }
+  data.selectedType = requestedType;
+
+  if (!data.isLoggedIn) {
+    return;
+  }
+
+  var patientGr = new GlideRecord('x_2223823_apollo_0_patient');
+  patientGr.addQuery('user', gs.getUserID());
+  patientGr.setLimit(1);
+  patientGr.query();
+
+  if (!patientGr.next()) {
+    return;
+  }
+
+  data.patientExists = true;
+  data.patientSysId = patientGr.getUniqueValue();
+  var pName = patientGr.getDisplayValue('name') || gs.getUserDisplayName() || '';
+  var pNum = patientGr.getValue('number') || '';
+  data.patientDisplay = pNum ? (pName + ' (' + pNum + ')') : pName;
+
+  function listAttachmentsByGuid(guid) {
+    var list = [];
+    if (!guid) return list;
+    var attGr = new GlideRecord('sys_attachment');
+    attGr.addQuery('table_sys_id', guid);
+    attGr.orderBy('sys_created_on');
+    attGr.query();
+    while (attGr.next()) {
+      list.push({
+        sys_id: attGr.getUniqueValue(),
+        file_name: attGr.getValue('file_name') || '',
+        size_bytes: attGr.getValue('size_bytes') || '0'
+      });
+    }
+    return list;
+  }
+
+  if (input && input.action === 'list_attachments') {
+    data.attachments = listAttachmentsByGuid(String(input.attachmentGuid || ''));
+    return;
+  }
+
+  if (input && input.action === 'delete_attachment') {
+    var delGuid = String(input.attachmentGuid || '');
+    var delAttId = String(input.attSysId || '');
+    if (delGuid && delAttId) {
+      var delGr = new GlideRecord('sys_attachment');
+      delGr.addQuery('sys_id', delAttId);
+      delGr.addQuery('table_sys_id', delGuid);
+      delGr.query();
+      if (delGr.next()) {
+        delGr.deleteRecord();
+      }
+    }
+    data.attachments = listAttachmentsByGuid(delGuid);
+    return;
+  }
+
+  if (input && input.action === 'submit_case') {
+    var caseType = String(input.caseType || 'grievance');
+    var f = input.form || {};
+    var hospitalId = String(f.u_hospital || '').trim();
+    var description = String(f.description || '').trim();
+    var attachmentGuid = String(input.attachmentGuid || '').trim();
+
+    if (!hospitalId) {
+      data.submitResult = { success: false, error: 'Hospital is required.' };
+      return;
+    }
+    if (!description) {
+      data.submitResult = { success: false, error: 'Description is required.' };
+      return;
+    }
+
+    function verifyPatientOwned(tableName, sysId) {
+      if (!sysId) return true;
+      var refGr = new GlideRecord(tableName);
+      if (!refGr.get(sysId)) return false;
+      return String(refGr.getValue('patient')) === String(data.patientSysId);
+    }
+
+    if (caseType === 'grievance') {
+      var cat = String(f.category || '').trim();
+      var sub = String(f.subcategory || '').trim();
+      var adm = String(f.admission || '').trim();
+      var appt = String(f.appointment || '').trim();
+      var inv = String(f.invoice || '').trim();
+      var lab = String(f.lab_test_result || '').trim();
+      var loc = String(f.location || '').trim();
+
+      if (!cat || !sub) {
+        data.submitResult = { success: false, error: 'Category and Subcategory are required.' };
+        return;
+      }
+
+      if (!verifyPatientOwned('x_2223823_apollo_0_admissions', adm) ||
+          !verifyPatientOwned('x_2223823_apollo_0_appointment', appt) ||
+          !verifyPatientOwned('x_2223823_apollo_0_invoice', inv) ||
+          !verifyPatientOwned('x_2223823_apollo_0_lab_test_result', lab)) {
+        data.submitResult = { success: false, error: 'Invalid reference record selected.' };
+        return;
+      }
+
+      var mandAdm = ['131', '132', '133', '102', '103', '111', '112', '145'];
+      if (mandAdm.indexOf(sub) > -1 && !adm) {
+        data.submitResult = { success: false, error: 'Admission is required for the selected subcategory.' };
+        return;
+      }
+      if ((sub === '121' || sub === '125') && !adm && !appt) {
+        data.submitResult = { success: false, error: 'Please provide either an Admission or an Appointment record.' };
+        return;
+      }
+      if (sub === '123' && !adm && !inv) {
+        data.submitResult = { success: false, error: 'Please provide either an Admission or an Invoice record.' };
+        return;
+      }
+      if (sub === '142' && !appt) {
+        data.submitResult = { success: false, error: 'Appointment is required for the selected subcategory.' };
+        return;
+      }
+      if (sub === '143' && !lab) {
+        data.submitResult = { success: false, error: 'Lab Test Result is required for the selected subcategory.' };
+        return;
+      }
+      if (sub === '144' && !inv) {
+        data.submitResult = { success: false, error: 'Invoice is required for the selected subcategory.' };
+        return;
+      }
+
+      var griGr = new GlideRecord('x_617936_grievan_0_grievance_case');
+      griGr.initialize();
+      griGr.setValue('u_patient', data.patientSysId);
+      griGr.setValue('consumer', data.patientSysId);
+      griGr.setValue('u_hospital', hospitalId);
+      griGr.setValue('category', cat);
+      griGr.setValue('subcategory', sub);
+      if (adm) griGr.setValue('admission', adm);
+      if (appt) griGr.setValue('appointment', appt);
+      if (inv) griGr.setValue('invoice', inv);
+      if (lab) griGr.setValue('lab_test_result', lab);
+      if (loc) griGr.setValue('location', loc);
+      griGr.setValue('description', description);
+      griGr.setValue('short_description', description.length > 120 ? (description.substring(0, 117) + '...') : description);
+      griGr.setValue('contact_type', 'web');
+      griGr.setValue('state', '1');
+
+      var griSysId = griGr.insert();
+      if (!griSysId) {
+        data.submitResult = { success: false, error: 'Could not create Grievance Case. Please try again.' };
+        return;
+      }
+
+      if (attachmentGuid) {
+        var gAtt = new GlideRecord('sys_attachment');
+        gAtt.addQuery('table_sys_id', attachmentGuid);
+        gAtt.query();
+        while (gAtt.next()) {
+          gAtt.setValue('table_name', 'x_617936_grievan_0_grievance_case');
+          gAtt.setValue('table_sys_id', griSysId);
+          gAtt.update();
+        }
+      }
+
+      data.submitResult = {
+        success: true,
+        sys_id: griSysId,
+        table: 'x_617936_grievan_0_grievance_case'
+      };
+      return;
+    }
+
+    // Service Request Case
+    var svcCat = String(f.service_catalog || '').trim();
+    var svcReq = String(f.service_request || '').trim();
+    var neededAtRaw = String(f.needed_at || '').trim();
+
+    if (!svcCat) {
+      data.submitResult = { success: false, error: 'Service is required.' };
+      return;
+    }
+
+    // Validate Service is enabled for the selected Hospital
+    var hsCheck = new GlideRecord('x_2223823_apollo_0_hospital_service');
+    hsCheck.addQuery('hospital', hospitalId);
+    hsCheck.addQuery('service', svcCat);
+    hsCheck.addQuery('enabled', true);
+    hsCheck.setLimit(1);
+    hsCheck.query();
+    if (!hsCheck.hasNext()) {
+      data.submitResult = { success: false, error: 'Selected Service is not available at the selected Hospital.' };
+      return;
+    }
+
+    if (!neededAtRaw) {
+      data.submitResult = { success: false, error: 'Needed at date/time is required.' };
+      return;
+    }
+
+    var neededAtFormatted = neededAtRaw.replace('T', ' ');
+    if (neededAtFormatted.length === 16) {
+      neededAtFormatted += ':00';
+    }
+    var gdt = new GlideDateTime();
+    gdt.setDisplayValue(neededAtFormatted);
+    if (!gdt.isValid() || gdt.getNumericValue() <= new GlideDateTime().getNumericValue()) {
+      data.submitResult = { success: false, error: 'Needed at must be a valid future date and time.' };
+      return;
+    }
+
+    if (svcReq) {
+      var reqItemGr = new GlideRecord('sc_req_item');
+      if (!reqItemGr.get(svcReq)) {
+        data.submitResult = { success: false, error: 'Invalid Service Request selected.' };
+        return;
+      }
+      var varPatient = (reqItemGr.variables && reqItemGr.variables.requested_for) ? String(reqItemGr.variables.requested_for) : '';
+      var reqForUser = String(reqItemGr.request.requested_for || '');
+      if (varPatient !== String(data.patientSysId) && reqForUser !== String(gs.getUserID())) {
+        data.submitResult = { success: false, error: 'Invalid Service Request selected.' };
+        return;
+      }
+    }
+
+    var srGr = new GlideRecord('x_617936_service_1_service_request_case');
+    srGr.initialize();
+    srGr.setValue('u_patient', data.patientSysId);
+    srGr.setValue('consumer', data.patientSysId);
+    srGr.setValue('u_hospital', hospitalId);
+    srGr.setValue('service_catalog', svcCat);
+    if (svcReq) srGr.setValue('service_request', svcReq);
+    srGr.setValue('needed_at', gdt.getValue());
+    srGr.setValue('description', description);
+    srGr.setValue('short_description', description.length > 120 ? (description.substring(0, 117) + '...') : description);
+    srGr.setValue('contact_type', 'web');
+    srGr.setValue('state', '1');
+
+    var srSysId = srGr.insert();
+    if (!srSysId) {
+      data.submitResult = { success: false, error: 'Could not create Service Request Case. Please try again.' };
+      return;
+    }
+
+    if (attachmentGuid) {
+      var sAtt = new GlideRecord('sys_attachment');
+      sAtt.addQuery('table_sys_id', attachmentGuid);
+      sAtt.query();
+      while (sAtt.next()) {
+        sAtt.setValue('table_name', 'x_617936_service_1_service_request_case');
+        sAtt.setValue('table_sys_id', srSysId);
+        sAtt.update();
+      }
+    }
+
+    data.submitResult = {
+      success: true,
+      sys_id: srSysId,
+      table: 'x_617936_service_1_service_request_case'
+    };
+    return;
+  }
+
+  // Initial load: generate GUID for attachments & load reference lists server-side
+  data.attachmentGuid = gs.generateGUID();
+
+  // 1. Active Hospitals
+  data.hospitals = [];
+  var hosGr = new GlideRecord('x_2223823_apollo_0_hospital');
+  hosGr.addActiveQuery();
+  hosGr.orderBy('name');
+  hosGr.query();
+  while (hosGr.next()) {
+    data.hospitals.push({
+      sys_id: hosGr.getUniqueValue(),
+      label: hosGr.getDisplayValue() || hosGr.getValue('name') || hosGr.getValue('number')
+    });
+  }
+
+  // 2. Grievance Categories & Subcategories
+  data.categories = [];
+  data.subcategories = [];
+  var chGr = new GlideRecord('sys_choice');
+  chGr.addQuery('name', 'x_617936_grievan_0_grievance_case');
+  chGr.addQuery('element', 'IN', 'category,subcategory');
+  chGr.addQuery('inactive', false);
+  chGr.addQuery('language', 'en');
+  chGr.orderBy('sequence');
+  chGr.query();
+  while (chGr.next()) {
+    var item = {
+      value: chGr.getValue('value'),
+      label: chGr.getValue('label'),
+      dependent_value: chGr.getValue('dependent_value') || ''
+    };
+    if (chGr.getValue('element') === 'category') {
+      data.categories.push(item);
+    } else {
+      data.subcategories.push(item);
+    }
+  }
+
+  // 3. Patient-scoped Admissions
+  data.admissions = [];
+  var admGr = new GlideRecord('x_2223823_apollo_0_admissions');
+  admGr.addQuery('patient', data.patientSysId);
+  admGr.orderByDesc('sys_created_on');
+  admGr.setLimit(50);
+  admGr.query();
+  while (admGr.next()) {
+    data.admissions.push({
+      sys_id: admGr.getUniqueValue(),
+      hospital: admGr.getValue('hospital') || '',
+      label: (admGr.getDisplayValue() || admGr.getUniqueValue()) + (admGr.getValue('reason') ? (' - ' + admGr.getValue('reason')) : '')
+    });
+  }
+
+  // 4. Patient-scoped Appointments
+  data.appointments = [];
+  var apptGr = new GlideRecord('x_2223823_apollo_0_appointment');
+  apptGr.addQuery('patient', data.patientSysId);
+  apptGr.orderByDesc('start_time');
+  apptGr.setLimit(50);
+  apptGr.query();
+  while (apptGr.next()) {
+    data.appointments.push({
+      sys_id: apptGr.getUniqueValue(),
+      hospital: apptGr.getValue('hospital') || '',
+      label: (apptGr.getValue('number') || apptGr.getDisplayValue()) + (apptGr.getDisplayValue('start_time') ? (' - ' + apptGr.getDisplayValue('start_time')) : '')
+    });
+  }
+
+  // 5. Patient-scoped Invoices
+  data.invoices = [];
+  var invGr = new GlideRecord('x_2223823_apollo_0_invoice');
+  invGr.addQuery('patient', data.patientSysId);
+  invGr.orderByDesc('sys_created_on');
+  invGr.setLimit(50);
+  invGr.query();
+  while (invGr.next()) {
+    data.invoices.push({
+      sys_id: invGr.getUniqueValue(),
+      hospital: invGr.getValue('hospital') || '',
+      label: invGr.getValue('number') || invGr.getDisplayValue()
+    });
+  }
+
+  // 6. Patient-scoped Lab Test Results
+  data.labTestResults = [];
+  var labGr = new GlideRecord('x_2223823_apollo_0_lab_test_result');
+  labGr.addQuery('patient', data.patientSysId);
+  labGr.orderByDesc('sys_created_on');
+  labGr.setLimit(50);
+  labGr.query();
+  while (labGr.next()) {
+    data.labTestResults.push({
+      sys_id: labGr.getUniqueValue(),
+      hospital: labGr.getValue('hospital') || '',
+      label: (labGr.getValue('number') || labGr.getDisplayValue()) + (labGr.getDisplayValue('lab_test') ? (' - ' + labGr.getDisplayValue('lab_test')) : '')
+    });
+  }
+
+  // 7. Locations
+  data.locations = [];
+  var locGr = new GlideRecord('cmn_location');
+  locGr.orderBy('name');
+  locGr.setLimit(100);
+  locGr.query();
+  while (locGr.next()) {
+    data.locations.push({
+      sys_id: locGr.getUniqueValue(),
+      label: locGr.getDisplayValue()
+    });
+  }
+
+  // 8. Hospital-Service mapping & Apollo Services
+  data.hospitalServices = {};
+  var hsGr = new GlideRecord('x_2223823_apollo_0_hospital_service');
+  hsGr.addQuery('enabled', true);
+  hsGr.query();
+  while (hsGr.next()) {
+    var hId = String(hsGr.getValue('hospital') || '');
+    var sId = String(hsGr.getValue('service') || '');
+    if (hId && sId) {
+      if (!data.hospitalServices[hId]) {
+        data.hospitalServices[hId] = [];
+      }
+      if (data.hospitalServices[hId].indexOf(sId) === -1) {
+        data.hospitalServices[hId].push(sId);
+      }
+    }
+  }
+
+  data.services = [];
+  var svcIds = [];
+  var svcGr = new GlideRecord('sc_cat_item');
+  svcGr.addQuery('sys_scope', '87c1422693c89b507b3a7c5efaba1008');
+  svcGr.addQuery('sys_class_name', 'sc_cat_item');
+  svcGr.addActiveQuery();
+  svcGr.orderBy('name');
+  svcGr.query();
+  while (svcGr.next()) {
+    var id = svcGr.getUniqueValue();
+    svcIds.push(id);
+    data.services.push({
+      sys_id: id,
+      label: svcGr.getDisplayValue('name')
+    });
+  }
+
+  // 9. Patient-scoped Service Requests
+  data.serviceRequests = [];
+  if (svcIds.length > 0) {
+    var sreqGr = new GlideRecord('sc_req_item');
+    sreqGr.addQuery('cat_item', 'IN', svcIds.join(','));
+    sreqGr.orderByDesc('sys_created_on');
+    sreqGr.setLimit(100);
+    sreqGr.query();
+    while (sreqGr.next()) {
+      var varPat = (sreqGr.variables && sreqGr.variables.requested_for) ? String(sreqGr.variables.requested_for) : '';
+      var reqUser = String(sreqGr.request.requested_for || '');
+      if (varPat === String(data.patientSysId) || reqUser === String(gs.getUserID())) {
+        var varHosp = (sreqGr.variables && sreqGr.variables.hospital) ? String(sreqGr.variables.hospital) : '';
+        if (!varHosp && sreqGr.isValidField('x_2223823_apollo_0_hospital')) {
+          varHosp = String(sreqGr.getValue('x_2223823_apollo_0_hospital') || '');
+        }
+        data.serviceRequests.push({
+          sys_id: sreqGr.getUniqueValue(),
+          cat_item: sreqGr.getValue('cat_item') || '',
+          hospital: varHosp,
+          label: (sreqGr.getValue('number') || '') + (sreqGr.getDisplayValue('cat_item') ? (' - ' + sreqGr.getDisplayValue('cat_item')) : '')
+        });
+      }
+    }
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-14 06:06:39</sys_created_on>
+        <sys_id>1e525cd3478d1bd0273a565a516d439e</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Case Submission</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sp_widget_1e525cd3478d1bd0273a565a516d439e</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-14 12:35:45</sys_updated_on>
+        <template><![CDATA[<div class="apollo-case-page">
+  <div ng-if="!c.data.isLoggedIn" class="apollo-card">
+    <h2 class="apollo-case-title">${Submit a Case}</h2>
+    <div class="alert alert-warning" role="alert">
+      ${Please log in to your Apollo Hospital patient account to submit a Grievance or Service Request.}
+    </div>
+  </div>
+
+  <div ng-if="c.data.isLoggedIn && !c.data.patientExists" class="apollo-card">
+    <h2 class="apollo-case-title">${Submit a Case}</h2>
+    <div class="alert alert-info" role="alert">
+      ${No Patient profile was found for your user account. Please complete your patient registration or contact support.}
+    </div>
+  </div>
+
+  <div ng-if="c.data.isLoggedIn && c.data.patientExists" class="row">
+    <div class="col-md-9 col-sm-12">
+      <div class="apollo-card">
+        <h2 class="apollo-case-title">${How can we help you?}</h2>
+        <p class="apollo-case-subtitle">
+          ${Select whether you want to report a grievance or raise a service request, and our Apollo Hospital support team will assist you.}
+        </p>
+
+        <div class="apollo-required-legend">
+          <span class="req-star">*</span> ${Indicates required}
+        </div>
+
+        <div ng-if="c.errorMsg" class="alert alert-danger" role="alert">
+          {{c.errorMsg}}
+        </div>
+
+        <div class="apollo-type-selector">
+          <span class="apollo-type-label"><span class="req-star">*</span> ${Case Type}</span>
+          <div class="apollo-type-options">
+            <button type="button"
+                    class="apollo-type-btn"
+                    ng-class="{'active': c.caseType === 'grievance'}"
+                    ng-click="c.selectCaseType('grievance')">
+              <div class="apollo-type-btn-title">${Grievance Case}</div>
+              <div class="apollo-type-btn-desc">${Report an issue with hygiene, food, staff, facilities, billing, or care}</div>
+            </button>
+            <button type="button"
+                    class="apollo-type-btn"
+                    ng-class="{'active': c.caseType === 'service_request'}"
+                    ng-click="c.selectCaseType('service_request')">
+              <div class="apollo-type-btn-title">${Service Request Case}</div>
+              <div class="apollo-type-btn-desc">${Request hospital services such as ambulance, housekeeping, wheelchair, or lab tests}</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Common: Patient (auto-populated & locked) -->
+        <div class="apollo-form-group">
+          <label for="apollo_patient"><span class="req-star">*</span> ${Patient}</label>
+          <input id="apollo_patient" type="text" class="form-control" ng-value="c.data.patientDisplay" readonly />
+        </div>
+
+        <!-- Common: Hospital -->
+        <div class="apollo-form-group">
+          <label for="apollo_hospital"><span class="req-star">*</span> ${Hospital}</label>
+          <select id="apollo_hospital" class="form-control" ng-model="c.form.u_hospital" ng-change="c.onHospitalChange()">
+            <option value="">-- None --</option>
+            <option ng-repeat="h in c.data.hospitals" value="{{h.sys_id}}">{{h.label}}</option>
+          </select>
+        </div>
+
+        <!-- GRIEVANCE CASE FIELDS -->
+        <div ng-if="c.caseType === 'grievance'">
+          <div class="row">
+            <div class="col-sm-6 apollo-form-group">
+              <label for="apollo_category"><span class="req-star">*</span> ${Category}</label>
+              <select id="apollo_category" class="form-control" ng-model="c.form.category" ng-change="c.onCategoryChange()">
+                <option value="">-- None --</option>
+                <option ng-repeat="cat in c.data.categories" value="{{cat.value}}">{{cat.label}}</option>
+              </select>
+            </div>
+            <div class="col-sm-6 apollo-form-group">
+              <label for="apollo_subcategory"><span class="req-star">*</span> ${Subcategory}</label>
+              <select id="apollo_subcategory" class="form-control" ng-model="c.form.subcategory" ng-change="c.onSubcategoryChange()" ng-disabled="!c.form.category">
+                <option value="">-- None --</option>
+                <option ng-repeat="sub in c.getSubcategories()" value="{{sub.value}}">{{sub.label}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div ng-if="c.refRules.eitherHint" class="apollo-either-hint">
+            {{c.refRules.eitherHint}}
+          </div>
+
+          <div ng-if="c.refRules.showAdmission" class="apollo-form-group">
+            <label for="apollo_admission">
+              <span ng-if="c.refRules.reqAdmission" class="req-star">*</span> ${Admission}
+            </label>
+            <select id="apollo_admission" class="form-control" ng-model="c.form.admission">
+              <option value="">-- None --</option>
+              <option ng-repeat="a in c.getFilteredByHospital(c.data.admissions)" value="{{a.sys_id}}">{{a.label}}</option>
+            </select>
+          </div>
+
+          <div ng-if="c.refRules.showAppointment" class="apollo-form-group">
+            <label for="apollo_appointment">
+              <span ng-if="c.refRules.reqAppointment" class="req-star">*</span> ${Appointment}
+            </label>
+            <select id="apollo_appointment" class="form-control" ng-model="c.form.appointment">
+              <option value="">-- None --</option>
+              <option ng-repeat="ap in c.getFilteredByHospital(c.data.appointments)" value="{{ap.sys_id}}">{{ap.label}}</option>
+            </select>
+          </div>
+
+          <div ng-if="c.refRules.showInvoice" class="apollo-form-group">
+            <label for="apollo_invoice">
+              <span ng-if="c.refRules.reqInvoice" class="req-star">*</span> ${Invoice}
+            </label>
+            <select id="apollo_invoice" class="form-control" ng-model="c.form.invoice">
+              <option value="">-- None --</option>
+              <option ng-repeat="inv in c.getFilteredByHospital(c.data.invoices)" value="{{inv.sys_id}}">{{inv.label}}</option>
+            </select>
+          </div>
+
+          <div ng-if="c.refRules.showLabTest" class="apollo-form-group">
+            <label for="apollo_lab">
+              <span ng-if="c.refRules.reqLabTest" class="req-star">*</span> ${Lab Test Result}
+            </label>
+            <select id="apollo_lab" class="form-control" ng-model="c.form.lab_test_result">
+              <option value="">-- None --</option>
+              <option ng-repeat="lab in c.getFilteredByHospital(c.data.labTestResults)" value="{{lab.sys_id}}">{{lab.label}}</option>
+            </select>
+          </div>
+
+          <div class="apollo-form-group">
+            <label for="apollo_location">${Location}</label>
+            <select id="apollo_location" class="form-control" ng-model="c.form.location">
+              <option value="">-- None --</option>
+              <option ng-repeat="loc in c.data.locations" value="{{loc.sys_id}}">{{loc.label}}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SERVICE REQUEST CASE FIELDS -->
+        <div ng-if="c.caseType === 'service_request'">
+          <div class="row">
+            <div class="col-sm-6 apollo-form-group">
+              <label for="apollo_service"><span class="req-star">*</span> ${Service}</label>
+              <select id="apollo_service" class="form-control" ng-model="c.form.service_catalog" ng-change="c.onServiceChange()" ng-disabled="!c.form.u_hospital">
+                <option value="">{{c.form.u_hospital ? '-- None --' : '-- Select Hospital first --'}}</option>
+                <option ng-repeat="svc in c.getFilteredServices()" value="{{svc.sys_id}}">{{svc.label}}</option>
+              </select>
+            </div>
+            <div class="col-sm-6 apollo-form-group">
+              <label for="apollo_service_req">${Service Request}</label>
+              <select id="apollo_service_req" class="form-control" ng-model="c.form.service_request" ng-disabled="!c.form.service_catalog">
+                <option value="">-- None --</option>
+                <option ng-repeat="sr in c.getFilteredServiceRequests()" value="{{sr.sys_id}}">{{sr.label}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="apollo-form-group">
+            <label for="apollo_needed_at"><span class="req-star">*</span> ${Needed at}</label>
+            <input id="apollo_needed_at" type="datetime-local" class="form-control" ng-model="c.form.needed_at" />
+          </div>
+        </div>
+
+        <!-- Common: Description -->
+        <div class="apollo-form-group">
+          <label for="apollo_description"><span class="req-star">*</span> ${Description}</label>
+          <textarea id="apollo_description" rows="4" class="form-control" ng-model="c.form.description" placeholder="${Please describe the issue or service you need...}"></textarea>
+        </div>
+
+        <!-- Common: Attachments -->
+        <div class="apollo-form-group">
+          <label>${Attachments}</label>
+          <div class="apollo-attach-box">
+            <input type="file" multiple onchange="angular.element(this).scope().c.onFilesSelected(this.files); this.value='';" />
+            <ul class="apollo-attach-list" ng-if="c.attachments.length > 0">
+              <li ng-repeat="att in c.attachments">
+                <span><i class="fa fa-paperclip"></i> {{att.file_name}}</span>
+                <button type="button" class="btn btn-xs btn-link text-danger" ng-click="c.removeAttachment(att.sys_id)">${Remove}</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-12">
+      <div class="apollo-sidebar-card">
+        <button type="button"
+                class="btn apollo-submit-btn"
+                ng-disabled="c.submitting"
+                ng-click="c.submitForm()">
+          <span ng-if="!c.submitting">${Submit}</span>
+          <span ng-if="c.submitting">${Submitting...}</span>
+        </button>
+
+        <div>
+          <div class="apollo-req-heading">${Required information}</div>
+          <div class="apollo-req-pills">
+            <span class="apollo-req-pill" ng-repeat="pill in c.getRequiredPills()">{{pill}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

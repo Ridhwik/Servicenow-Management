@@ -34,34 +34,101 @@
  * Order: 100
  * Insert: true
  * Update: true
- * Condition: current.status.changes() || current.operation() == 'insert'
  */
 (function executeRule(current, previous /*null when async*/) {
 
     try {
         var utils = new x_2223823_apollo_0.ApolloPaymentUtils();
         utils.onPaymentStatusChanged(current);
+
+        // Cash payment confirmation flow:
+        // Only run when a non-refund Cash payment is Succeeded
+        var payStatus = String(current.getValue('status') || '').toLowerCase();
+        var payMode = String(current.getValue('mode') || '').toLowerCase();
+        var payKind = String(current.getValue('kind') || 'payment').toLowerCase();
+
+        if (payStatus !== 'succeeded' || payMode !== 'cash' || payKind === 'refund') {
+            return;
+        }
+
+        var invoiceId = current.getValue('invoice');
+        if (!invoiceId) {
+            return;
+        }
+
+        // 1. Re-fetch Invoice after onPaymentStatusChanged and verify status is 'paid'
+        var invGr = new GlideRecord('x_2223823_apollo_0_invoice');
+        if (!invGr.get(invoiceId)) {
+            return;
+        }
+        if (String(invGr.getValue('status') || '').toLowerCase() !== 'paid') {
+            return;
+        }
+
+        // 2. Resolve the linked Appointment (from Payment, Invoice, or Appointment Charge Line)
+        var aptId = current.getValue('appointment') || invGr.getValue('appointment');
+        if (!aptId) {
+            var findAptCl = new GlideRecord('x_2223823_apollo_0_charge_line');
+            findAptCl.addQuery('invoice', invoiceId);
+            findAptCl.addQuery('source_table', 'x_2223823_apollo_0_appointment');
+            findAptCl.addNotNullQuery('source_record');
+            findAptCl.setLimit(1);
+            findAptCl.query();
+            if (findAptCl.next()) {
+                aptId = findAptCl.getValue('source_record');
+            }
+        }
+        if (!aptId) {
+            return;
+        }
+
+        // 3. Check if the Appointment's non-cancelled charge line(s) are all 'paid'
+        var clGr = new GlideRecord('x_2223823_apollo_0_charge_line');
+        clGr.addQuery('source_table', 'x_2223823_apollo_0_appointment');
+        clGr.addQuery('source_record', aptId);
+        clGr.addQuery('status', '!=', 'cancelled');
+        clGr.query();
+
+        var hasChargeLine = false;
+        var allChargeLinesPaid = true;
+        while (clGr.next()) {
+            hasChargeLine = true;
+            if (String(clGr.getValue('status') || '').toLowerCase() !== 'paid') {
+                allChargeLinesPaid = false;
+                break;
+            }
+        }
+
+        if (!hasChargeLine || !allChargeLinesPaid) {
+            return;
+        }
+
+        // 4. Move Appointment from Requested ('1') to Confirmed ('3')
+        var aptGr = new GlideRecord('x_2223823_apollo_0_appointment');
+        if (aptGr.get(aptId) && String(aptGr.getValue('status') || '') === '1') {
+            aptGr.setValue('status', '3');
+            aptGr.update();
+        }
     } catch (e) {
         gs.error('[Apollo - Sync Payment to Invoice and Charge Lines] Error: ' + e.message);
     }
 
-})(current, previous);
-]]></script>
+})(current, previous);]]></script>
         <sys_class_name>sys_script</sys_class_name>
         <sys_created_by>fateh.meena</sys_created_by>
         <sys_created_on>2026-11-24 05:39:50</sys_created_on>
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>e66cc170473cd310273a565a516d43e5</sys_id>
-        <sys_mod_count>0</sys_mod_count>
+        <sys_mod_count>1</sys_mod_count>
         <sys_name>Apollo - Sync Payment to Invoice and Charge Lines</sys_name>
         <sys_overrides/>
         <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
         <sys_policy/>
         <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
         <sys_update_name>sys_script_e66cc170473cd310273a565a516d43e5</sys_update_name>
-        <sys_updated_by>fateh.meena</sys_updated_by>
-        <sys_updated_on>2026-11-24 05:39:50</sys_updated_on>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 09:12:51</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>

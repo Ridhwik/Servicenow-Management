@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="question_choice">
+    <question_choice action="INSERT_OR_UPDATE">
+        <inactive>false</inactive>
+        <order>100</order>
+        <published_ref/>
+        <question display_value="Gender">548be4fe47fcd350273a565a516d43e8</question>
+        <sys_class_name>question_choice</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-11-30 10:02:31</sys_created_on>
+        <sys_id>fc12057647f01750273a565a516d43a4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Male</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>question_choice_fc12057647f01750273a565a516d43a4</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-11-30 10:02:31</sys_updated_on>
+        <text>Male</text>
+        <value>Male</value>
+    </question_choice>
+    <fx_price action="delete_multiple" query="id=fc12057647f01750273a565a516d43a4"/>
+</record_update>

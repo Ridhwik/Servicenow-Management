@@ -9,7 +9,7 @@
         <element default="true" function_definition="true" label="Active" max_length="255" name="active" type="boolean"/>
         <element label="Reason For Visit" max_length="40" name="reason" type="string"/>
         <element label="Start" mandatory="true" max_length="255" name="start_time" type="glide_date_time"/>
-        <element attributes="edge_encryption_enabled=true" choice="1" label="Status" mandatory="true" max_length="255" name="status" type="choice">
+        <element attributes="edge_encryption_enabled=true" choice="3" default="1" label="Status" mandatory="true" max_length="255" name="status" type="choice">
             <choice>
                 <element inactive_on_update="false" label="Rescheduled" sequence="8" value="9"/>
                 <element inactive_on_update="false" label="In Consultation" sequence="4" value="5"/>

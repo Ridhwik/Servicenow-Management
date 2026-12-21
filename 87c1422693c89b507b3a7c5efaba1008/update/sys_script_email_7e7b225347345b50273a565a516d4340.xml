@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_email">
+    <sys_script_email action="INSERT_OR_UPDATE">
+        <name>apollo_telegram_link</name>
+        <new_lines_to_html>false</new_lines_to_html>
+        <script><![CDATA[(function runMailScript(current, template, email, email_action, event) {
+    var FIELD_CHAT_ID = 'x_2223823_apollo_0_telegram_chat_id';
+    var FIELD_TOKEN = 'x_2223823_apollo_0_telegram_link_token';
+    var FIELD_EXPIRES = 'x_2223823_apollo_0_telegram_token_expires';
+    var PROP_BOT_USERNAME = 'x_2223823_apollo_0.telegram.bot_username';
+    var TOKEN_TTL_SECONDS = 48 * 60 * 60; // 48 hours
+
+    if (!current || !current.user) {
+        return;
+    }
+
+    var userId = current.getValue('user');
+    if (!userId) {
+        return;
+    }
+
+    var userGr = new GlideRecord('sys_user');
+    if (!userGr.get(userId)) {
+        return;
+    }
+
+    var isActive = (userGr.getValue('active') === '1' || userGr.getValue('active') === 'true');
+    if (!isActive) {
+        return;
+    }
+
+    var existingChatId = (userGr.getValue(FIELD_CHAT_ID) || '').trim();
+    if (existingChatId) {
+        template.print(
+            '<div style="background-color: #eefaf3; border-left: 4px solid #28a745; padding: 12px; margin: 15px 0;">' +
+            '<p style="margin: 0; font-size: 14px; color: #1e7e34;"><strong>Telegram Connected:</strong> Your Telegram account is already linked for instant Apollo Hospitals notifications.</p>' +
+            '</div>'
+        );
+        return;
+    }
+
+    var botUsername = (gs.getProperty(PROP_BOT_USERNAME, '') || '').trim().replace(/^@/, '');
+    if (!botUsername) {
+        gs.warn('[apollo_telegram_link] Bot username property is not configured.');
+        return;
+    }
+
+    // Generate 32-char URL-safe single-use token (matches webhook /^[A-Za-z0-9_-]{16,64}$/)
+    var token = gs.generateGUID().replace(/-/g, '');
+    var expiresGdt = new GlideDateTime();
+    expiresGdt.addSeconds(TOKEN_TTL_SECONDS);
+
+    userGr.setValue(FIELD_TOKEN, token);
+    userGr.setValue(FIELD_EXPIRES, expiresGdt.getValue());
+    if (!userGr.update()) {
+        gs.error('[apollo_telegram_link] Failed to store Telegram link token for user ' + userId);
+        return;
+    }
+
+    var deepLink = 'https://t.me/' + encodeURIComponent(botUsername) + '?start=' + encodeURIComponent(token);
+
+    template.print(
+        '<div style="background-color: #f0f7ff; border: 1px solid #cce3ff; border-radius: 8px; padding: 18px; margin: 20px 0; text-align: center;">' +
+        '<h3 style="margin: 0 0 8px 0; color: #0a2540; font-size: 16px;">Get Instant Alerts on Telegram</h3>' +
+        '<p style="margin: 0 0 16px 0; color: #444; font-size: 14px;">Connect your Telegram account to receive real-time appointment confirmations, payment receipts, and lab report notifications.</p>' +
+        '<a href="' + deepLink + '" target="_blank" rel="noopener" style="display: inline-block; background-color: #0088cc; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 15px; padding: 12px 24px; border-radius: 6px;">Connect Telegram Account</a>' +
+        '<p style="margin: 14px 0 4px 0; color: #666; font-size: 12px;">This single-use link expires in 48 hours. If the button does not work, copy and open this link:</p>' +
+        '<p style="margin: 0; font-size: 12px; word-break: break-all;"><a href="' + deepLink + '" style="color: #0066cc;">' + deepLink + '</a></p>' +
+        '</div>'
+    );
+})(current, template, email, email_action, event);
+]]></script>
+        <sys_class_name>sys_script_email</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-02 06:59:59</sys_created_on>
+        <sys_id>7e7b225347345b50273a565a516d4340</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>apollo_telegram_link</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_email_7e7b225347345b50273a565a516d4340</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-02 06:59:59</sys_updated_on>
+    </sys_script_email>
+</record_update>

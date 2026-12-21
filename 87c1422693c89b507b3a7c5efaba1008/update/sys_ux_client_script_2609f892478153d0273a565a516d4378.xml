@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Home default">4f556adf47b05b50273a565a516d4384</macroponent>
+        <name>rich_text_1/now_default/html</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function evaluateProperty({ api, helpers }) {
+    const hour = new Date().getHours();
+    let greeting = 'Good Evening!';
+
+    if (hour < 12) {
+        greeting = 'Good Morning!';
+    } else if (hour < 17) {
+        greeting = 'Good Afternoon!';
+    }
+
+    const userName =
+        (api &&
+            api.context &&
+            api.context.session &&
+            api.context.session.user &&
+            api.context.session.user.fullName) ||
+        'User';
+
+    const welcomeLine =
+        'Welcome to your clinical Workspace Dashboard. Here is an overview of your patients, schedules, and active workflows across ';
+
+    return `<div style="margin:0;padding:0;">` +
+        `<h1 style="margin:0;padding:0;line-height:1.25;">${greeting} <span style="color:#12729f;">${userName}</span></h1>` +
+        `<h3 style="margin:4px 0 0 0;padding:0;line-height:1.35;font-weight:400;">${welcomeLine} <span style="color:#12729f;">Apollo Hospitals</span></h3>` +
+        `</div>`;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-11 06:30:39</sys_created_on>
+        <sys_id>2609f892478153d0273a565a516d4378</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>rich_text_1/now_default/html</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_client_script_2609f892478153d0273a565a516d4378</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:30:39</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

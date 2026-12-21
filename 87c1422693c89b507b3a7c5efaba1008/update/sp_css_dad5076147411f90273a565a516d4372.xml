@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_css">
+    <sp_css action="INSERT_OR_UPDATE">
+        <css>/* Apollo Hospitals CSP Portal Theme Overrides
+ * Aligned with Apollo Hospital Master Layout email template
+ * Palette: #005f73 (Primary Teal), #014d5a (Dark Teal), #0a9396 (Mid Teal),
+ *          #e09f3e (Gold Accent), #eaf1f4 / #f7fafc (Surfaces), #2d3748 (Text)
+ */
+
+:root {
+  --apollo-teal-primary: #005f73;
+  --apollo-teal-dark: #014d5a;
+  --apollo-teal-mid: #0a9396;
+  --apollo-teal-soft: #2b7a8a;
+  --apollo-gold-accent: #e09f3e;
+  --apollo-surface-outer: #eaf1f4;
+  --apollo-surface-body: #f7fafc;
+  --apollo-surface-card: #ffffff;
+  --apollo-border: #e2e8f0;
+  --apollo-text-primary: #2d3748;
+  --apollo-text-secondary: #4a5568;
+  --apollo-text-muted: #718096;
+}
+
+body {
+  background-color: #f7fafc;
+  color: #2d3748;
+  font-family: "Lato", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #005f73;
+}
+
+a:hover,
+a:focus {
+  color: #014d5a;
+}
+
+/* Header / Navbar matching Apollo email header + signature gradient bar */
+nav.navbar-inverse {
+  background-color: #ffffff !important;
+  border-bottom: none !important;
+  box-shadow: 0 4px 16px rgba(0, 77, 90, 0.08);
+  position: relative;
+}
+
+nav.navbar-inverse::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #005f73 0%, #0a9396 50%, #e09f3e 100%);
+}
+
+nav.navbar-inverse .navbar-brand {
+  color: #005f73 !important;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+nav.navbar-inverse .navbar-header.nav-container .navbar-brand.navbar-brand-logo {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 16px !important;
+  margin: 0;
+}
+
+nav.navbar-inverse .navbar-header.nav-container .navbar-brand.navbar-brand-logo img {
+  position: static !important;
+  top: auto !important;
+  -webkit-transform: none !important;
+  -ms-transform: none !important;
+  transform: none !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+  height: 44px;
+  width: auto !important;
+  max-height: 44px !important;
+  max-width: 200px !important;
+  object-fit: contain;
+}
+
+nav.navbar-inverse .navbar-nav &gt; li &gt; a,
+nav.navbar-inverse .navbar-nav &gt; li &gt; a:focus {
+  color: #005f73 !important;
+  font-weight: 600;
+}
+
+nav.navbar-inverse .navbar-nav &gt; li &gt; a:hover {
+  color: #014d5a !important;
+  background-color: #eaf1f4 !important;
+}
+
+nav.navbar-inverse .navbar-nav &gt; .open &gt; a,
+nav.navbar-inverse .navbar-nav &gt; .open &gt; a:hover,
+nav.navbar-inverse .navbar-nav &gt; .open &gt; a:focus {
+  background-color: #eaf1f4 !important;
+  color: #014d5a !important;
+}
+
+nav.navbar-inverse .sub-navbar {
+  background-color: #f7fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+nav.navbar-inverse .navbar-header.nav-container .sub-navbar-overflow-entry-button {
+  border-color: #cbd5e0;
+}
+
+nav.navbar-inverse .navbar-header.nav-container .sub-navbar-overflow-entry-button .icon-bar {
+  background-color: #005f73;
+}
+
+nav.navbar-inverse .desktop-headersearch-icon,
+nav.navbar-inverse .mobile-header-search-icon {
+  color: #005f73 !important;
+}
+
+/* Homepage Hero Search Section (Option A: Rich Apollo Teal - Desktop &amp; Mobile) */
+div.banner-container,
+div.mob-ban-container.visible-xs {
+  background-color: #005f73 !important;
+  background-image: linear-gradient(135deg, #014d5a 0%, #005f73 62%, #067a82 100%) !important;
+  border-bottom: 3px solid #e09f3e;
+}
+
+div.mob-ban-container.visible-xs {
+  height: auto !important;
+  min-height: 140px;
+  padding-top: 22px !important;
+  padding-bottom: 24px !important;
+}
+
+.banner-container #homepage-search h2.sp-tagline-color,
+.banner-container #homepage-search .sp-tagline-color,
+.mob-ban-container #homepage-search h2.sp-tagline-color,
+.mob-ban-container #homepage-search .sp-tagline-color {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(1, 77, 90, 0.35);
+}
+
+.banner-container #homepage-search h2.sp-search-heading,
+.mob-ban-container #homepage-search h2.sp-search-heading {
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.banner-container #homepage-search div.sp-search-heading,
+.mob-ban-container #homepage-search div.sp-search-heading {
+  color: #fef3c7 !important;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.banner-container .vfa20ec02cb31020000f8d856634c9ce9 .input-group,
+.mob-ban-container .vfa20ec02cb31020000f8d856634c9ce9 .input-group {
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 8px 24px rgba(1, 77, 90, 0.28);
+}
+
+.banner-container .vfa20ec02cb31020000f8d856634c9ce9 .input-group .btn,
+.mob-ban-container .vfa20ec02cb31020000f8d856634c9ce9 .input-group .btn {
+  color: #005f73 !important;
+}
+
+/* Cards &amp; Panels matching email card geometry */
+.panel,
+.panel-default,
+.panel-primary {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 77, 90, 0.08) !important;
+}
+
+.panel-default &gt; .panel-heading {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  color: #005f73;
+  font-weight: 700;
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+
+.panel-primary &gt; .panel-heading {
+  background-color: #005f73;
+  border-color: #005f73;
+  color: #ffffff;
+  font-weight: 700;
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+
+.panel-title {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Primary &amp; Secondary Buttons */
+.btn-primary {
+  background-color: #005f73 !important;
+  border-color: #005f73 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: 6px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: #014d5a !important;
+  border-color: #014d5a !important;
+  color: #ffffff !important;
+}
+
+.btn-default {
+  color: #005f73;
+  background-color: #ffffff;
+  border-color: #005f73;
+  font-weight: 600;
+  border-radius: 6px !important;
+}
+
+.btn-default:hover,
+.btn-default:focus {
+  background-color: #eaf1f4;
+  border-color: #014d5a;
+  color: #014d5a;
+}
+
+/* Forms &amp; Inputs */
+.form-control {
+  border-color: #cbd5e0;
+  border-radius: 6px;
+  color: #2d3748;
+}
+
+.form-control:focus {
+  border-color: #0a9396;
+  box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.18);
+  outline: none;
+}
+
+/* Badges &amp; Accents */
+.badge,
+.label-primary {
+  background-color: #005f73;
+}
+
+.apollo-accent-badge,
+.label-warning {
+  background-color: #e09f3e;
+  color: #10171a;
+}
+
+/* Footer matching Apollo Hospital Master Layout (#014d5a + #e09f3e top border) */
+.scrub-footer {
+  background-color: #014d5a !important;
+  border-top: 4px solid #e09f3e;
+  color: #ffffff !important;
+}
+
+.scrub-footer .sf-main,
+.scrub-footer .sf-bottom,
+.scrub-footer .sf-logo-content,
+.scrub-footer .sf-copyright {
+  color: #cbd5e0 !important;
+}
+
+.scrub-footer .sf-main .sf-links-container .masonry-root .sf-menu .sf-menu-label {
+  color: #e09f3e !important;
+  font-weight: 700;
+}
+
+.scrub-footer a,
+.scrub-footer .sf-link a,
+.scrub-footer .sf-bottom-link a,
+.scrub-footer .sf-social-icon a {
+  color: #ffffff !important;
+}
+
+.scrub-footer a:hover,
+.scrub-footer a:focus,
+.scrub-footer .sf-link a:hover,
+.scrub-footer .sf-bottom-link a:hover,
+.scrub-footer .sf-social-icon a:hover {
+  color: #e09f3e !important;
+}
+
+.scrub-footer a:focus {
+  outline: 2px solid #e09f3e !important;
+  outline-offset: 3px;
+}
+
+.scrub-footer hr {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Mobile &amp; Tablet Responsiveness */
+@media (max-width: 767px) {
+  nav.navbar-inverse .navbar-header.nav-container .navbar-brand.navbar-brand-logo {
+    padding: 0 12px !important;
+  }
+
+  nav.navbar-inverse .navbar-header.nav-container .navbar-brand.navbar-brand-logo img {
+    height: 36px;
+    max-height: 36px !important;
+    max-width: 155px !important;
+  }
+
+  .mob-ban-container #homepage-search .wrapper-xl {
+    padding: 0 4px !important;
+  }
+
+  .mob-ban-container #homepage-search h2.sp-search-heading {
+    font-size: 26px !important;
+    line-height: 32px !important;
+    margin-top: 0 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .mob-ban-container #homepage-search div.sp-search-heading {
+    font-size: 16px !important;
+    line-height: 22px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .container,
+  .container-fluid {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .panel-heading,
+  .panel-body {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .btn,
+  .form-control {
+    min-height: 40px;
+  }
+
+  #mobile-menu-items-modal {
+    background-color: #ffffff !important;
+    color: #005f73 !important;
+  }
+
+  #mobile-menu-items-modal a {
+    color: #005f73 !important;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  #mobile-menu-items-modal .mobile-list-item:hover,
+  #mobile-menu-items-modal .header-menu-item &gt; a:hover {
+    background-color: #eaf1f4;
+    border-radius: 6px;
+  }
+
+  table {
+    max-width: 100%;
+    word-break: break-word;
+  }
+}
+</css>
+        <name>apollo-csp-theme-overrides</name>
+        <sys_class_name>sp_css</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-09 08:41:32</sys_created_on>
+        <sys_id>dad5076147411f90273a565a516d4372</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>apollo-csp-theme-overrides</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sp_css_dad5076147411f90273a565a516d4372</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:53:10</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_css>
+</record_update>

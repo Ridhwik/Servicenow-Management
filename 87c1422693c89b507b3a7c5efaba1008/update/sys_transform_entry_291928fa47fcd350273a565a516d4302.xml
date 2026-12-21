@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_transform_entry">
+    <sys_transform_entry action="INSERT_OR_UPDATE">
+        <choice_action>create</choice_action>
+        <coalesce>true</coalesce>
+        <coalesce_case_sensitive>false</coalesce_case_sensitive>
+        <coalesce_empty_fields>false</coalesce_empty_fields>
+        <date_format>yyyy-MM-dd HH:mm:ss</date_format>
+        <map display_value="u_reg_xmap_836229">9119e4fa47fcd350273a565a516d4359</map>
+        <reference_value_field/>
+        <source_field>[Script]</source_field>
+        <source_script><![CDATA[answer = (function transformEntry(source) { return new global.ExternalUserRegistrationUtil().getCoalesceFieldValue(source); })(source);]]></source_script>
+        <source_table>x_2223823_apollo_0_user_acti_req_121381</source_table>
+        <sys_class_name>sys_transform_entry</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-11-30 08:13:20</sys_created_on>
+        <sys_id>291928fa47fcd350273a565a516d4302</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>[Script]</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_transform_entry_291928fa47fcd350273a565a516d4302</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-11-30 08:13:20</sys_updated_on>
+        <target_field>sys_id</target_field>
+        <target_table>sys_user</target_table>
+        <use_source_script>true</use_source_script>
+    </sys_transform_entry>
+</record_update>

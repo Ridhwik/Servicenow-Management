@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($scope, spUtil) {
+    var c = this;
+    c.saving = false;
+    c.successMsg = '';
+    c.errorMsg = '';
+
+    c.saveProfile = function() {
+        c.saving = true;
+        c.successMsg = '';
+        c.errorMsg = '';
+
+        c.server.get({
+            action: 'save_medical_profile',
+            blood_group: c.data.patient.blood_group,
+            government_id: c.data.patient.government_id,
+            known_allergies: c.data.patient.known_allergies,
+            emergency_contact_name: c.data.patient.emergency_contact_name,
+            emergency_contact_phone: c.data.patient.emergency_contact_phone
+        }).then(function(response) {
+            c.saving = false;
+            var res = response.data;
+            if (res && res.saveSuccess) {
+                c.data.patient = res.patient;
+                c.successMsg = res.saveMessage || 'Medical & identification details updated successfully.';
+            } else {
+                c.errorMsg = (res && res.saveError) ? res.saveError : 'Unable to save medical details. Please check your entries and try again.';
+            }
+        }, function() {
+            c.saving = false;
+            c.errorMsg = 'A network error occurred while saving your profile.';
+        });
+    };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.medical-profile-panel {
+    margin-top: 15px;
+}
+
+.medical-profile-panel .panel-heading h3 {
+    font-size: 20px;
+    font-weight: 400;
+    margin: 4px 0;
+}
+
+.medical-readonly-bar {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+}
+
+.medical-readonly-label {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+}
+
+.medical-readonly-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.medical-section-divider {
+    border-top: 1px solid #e5e7eb;
+    margin: 18px 0 15px 0;
+    padding-top: 15px;
+}
+
+.medical-actions {
+    margin-top: 15px;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Allows logged-in patients to view their Patient ID and ABHA Number and update Blood group, Known allergies, Government ID, and Emergency Contact details from the CSP Profile page.</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>apollo-patient-medical-profile</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>Patient Medical Profile</name>
+        <option_schema/>
+        <public>false</public>
+        <roles>snc_external,snc_internal</roles>
+        <script><![CDATA[(function() {
+    data.isLoggedIn = gs.isLoggedIn();
+    data.patientExists = false;
+    data.isOwner = false;
+    data.bloodGroupChoices = [
+        { value: 'a', label: 'A+' },
+        { value: '-a', label: 'A-' },
+        { value: 'b', label: 'B+' },
+        { value: '-b', label: 'B-' },
+        { value: 'ab', label: 'AB+' },
+        { value: '-ab', label: 'AB-' },
+        { value: 'o', label: 'O+' },
+        { value: '-o', label: 'O-' }
+    ];
+
+    if (!data.isLoggedIn) {
+        return;
+    }
+
+    var currentUserId = gs.getUserID();
+    var requestedUserId = $sp.getParameter('sys_id') || currentUserId;
+    if (String(requestedUserId) !== String(currentUserId)) {
+        return;
+    }
+    data.isOwner = true;
+
+    try {
+        var choiceList = [];
+        var chGr = new GlideRecord('sys_choice');
+        chGr.addQuery('name', 'x_2223823_apollo_0_patient');
+        chGr.addQuery('element', 'blood_group');
+        chGr.addQuery('inactive', false);
+        chGr.addQuery('language', 'en');
+        chGr.orderBy('sequence');
+        chGr.query();
+        while (chGr.next()) {
+            choiceList.push({
+                value: chGr.getValue('value'),
+                label: chGr.getValue('label')
+            });
+        }
+        if (choiceList.length > 0) {
+            data.bloodGroupChoices = choiceList;
+        }
+    } catch (ignore) {}
+
+    var patientGr = new GlideRecord('x_2223823_apollo_0_patient');
+    patientGr.addQuery('user', currentUserId);
+    patientGr.setLimit(1);
+    patientGr.query();
+
+    if (!patientGr.next()) {
+        return;
+    }
+
+    data.patientExists = true;
+
+    function serializePatient(gr) {
+        return {
+            number: gr.getValue('number') || '',
+            abha_number: gr.getValue('abha_number') || '',
+            date_of_birth: gr.getDisplayValue('date_of_birth') || '',
+            blood_group: gr.getValue('blood_group') || '',
+            government_id: gr.getValue('government_id') || '',
+            known_allergies: gr.getValue('known_allergies') || '',
+            emergency_contact_name: gr.getValue('emergency_contact_name') || '',
+            emergency_contact_phone: gr.getValue('emergency_contact_phone') || ''
+        };
+    }
+
+    if (input && input.action === 'save_medical_profile') {
+        var bloodGroup = String(input.blood_group || '').trim();
+        var govId = String(input.government_id || '').trim();
+        var allergies = String(input.known_allergies || '').trim();
+        var ecName = String(input.emergency_contact_name || '').trim();
+        var ecPhone = String(input.emergency_contact_phone || '').trim();
+
+        var validBlood = (bloodGroup === '');
+        for (var i = 0; i < data.bloodGroupChoices.length; i++) {
+            if (data.bloodGroupChoices[i].value === bloodGroup) {
+                validBlood = true;
+                break;
+            }
+        }
+        if (!validBlood) {
+            data.saveSuccess = false;
+            data.saveError = 'Invalid Blood group selection.';
+            data.patient = serializePatient(patientGr);
+            return;
+        }
+        if (govId.length > 30) {
+            data.saveSuccess = false;
+            data.saveError = 'Government ID must be 30 characters or fewer.';
+            data.patient = serializePatient(patientGr);
+            return;
+        }
+        if (allergies.length > 1000) {
+            data.saveSuccess = false;
+            data.saveError = 'Known allergies must be 1000 characters or fewer.';
+            data.patient = serializePatient(patientGr);
+            return;
+        }
+        if (!ecName) {
+            data.saveSuccess = false;
+            data.saveError = 'Emergency contact name is required.';
+            data.patient = serializePatient(patientGr);
+            return;
+        }
+        if (ecPhone && ecPhone.indexOf('+') !== 0) {
+            var digits = ecPhone.replace(/\D/g, '');
+            if (digits.length === 10) {
+                ecPhone = '+91' + digits;
+            } else if (digits.length > 0) {
+                ecPhone = '+' + digits;
+            }
+        }
+        if (!ecPhone) {
+            data.saveSuccess = false;
+            data.saveError = 'Emergency contact phone is required.';
+            data.patient = serializePatient(patientGr);
+            return;
+        }
+
+        patientGr.setValue('blood_group', bloodGroup);
+        patientGr.setValue('government_id', govId);
+        patientGr.setValue('known_allergies', allergies);
+        patientGr.setValue('emergency_contact_name', ecName);
+        patientGr.setValue('emergency_contact_phone', ecPhone);
+
+        if (patientGr.update()) {
+            data.saveSuccess = true;
+            data.saveMessage = 'Medical & identification details saved.';
+        } else {
+            data.saveSuccess = false;
+            data.saveError = 'Could not update patient record. Please verify Emergency Contact Phone format (e.g. +919876543210).';
+        }
+    }
+
+    data.patient = serializePatient(patientGr);
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-01 05:50:10</sys_created_on>
+        <sys_id>d6e159c747b49750273a565a516d4390</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Patient Medical Profile</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sp_widget_d6e159c747b49750273a565a516d4390</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-01 05:50:10</sys_updated_on>
+        <template><![CDATA[<div ng-if="c.data.isLoggedIn && c.data.isOwner && c.data.patientExists" class="panel panel-primary b medical-profile-panel">
+  <div class="panel-heading">
+    <h3 class="panel-title">${Medical &amp; Identification Details}</h3>
+  </div>
+  <div class="panel-body">
+    <div class="row medical-readonly-bar">
+      <div class="col-sm-4 col-xs-12">
+        <div class="medical-readonly-label">${Patient ID}</div>
+        <div class="medical-readonly-value">{{c.data.patient.number || '-'}}</div>
+      </div>
+      <div class="col-sm-4 col-xs-12">
+        <div class="medical-readonly-label">${ABHA Number}</div>
+        <div class="medical-readonly-value">{{c.data.patient.abha_number || '-'}}</div>
+      </div>
+      <div class="col-sm-4 col-xs-12">
+        <div class="medical-readonly-label">${Date of Birth}</div>
+        <div class="medical-readonly-value">{{c.data.patient.date_of_birth || '-'}}</div>
+      </div>
+    </div>
+
+    <div ng-if="c.successMsg" class="alert alert-success" role="alert">
+      {{c.successMsg}}
+    </div>
+    <div ng-if="c.errorMsg" class="alert alert-danger" role="alert">
+      {{c.errorMsg}}
+    </div>
+
+    <form ng-submit="c.saveProfile()">
+      <div class="row">
+        <div class="col-sm-6 form-group">
+          <label for="apollo_blood_group">${Blood group}</label>
+          <select id="apollo_blood_group" class="form-control" ng-model="c.data.patient.blood_group">
+            <option value="">-- None --</option>
+            <option ng-repeat="choice in c.data.bloodGroupChoices" value="{{choice.value}}">{{choice.label}}</option>
+          </select>
+        </div>
+        <div class="col-sm-6 form-group">
+          <label for="apollo_gov_id">${Government ID}</label>
+          <input id="apollo_gov_id" type="text" maxlength="30" class="form-control" ng-model="c.data.patient.government_id" placeholder="${Enter Aadhaar / Passport / PAN / Driver License}" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="apollo_allergies">${Known allergies}</label>
+        <textarea id="apollo_allergies" rows="3" maxlength="1000" class="form-control" ng-model="c.data.patient.known_allergies" placeholder="${List any known drug, food, or environmental allergies}"></textarea>
+      </div>
+
+      <div class="medical-section-divider">
+        <div class="row">
+          <div class="col-sm-6 form-group">
+            <label for="apollo_ec_name">${Emergency contact name} <span class="text-danger">*</span></label>
+            <input id="apollo_ec_name" type="text" maxlength="100" required class="form-control" ng-model="c.data.patient.emergency_contact_name" />
+          </div>
+          <div class="col-sm-6 form-group">
+            <label for="apollo_ec_phone">${Emergency contact phone} <span class="text-danger">*</span></label>
+            <input id="apollo_ec_phone" type="text" maxlength="40" required class="form-control" ng-model="c.data.patient.emergency_contact_phone" placeholder="+919876543210" />
+          </div>
+        </div>
+      </div>
+
+      <div class="medical-actions text-right">
+        <button type="submit" class="btn btn-primary" ng-disabled="c.saving">
+          <span ng-if="!c.saving">${Save Medical Details}</span>
+          <span ng-if="c.saving">${Saving...}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

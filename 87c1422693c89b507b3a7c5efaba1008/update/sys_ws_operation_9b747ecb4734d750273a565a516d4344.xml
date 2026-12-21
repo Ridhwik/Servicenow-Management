@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>true</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>Telegram Webhook Receiver</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    var PROP_WEBHOOK_SECRET = 'x_2223823_apollo_0.telegram.webhook_secret';
+    var FIELD_CHAT_ID = 'x_2223823_apollo_0_telegram_chat_id';
+    var FIELD_TOKEN = 'x_2223823_apollo_0_telegram_link_token';
+    var FIELD_EXPIRES = 'x_2223823_apollo_0_telegram_token_expires';
+
+    function constantTimeEquals(a, b) {
+        if (typeof a !== 'string' || typeof b !== 'string') {
+            return false;
+        }
+        var lenA = a.length;
+        var lenB = b.length;
+        var maxLen = Math.max(lenA, lenB);
+        var diff = lenA ^ lenB;
+        for (var i = 0; i < maxLen; i++) {
+            var codeA = i < lenA ? a.charCodeAt(i) : 0;
+            var codeB = i < lenB ? b.charCodeAt(i) : 0;
+            diff |= (codeA ^ codeB);
+        }
+        return diff === 0;
+    }
+
+    function sendJson(status, body) {
+        response.setStatus(status);
+        response.setContentType('application/json');
+        response.setBody(body);
+    }
+
+    try {
+        // 1. Validate webhook secret header (fail closed if not configured)
+        var expectedSecret = (gs.getProperty(PROP_WEBHOOK_SECRET, '') || '').trim();
+        if (!expectedSecret) {
+            gs.error('[TelegramWebhook] Webhook secret property is not configured.');
+            sendJson(500, { ok: false, error: 'Webhook secret not configured.' });
+            return;
+        }
+
+        var providedSecret = request.getHeader('X-Telegram-Bot-Api-Secret-Token') ||
+            request.getHeader('x-telegram-bot-api-secret-token') || '';
+        providedSecret = String(providedSecret).trim();
+
+        if (!providedSecret || !constantTimeEquals(providedSecret, expectedSecret)) {
+            gs.warn('[TelegramWebhook] Rejected request with missing or invalid secret token.');
+            sendJson(401, { ok: false, error: 'Unauthorized' });
+            return;
+        }
+
+        // 2. Parse Telegram Update payload
+        var payload = null;
+        if (request.body) {
+            if (request.body.data && typeof request.body.data === 'object') {
+                payload = request.body.data;
+            } else if (request.body.dataString) {
+                try {
+                    payload = JSON.parse(request.body.dataString);
+                } catch (parseErr) {
+                    sendJson(400, { ok: false, error: 'Invalid JSON payload.' });
+                    return;
+                }
+            }
+        }
+
+        if (!payload || typeof payload !== 'object') {
+            sendJson(400, { ok: false, error: 'Empty or invalid payload.' });
+            return;
+        }
+
+        var msg = payload.message;
+        if (!msg || !msg.chat || msg.chat.id === undefined || msg.chat.id === null) {
+            // Non-message updates (e.g., edited_message, my_chat_member) acknowledged cleanly
+            sendJson(200, { ok: true, ignored: true });
+            return;
+        }
+
+        var chatType = msg.chat.type ? String(msg.chat.type) : '';
+        if (chatType && chatType !== 'private') {
+            sendJson(200, { ok: true, ignored: true, reason: 'non_private_chat' });
+            return;
+        }
+
+        var chatId = String(msg.chat.id).trim();
+        var text = msg.text ? String(msg.text).trim() : '';
+        var tg = new x_2223823_apollo_0.TelegramNotificationHelper();
+
+        if (!text) {
+            sendJson(200, { ok: true, ignored: true, reason: 'no_text' });
+            return;
+        }
+
+        // 3. Handle /start [token]
+        var startMatch = /^\/start(?:@\S+)?(?:\s+(\S+))?$/i.exec(text);
+        if (!startMatch) {
+            tg.sendMessage(
+                chatId,
+                'Apollo Hospitals Notifications is an automated alert channel. No action is needed here.'
+            );
+            sendJson(200, { ok: true, action: 'non_start_reply' });
+            return;
+        }
+
+        var token = startMatch[1] ? String(startMatch[1]).trim() : '';
+        if (!token) {
+            var linkedGr = new GlideRecord('sys_user');
+            linkedGr.addQuery(FIELD_CHAT_ID, chatId);
+            linkedGr.setLimit(1);
+            linkedGr.query();
+            if (linkedGr.hasNext()) {
+                tg.sendMessage(chatId, 'Your Telegram account is already linked to Apollo Hospitals notifications.');
+            } else {
+                tg.sendMessage(
+                    chatId,
+                    'Welcome to Apollo Hospitals! Please open the Telegram deep link from your Apollo registration email to connect your account.'
+                );
+            }
+            sendJson(200, { ok: true, action: 'start_no_token' });
+            return;
+        }
+
+        // Strict token character/length check
+        if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) {
+            tg.sendMessage(
+                chatId,
+                'This verification link is invalid. Please use the exact link from your Apollo Hospitals email.'
+            );
+            sendJson(200, { ok: true, linked: false, reason: 'invalid_token_format' });
+            return;
+        }
+
+        // 4. Match token on sys_user
+        var userGr = new GlideRecord('sys_user');
+        userGr.addQuery(FIELD_TOKEN, token);
+        userGr.setLimit(1);
+        userGr.query();
+
+        if (!userGr.next()) {
+            tg.sendMessage(
+                chatId,
+                'This link is invalid or has already been used. Please request a new link from Apollo Hospitals.'
+            );
+            sendJson(200, { ok: true, linked: false, reason: 'token_not_found' });
+            return;
+        }
+
+        var isActive = (userGr.getValue('active') === '1' || userGr.getValue('active') === 'true');
+        if (!isActive) {
+            userGr.setValue(FIELD_TOKEN, '');
+            userGr.setValue(FIELD_EXPIRES, '');
+            userGr.update();
+            tg.sendMessage(
+                chatId,
+                'Your Apollo Hospitals user account is inactive. Please contact hospital support.'
+            );
+            sendJson(200, { ok: true, linked: false, reason: 'user_inactive' });
+            return;
+        }
+
+        // 5. Verify expiration (fail closed if expiry is missing or in the past)
+        var expiresVal = userGr.getValue(FIELD_EXPIRES);
+        var isExpired = true;
+        if (expiresVal) {
+            var expiresGdt = new GlideDateTime(expiresVal);
+            var nowGdt = new GlideDateTime();
+            isExpired = (expiresGdt.getNumericValue() < nowGdt.getNumericValue());
+        }
+
+        if (isExpired) {
+            userGr.setValue(FIELD_TOKEN, '');
+            userGr.setValue(FIELD_EXPIRES, '');
+            userGr.update();
+            tg.sendMessage(
+                chatId,
+                'This Telegram link has expired. Please request a new link from Apollo Hospitals.'
+            );
+            sendJson(200, { ok: true, linked: false, reason: 'token_expired' });
+            return;
+        }
+
+        // 6. Prevent binding one Telegram chat_id to multiple sys_user accounts
+        var dupGr = new GlideRecord('sys_user');
+        dupGr.addQuery(FIELD_CHAT_ID, chatId);
+        dupGr.addQuery('sys_id', '!=', userGr.getUniqueValue());
+        dupGr.setLimit(1);
+        dupGr.query();
+        if (dupGr.hasNext()) {
+            tg.sendMessage(
+                chatId,
+                'This Telegram account is already linked to another Apollo Hospitals profile. Please contact support for assistance.'
+            );
+            sendJson(200, { ok: true, linked: false, reason: 'chat_already_linked' });
+            return;
+        }
+
+        // 7. Link chat_id and invalidate single-use token
+        userGr.setValue(FIELD_CHAT_ID, chatId);
+        userGr.setValue(FIELD_TOKEN, '');
+        userGr.setValue(FIELD_EXPIRES, '');
+        var saved = userGr.update();
+
+        if (!saved) {
+            gs.error('[TelegramWebhook] Failed to update sys_user ' + userGr.getUniqueValue() + ' with Telegram chat_id.');
+            tg.sendMessage(
+                chatId,
+                'We could not complete your Telegram linking due to a temporary error. Please try again later.'
+            );
+            sendJson(200, { ok: true, linked: false, reason: 'update_failed' });
+            return;
+        }
+
+        var firstName = (userGr.getValue('first_name') || userGr.getValue('name') || 'Patient').trim();
+        var confirmRes = tg.sendMessage(
+            chatId,
+            'Hello ' + firstName + '! Your Telegram account is now linked to Apollo Hospitals. You will receive important updates here.'
+        );
+
+        gs.info('[TelegramWebhook] Linked Telegram chat_id for user ' + userGr.getUniqueValue() + ' (confirm sent: ' + confirmRes.success + ')');
+        sendJson(200, { ok: true, linked: true, confirmation_sent: confirmRes.success });
+    } catch (ex) {
+        gs.error('[TelegramWebhook] Unhandled exception: ' + ex.message);
+        sendJson(500, { ok: false, error: 'Internal server error' });
+    }
+})(request, response);
+]]></operation_script>
+        <operation_uri>/api/x_2223823_apollo_0/telegram/webhook</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>true</produces_customized>
+        <relative_path>/webhook</relative_path>
+        <request_example/>
+        <requires_acl_authorization>false</requires_acl_authorization>
+        <requires_authentication>false</requires_authentication>
+        <requires_snc_internal_role>false</requires_snc_internal_role>
+        <short_description>Receives Telegram webhook updates, validates secret token, and links /start &lt;tok</short_description>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-01 13:00:52</sys_created_on>
+        <sys_id>9b747ecb4734d750273a565a516d4344</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Telegram Webhook Receiver</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ws_operation_9b747ecb4734d750273a565a516d4344</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-01 13:00:52</sys_updated_on>
+        <web_service_definition display_value="Telegram Webhook">ff24fa0f4734d750273a565a516d4303</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

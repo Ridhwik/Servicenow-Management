@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="all_tables.text_index_translations=true,allow_data_replicate=true,display_image=photo,global_search_config_handler=UserConfig,ih_process_sync_enabled=true,iterativeDelete=true,kagami_csindex_enabled=true,metadata_link_exempt=true,ref_ac_columns=email,ref_ac_columns_search=true,ref_ac_order_by=name,ref_auto_completer=AJAXTableCompleter,slushbucket_omit_embedded=true" create_roles="user_admin" db_object_id="823ceb01f033031001ffe61a9d6c48d4" defaultsort="-1" dynamic_creation_script="dynamicUserCreation(current, value);" label="User" max_length="40" name="sys_user" text_index="true" type="collection">
+        <element label="Telegram Link Token" max_length="64" name="x_2223823_apollo_0_telegram_link_token" type="string"/>
+        <element label="Telegram Token Expires" max_length="40" name="x_2223823_apollo_0_telegram_token_expires" type="glide_date_time"/>
+        <element label="Telegram Chat ID" max_length="64" name="x_2223823_apollo_0_telegram_chat_id" type="string" unique="true"/>
+    </element>
+</database>

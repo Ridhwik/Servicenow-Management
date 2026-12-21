@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="DELETE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Coverage Page default">1b45a265470ddb90273a565a516d4306</macroponent>
+        <name>setInitialHospitalIds</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({ api, event, helpers, imports }) {
+    console.log('-----------------');
+
+    const output =
+        api &&
+        api.data &&
+        api.data.get_coverage_data_1 &&
+        api.data.get_coverage_data_1.output
+            ? api.data.get_coverage_data_1.output
+            : {};
+
+    let records = Array.isArray(output.hospitalRecords) ? output.hospitalRecords : [];
+
+    if (!records.length && output.hospitalRecordJson) {
+        try {
+            const parsed =
+                typeof output.hospitalRecordJson === 'string'
+                    ? JSON.parse(output.hospitalRecordJson)
+                    : output.hospitalRecordJson;
+            if (Array.isArray(parsed)) {
+                records = parsed;
+            }
+        } catch (e) {
+            console.log('JSON parse error:', e);
+        }
+    }
+
+    const ids = [];
+    const seen = {};
+
+    for (let i = 0; i < records.length; i++) {
+        const rec = records[i] || {};
+        const rawId = rec.id || rec.HospitalSysId || '';
+        const cleanId = String(rawId).trim();
+
+        if (cleanId && !seen[cleanId]) {
+            seen[cleanId] = true;
+            console.log('Hospital ID:', cleanId);
+            ids.push(cleanId);
+        }
+    }
+
+    const commaSeparatedIds = ids.join(',');
+    console.log('Comma separated hospitalIds:', commaSeparatedIds);
+    api.setState('HospitalId', commaSeparatedIds);
+    api.setState('coverageStartDate', '2021-12-14 14:00:00');
+    api.setState('coverageEndDate', '2029-12-14 14:00:00');
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 09:51:55</sys_created_on>
+        <sys_id>39041f6547c11f90273a565a516d43c6</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>setInitialHospitalIds</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_client_script_39041f6547c11f90273a565a516d43c6</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 10:11:46</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_client_script_39041f6547c11f90273a565a516d43c6</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ux_client_script"&gt;&lt;sys_ux_client_script action="INSERT_OR_UPDATE"&gt;&lt;controller_preset/&gt;&lt;includes/&gt;&lt;macroponent display_value="Coverage Page default"&gt;1b45a265470ddb90273a565a516d4306&lt;/macroponent&gt;&lt;name&gt;setInitialHospitalIds&lt;/name&gt;&lt;preset/&gt;&lt;required_translations&gt;[]&lt;/required_translations&gt;&lt;script&gt;&lt;![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({ api, event, helpers, imports }) {
+    console.log('-----------------');
+
+    const output =
+        api &amp;&amp;
+        api.data &amp;&amp;
+        api.data.get_coverage_data_1 &amp;&amp;
+        api.data.get_coverage_data_1.output
+            ? api.data.get_coverage_data_1.output
+            : {};
+
+    let records = Array.isArray(output.hospitalRecords) ? output.hospitalRecords : [];
+
+    if (!records.length &amp;&amp; output.hospitalRecordJson) {
+        try {
+            const parsed =
+                typeof output.hospitalRecordJson === 'string'
+                    ? JSON.parse(output.hospitalRecordJson)
+                    : output.hospitalRecordJson;
+            if (Array.isArray(parsed)) {
+                records = parsed;
+            }
+        } catch (e) {
+            console.log('JSON parse error:', e);
+        }
+    }
+
+    const ids = [];
+    const seen = {};
+
+    for (let i = 0; i &lt; records.length; i++) {
+        const rec = records[i] || {};
+        const rawId = rec.id || rec.HospitalSysId || '';
+        const cleanId = String(rawId).trim();
+
+        if (cleanId &amp;&amp; !seen[cleanId]) {
+            seen[cleanId] = true;
+            console.log('Hospital ID:', cleanId);
+            ids.push(cleanId);
+        }
+    }
+
+    const commaSeparatedIds = ids.join(',');
+    console.log('Comma separated hospitalIds:', commaSeparatedIds);
+    api.setState('HospitalId', commaSeparatedIds);
+    api.setState('coverageStartDate', '2021-12-14 14:00:00');
+    api.setState('coverageEndDate', '2029-12-14 14:00:00');
+}]]&gt;&lt;/script&gt;&lt;script_api_version&gt;2.0.0&lt;/script_api_version&gt;&lt;sys_class_name&gt;sys_ux_client_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;nilesh.chaurasia&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-09 09:51:55&lt;/sys_created_on&gt;&lt;sys_id&gt;39041f6547c11f90273a565a516d43c6&lt;/sys_id&gt;&lt;sys_mod_count&gt;10&lt;/sys_mod_count&gt;&lt;sys_name&gt;setInitialHospitalIds&lt;/sys_name&gt;&lt;sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Apollo-Hospitals"&gt;87c1422693c89b507b3a7c5efaba1008&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ux_client_script_39041f6547c11f90273a565a516d43c6&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;nilesh.chaurasia&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-09 10:11:46&lt;/sys_updated_on&gt;&lt;target&gt;macroponent&lt;/target&gt;&lt;type&gt;default&lt;/type&gt;&lt;/sys_ux_client_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1551756618</payload_hash>
+        <record_name>setInitialHospitalIds</record_name>
+        <reverted_from/>
+        <source>a28a0c0947059790273a565a516d437a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 10:11:46</sys_created_on>
+        <sys_id>108a976547051f90273a565a516d4306</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25a49aa8f0000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 10:11:46</sys_updated_on>
+        <type>UX Client Script</type>
+        <update_guid>d88a976506051f906c2924ce19cf5f04</update_guid>
+        <update_guid_history>d88a976506051f906c2924ce19cf5f04:-1551756618,387a176525051f901c7e7ede99597a4d:1427143951,fb2a5b25ca051f9007fe7c85295812f6:-1963197903,6e8993e124051f9033b4e034b595bea0:-178431279,86495ba151051f90812a2da6a4ea1c67:431734786,c138932146051f90fb27597765a300a2:380084241,bde793ededc11f909137dedf17f51356:-2119445208,9ba757ad79c11f9069c86b202ef390ee:308563459,8977d76d8dc11f90e0696aa30d64c274:285325058,f6a69be9ccc11f90911ae5741b4fd40a:1341223368,9df513a9f6c11f902b3a9b8bbe456abf:-1872188138</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-09 10:13:10</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_client_script">sys_ux_client_script</sys_db_object>
+        <sys_id>340091420fe14df0998da3dd6f564690</sys_id>
+        <sys_metadata>39041f6547c11f90273a565a516d43c6</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>setInitialHospitalIds</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_client_script_39041f6547c11f90273a565a516d43c6</sys_update_name>
+        <sys_update_version display_value="sys_ux_client_script_39041f6547c11f90273a565a516d43c6">108a976547051f90273a565a516d4306</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-09 10:13:10</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

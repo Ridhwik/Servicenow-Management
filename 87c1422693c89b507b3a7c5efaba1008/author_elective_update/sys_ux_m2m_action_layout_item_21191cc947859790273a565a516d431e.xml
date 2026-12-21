@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_m2m_action_layout_item">
+    <sys_ux_m2m_action_layout_item action="DELETE">
+        <active>true</active>
+        <animate_icon>false</animate_icon>
+        <display_type>1</display_type>
+        <icon/>
+        <order>100</order>
+        <sys_class_name>sys_ux_m2m_action_layout_item</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-07 06:49:46</sys_created_on>
+        <sys_id>21191cc947859790273a565a516d431e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_ux_m2m_action_layout_item_21191cc947859790273a565a516d431e</sys_update_name>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-07 06:49:46</sys_updated_on>
+        <table/>
+        <ux_form_action_layout display_value="">80f8d4c947859790273a565a516d431b</ux_form_action_layout>
+        <ux_form_action_layout_item display_value="Special Handling Notes">eed7ba1b89c12210f8774876771efd6f</ux_form_action_layout_item>
+        <variant>secondary</variant>
+    </sys_ux_m2m_action_layout_item>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</application>
+        <file_path/>
+        <instance_id>5ada7edb93d06e50d9f6ddd548373c9d</instance_id>
+        <instance_name>dev304851</instance_name>
+        <name>sys_ux_m2m_action_layout_item_21191cc947859790273a565a516d431e</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_m2m_action_layout_item"><sys_ux_m2m_action_layout_item action="INSERT_OR_UPDATE"><active>true</active><animate_icon>false</animate_icon><display_type>1</display_type><icon/><order>100</order><sys_class_name>sys_ux_m2m_action_layout_item</sys_class_name><sys_created_by>nilesh.chaurasia</sys_created_by><sys_created_on>2026-12-07 06:49:46</sys_created_on><sys_id>21191cc947859790273a565a516d431e</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package><sys_policy/><sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope><sys_update_name>sys_ux_m2m_action_layout_item_21191cc947859790273a565a516d431e</sys_update_name><sys_updated_by>nilesh.chaurasia</sys_updated_by><sys_updated_on>2026-12-07 06:49:46</sys_updated_on><table/><ux_form_action_layout display_value="">80f8d4c947859790273a565a516d431b</ux_form_action_layout><ux_form_action_layout_item display_value="Special Handling Notes">eed7ba1b89c12210f8774876771efd6f</ux_form_action_layout_item><variant>secondary</variant></sys_ux_m2m_action_layout_item></record_update>]]></payload>
+        <payload_hash>1873810148</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>a28a0c0947059790273a565a516d437a</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-07 06:49:46</sys_created_on>
+        <sys_id>e1191cc947859790273a565a516d4322</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24f43ffbe0000001</sys_recorded_at>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-07 06:49:46</sys_updated_on>
+        <type>Sys Ux M2m Action Layout Item</type>
+        <update_guid>61191cc9a48597901b14ee65998c3d21</update_guid>
+        <update_guid_history>61191cc9a48597901b14ee65998c3d21:1873810148</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>nilesh.chaurasia</sys_created_by>
+        <sys_created_on>2026-12-07 06:50:29</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_m2m_action_layout_item">sys_ux_m2m_action_layout_item</sys_db_object>
+        <sys_id>2cafcf7ffe4244f0b73a7140a19fa040</sys_id>
+        <sys_metadata>21191cc947859790273a565a516d431e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_scope_delete display_value="">1a2f7aa8dfc34e3a86d3f0bede3c2784</sys_scope_delete>
+        <sys_update_name>sys_ux_m2m_action_layout_item_21191cc947859790273a565a516d431e</sys_update_name>
+        <sys_update_version display_value="sys_ux_m2m_action_layout_item_21191cc947859790273a565a516d431e">e1191cc947859790273a565a516d4322</sys_update_version>
+        <sys_updated_by>nilesh.chaurasia</sys_updated_by>
+        <sys_updated_on>2026-12-07 06:50:29</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

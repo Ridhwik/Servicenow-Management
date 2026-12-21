@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="d309e0fa47fcd350273a565a516d43b0" extends="user_activation_request" label="Apollo 0 User Acti Req 121381" max_length="40" name="x_2223823_apollo_0_user_acti_req_121381" type="collection">
+        <element attributes="import_attribute_name=guardian_email" label="Guardian email" max_length="40" name="guardian_email" type="email"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=date_of_birth" label="Date of Birth" max_length="40" name="date_of_birth" type="glide_date"/>
+        <element attributes="import_attribute_name=consent_given" label="Consent given" max_length="40" name="consent_given" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=abha_number" label="ABHA Number" max_length="40" name="abha_number" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=emergency_contact_phone" label="Emergency contact phone" max_length="40" name="emergency_contact_phone" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=emergency_contact_name" label="Emergency contact name" max_length="40" name="emergency_contact_name" type="string"/>
+    </element>
+</database>
