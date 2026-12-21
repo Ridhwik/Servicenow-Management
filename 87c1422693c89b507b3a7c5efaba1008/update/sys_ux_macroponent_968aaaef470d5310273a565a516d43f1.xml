@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
     <sys_ux_macroponent action="INSERT_OR_UPDATE">
         <associated_types/>
-        <bundles/>
+        <bundles>[]</bundles>
         <category>page</category>
         <component_dependencies/>
         <composition>[
@@ -142,13 +142,57 @@
                                 },
                                 "elementId": "open_record_button",
                                 "elementLabel": "Open Record Button",
-                                "eventMappings": [],
+                                "eventMappings": [
+                                    {
+                                        "eventMappingId": "10ff72c6f5a9a07a2434532fa8771580",
+                                        "isConfiguration": false,
+                                        "offRowStorageId": null,
+                                        "sourceEventApiName": "sn_button.NOW_BUTTON#CLICKED",
+                                        "sourceEventCorrelationId": null,
+                                        "sourceEventDefinition": {
+                                            "apiName": "sn_button.NOW_BUTTON#CLICKED",
+                                            "id": null,
+                                            "type": "UXEVENT"
+                                        },
+                                        "sourceEventSysId": null,
+                                        "targets": [
+                                            {
+                                                "broker": null,
+                                                "clientScript": null,
+                                                "clientTransformScript": "javascript(/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n    const navFields = api?.data?.record?.popoverNavigation?.payload?.fields;\n\n    return {\n        route: 'recordpage',\n        fields: {\n            table: navFields.table,\n            sysId: navFields.sysId\n        },\n        params: null,\n        redirect: null,\n        passiveNavigation: false,\n        title: null,\n        multiInstField: 'sysId',\n        targetRoute: 'current',\n        external: null\n    };\n})",
+                                                "conditional": null,
+                                                "declarativeAction": null,
+                                                "event": null,
+                                                "operation": {
+                                                    "dataBrokerId": "029f04e053610110ac9bddeeff7b1294",
+                                                    "operationName": "RECORD#NAV_ITEM_SELECTED",
+                                                    "parentResourceId": "record",
+                                                    "payload": {
+                                                        "script": {
+                                                            "apiVersion": "1.0.0",
+                                                            "controllerElementId": null,
+                                                            "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n    const navFields = api?.data?.record?.popoverNavigation?.payload?.fields;\n\n    return {\n        route: 'recordpage',\n        fields: {\n            table: navFields.table,\n            sysId: navFields.sysId\n        },\n        params: null,\n        redirect: null,\n        passiveNavigation: false,\n        title: null,\n        multiInstField: 'sysId',\n        targetRoute: 'current',\n        external: null\n    };\n}",
+                                                            "scriptSysId": null,
+                                                            "target": null
+                                                        },
+                                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                    }
+                                                },
+                                                "targetId": "SgveeddhfOHCUSqeeddFeeBbbVddeelbU",
+                                                "type": "DATABROKER_OP"
+                                            }
+                                        ]
+                                    }
+                                ],
                                 "isHidden": {
                                     "type": "JSON_LITERAL",
                                     "value": null
                                 },
                                 "preset": {
                                     "controllerElementId": "record",
+                                    "disabledEventTargetIds": [
+                                        "71f69293d78177747124476f6a1e7eb6"
+                                    ],
                                     "id": "2c9b775ba59d59482acacfd67c793517"
                                 },
                                 "propertyValues": {
@@ -980,7 +1024,48 @@
                                             },
                                             "elementId": "list_related",
                                             "elementLabel": "list Related",
-                                            "eventMappings": [],
+                                            "eventMappings": [
+                                                {
+                                                    "eventMappingId": "clddsffjpaayaaffnzddghhgfdbbhhtaggt",
+                                                    "isConfiguration": false,
+                                                    "offRowStorageId": null,
+                                                    "sourceEventApiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#PREVIEW_RECORD",
+                                                    "sourceEventCorrelationId": null,
+                                                    "sourceEventDefinition": {
+                                                        "apiName": "sn_record_list_con.NOW_RECORD_LIST_CONNECTED#PREVIEW_RECORD",
+                                                        "id": null,
+                                                        "type": "UXEVENT"
+                                                    },
+                                                    "sourceEventSysId": null,
+                                                    "targets": [
+                                                        {
+                                                            "broker": null,
+                                                            "clientScript": null,
+                                                            "clientTransformScript": "javascript(/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n    console.log('RELATED LIST EVENT:', event.payload);\n\n    const payload = event?.payload || {};\n    const table = payload.table || payload.fields?.table;\n    const sysId = payload.sys_id || payload.sysId || payload.fields?.sysId;\n\n    return {\n        route: 'recordpage',\n        fields: {\n            table: table,\n            sysId: sysId\n        },\n        params: null,\n        redirect: null,\n        passiveNavigation: false,\n        title: null,\n        multiInstField: 'sysId',\n        targetRoute: 'current',\n        external: null\n    };\n})",
+                                                            "conditional": null,
+                                                            "declarativeAction": null,
+                                                            "event": null,
+                                                            "operation": {
+                                                                "dataBrokerId": "029f04e053610110ac9bddeeff7b1294",
+                                                                "operationName": "RECORD#NAV_ITEM_SELECTED",
+                                                                "parentResourceId": "record",
+                                                                "payload": {
+                                                                    "script": {
+                                                                        "apiVersion": "1.0.0",
+                                                                        "controllerElementId": null,
+                                                                        "inlineScript": "/**\n * @param {params} params\n * @param {api} params.api\n * @param {any} params.event\n */\nfunction evaluateEvent({ api, event }) {\n    console.log('RELATED LIST EVENT:', event.payload);\n\n    const payload = event?.payload || {};\n    const table = payload.table || payload.fields?.table;\n    const sysId = payload.sys_id || payload.sysId || payload.fields?.sysId;\n\n    return {\n        route: 'recordpage',\n        fields: {\n            table: table,\n            sysId: sysId\n        },\n        params: null,\n        redirect: null,\n        passiveNavigation: false,\n        title: null,\n        multiInstField: 'sysId',\n        targetRoute: 'current',\n        external: null\n    };\n}",
+                                                                        "scriptSysId": null,
+                                                                        "target": null
+                                                                    },
+                                                                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                }
+                                                            },
+                                                            "targetId": "HfIddjfhhwBkrxeeddKoMvNaaseelbf",
+                                                            "type": "DATABROKER_OP"
+                                                        }
+                                                    ]
+                                                }
+                                            ],
                                             "extensionPoints": [],
                                             "isHero": false,
                                             "isHidden": {
@@ -992,7 +1077,9 @@
                                             "overrides": null,
                                             "preset": {
                                                 "controllerElementId": "record",
-                                                "disabledEventTargetIds": [],
+                                                "disabledEventTargetIds": [
+                                                    "clccsjjjpaayaaffoaaddbahgcfxhhevz"
+                                                ],
                                                 "id": "4e106040332f87d1ac089faa2f01a491"
                                             },
                                             "propertyValues": {},
@@ -4019,7 +4106,7 @@
 ]</data>
         <description/>
         <disable_auto_reflow>false</disable_auto_reflow>
-        <dispatched_events/>
+        <dispatched_events>658249ac47d15b10273a565a516d431d</dispatched_events>
         <ext_controller_dep/>
         <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
         <extension_point/>
@@ -4324,14 +4411,14 @@
         <sys_created_by>nilesh.chaurasia</sys_created_by>
         <sys_created_on>2026-12-15 11:50:03</sys_created_on>
         <sys_id>968aaaef470d5310273a565a516d43f1</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>10</sys_mod_count>
         <sys_name>recordPage default</sys_name>
         <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
         <sys_policy/>
         <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
         <sys_update_name>sys_ux_macroponent_968aaaef470d5310273a565a516d43f1</sys_update_name>
         <sys_updated_by>nilesh.chaurasia</sys_updated_by>
-        <sys_updated_on>2026-12-15 11:50:04</sys_updated_on>
+        <sys_updated_on>2026-12-18 07:22:07</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=968aaaef470d5310273a565a516d43f1"/>
 </record_update>

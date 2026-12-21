@@ -1275,7 +1275,11 @@
                                                                         "disabledEventTargetIds": [],
                                                                         "id": "7390b78659717406599eca6a55e68c44"
                                                                     },
-                                                                    "propertyValues": {},
+                                                                    "propertyValues": {
+                                                                        "title": {
+                                                                            "type": "JSON_LITERAL"
+                                                                        }
+                                                                    },
                                                                     "slot": null,
                                                                     "styles": null
                                                                 },
@@ -2357,7 +2361,7 @@
             },
             "columns": {
                 "type": "JSON_LITERAL",
-                "value": "number,variables.230944b147d01310273a565a516d43fa,variables.65d25cf547141310273a565a516d4344,variables.da80647547941310273a565a516d43c9,variables.c236e783472c5390273a565a516d4331,variables.d6f2347147581310273a565a516d431b,variables.2815b0b547581310273a565a516d43ef,state,request.assigned_to"
+                "value": "number,variables.230944b147d01310273a565a516d43fa,variables.65d25cf547141310273a565a516d4344,variables.da80647547941310273a565a516d43c9,variables.c236e783472c5390273a565a516d4331,variables.d6f2347147581310273a565a516d431b,variables.2815b0b547581310273a565a516d43ef,state,request.assigned_to,request.work_notes"
             },
             "currentPage": {
                 "type": "JSON_LITERAL",
@@ -2599,90 +2603,6 @@
                 ]
             },
             {
-                "eventMappingId": "clmtghpyffaabbcjjddbhhvbbqzjjoywp",
-                "isConfiguration": false,
-                "offRowStorageId": null,
-                "sourceEventApiName": "sn_now_list_common.LIST_CTRL#REFERENCE_LINK_CLICKED",
-                "sourceEventCorrelationId": null,
-                "sourceEventDefinition": {
-                    "apiName": "sn_now_list_common.LIST_CTRL#REFERENCE_LINK_CLICKED",
-                    "id": null,
-                    "type": "UXEVENT"
-                },
-                "sourceEventSysId": null,
-                "targets": [
-                    {
-                        "broker": null,
-                        "bundleLinks": [
-                            {
-                                "bundleInstanceId": "_2",
-                                "elementType": "eventMappingTarget"
-                            }
-                        ],
-                        "clientScript": null,
-                        "conditional": null,
-                        "declarativeAction": null,
-                        "event": null,
-                        "operation": {
-                            "dataBrokerId": "5865e308432021105571609dc7b8f23b",
-                            "operationName": "LIST_CTRL#NAV_ITEM_SELECTED",
-                            "parentResourceId": "list_controller_2",
-                            "payload": {
-                                "container": {
-                                    "isFirstNonRef": {
-                                        "binding": {
-                                            "address": [
-                                                "isFirstNonRef"
-                                            ]
-                                        },
-                                        "type": "EVENT_PAYLOAD_BINDING"
-                                    },
-                                    "nativeEvent": {
-                                        "binding": {
-                                            "address": [
-                                                "nativeEvent"
-                                            ]
-                                        },
-                                        "type": "EVENT_PAYLOAD_BINDING"
-                                    },
-                                    "route": {
-                                        "type": "JSON_LITERAL",
-                                        "value": "record"
-                                    },
-                                    "row": {
-                                        "binding": {
-                                            "address": [
-                                                "row"
-                                            ]
-                                        },
-                                        "type": "EVENT_PAYLOAD_BINDING"
-                                    },
-                                    "sys_id": {
-                                        "binding": {
-                                            "address": [
-                                                "sys_id"
-                                            ]
-                                        },
-                                        "type": "EVENT_PAYLOAD_BINDING"
-                                    },
-                                    "table": {
-                                        "binding": {
-                                            "address": [
-                                                "table"
-                                            ]
-                                        },
-                                        "type": "EVENT_PAYLOAD_BINDING"
-                                    }
-                                },
-                                "type": "MAP_CONTAINER"
-                            }
-                        },
-                        "targetId": "clmtghpyggaabbcaddbhhvmkgiijjjjddl",
-                        "type": "DATABROKER_OP"
-                    }
-                ]
-            },
-            {
                 "eventMappingId": "clnbbnjjoffiiaaccnpddbhhsffirbbcmbbf",
                 "isConfiguration": false,
                 "offRowStorageId": null,
@@ -2778,6 +2698,97 @@
                         "type": "DATABROKER_OP"
                     }
                 ]
+            },
+            {
+                "eventMappingId": "jviiNFfcuCEffeehhjjbIEqZBSTpTt",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_now_list_common.LIST_CTRL#REFERENCE_LINK_CLICKED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_now_list_common.LIST_CTRL#REFERENCE_LINK_CLICKED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": null,
+                        "clientTransformScript": "",
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": {
+                            "apiName": "x_2223823_apollo_0.NAV_ITEM_SELECTED_RELAY_bd68e9ab47815310273a565a516d4339",
+                            "payload": {
+                                "container": {
+                                    "external": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "fields": {
+                                        "container": {
+                                            "sysId": {
+                                                "binding": {
+                                                    "address": [
+                                                        "sys_id"
+                                                    ]
+                                                },
+                                                "type": "EVENT_PAYLOAD_BINDING"
+                                            },
+                                            "table": {
+                                                "binding": {
+                                                    "address": [
+                                                        "table"
+                                                    ]
+                                                },
+                                                "type": "EVENT_PAYLOAD_BINDING"
+                                            }
+                                        },
+                                        "type": "MAP_CONTAINER"
+                                    },
+                                    "multiInstField": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "navigationOptions": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "params": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "passiveNavigation": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "redirect": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "route": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "recordpage"
+                                    },
+                                    "targetRoute": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    },
+                                    "title": {
+                                        "type": "JSON_LITERAL",
+                                        "value": null
+                                    }
+                                },
+                                "type": "MAP_CONTAINER"
+                            },
+                            "sysId": "06fa2aef470d5310273a565a516d4385"
+                        },
+                        "operation": null,
+                        "targetId": "jzLhxvjjdCEpbbjjaaMKlwpggeiifj",
+                        "type": "EVENT"
+                    }
+                ]
             }
         ],
         "inputValues": {
@@ -2813,7 +2824,7 @@
             },
             "columns": {
                 "type": "JSON_LITERAL",
-                "value": ""
+                "value": "number,variables.230944b147d01310273a565a516d43fa,variables.65d25cf547141310273a565a516d4344,variables.c236e783472c5390273a565a516d4331,variables.d6f2347147581310273a565a516d431b,variables.2815b0b547581310273a565a516d43ef,state,request.assigned_to,request.work_notes"
             },
             "currentPage": {
                 "type": "JSON_LITERAL",
@@ -2898,7 +2909,7 @@
             },
             "groupBy": {
                 "type": "JSON_LITERAL",
-                "value": ""
+                "value": "variables.2815b0b547581310273a565a516d43ef"
             },
             "highlightedValueConfigId": {
                 "binding": {
@@ -2941,6 +2952,10 @@
                     "category": "props"
                 },
                 "type": "CONTEXT_BINDING"
+            },
+            "rowLimit": {
+                "type": "JSON_LITERAL",
+                "value": 5
             },
             "table": {
                 "type": "JSON_LITERAL",
@@ -3035,14 +3050,14 @@
         <sys_created_by>nilesh.chaurasia</sys_created_by>
         <sys_created_on>2026-12-15 07:01:07</sys_created_on>
         <sys_id>bd68e9ab47815310273a565a516d4339</sys_id>
-        <sys_mod_count>31</sys_mod_count>
+        <sys_mod_count>44</sys_mod_count>
         <sys_name>Home default</sys_name>
         <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
         <sys_policy/>
         <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
         <sys_update_name>sys_ux_macroponent_bd68e9ab47815310273a565a516d4339</sys_update_name>
         <sys_updated_by>nilesh.chaurasia</sys_updated_by>
-        <sys_updated_on>2026-12-15 13:05:32</sys_updated_on>
+        <sys_updated_on>2026-12-18 09:23:09</sys_updated_on>
     </sys_ux_macroponent>
     <sys_translated_text action="delete_multiple" query="documentkey=bd68e9ab47815310273a565a516d4339"/>
 </record_update>
