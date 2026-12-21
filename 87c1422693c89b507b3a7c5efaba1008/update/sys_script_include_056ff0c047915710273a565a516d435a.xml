@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2223823_apollo_0.RoomBillingService</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Calculates per-day room/bed charges from room_rate system properties and syncs bed_or_room charge lines onto the admission final invoice.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>RoomBillingService</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var RoomBillingService = Class.create();
+RoomBillingService.prototype = {
+
+    SCOPE: 'x_2223823_apollo_0',
+    TABLE_ADMISSION: 'x_2223823_apollo_0_admissions',
+    TABLE_INVOICE: 'x_2223823_apollo_0_invoice',
+    TABLE_CHARGE_LINE: 'x_2223823_apollo_0_charge_line',
+
+    ROOM_RATE_SUFFIXES: {
+        'General Ward': 'general_ward',
+        'Day Care': 'day_care',
+        'Emergency': 'emergency',
+        'Labour / Maternity': 'labour_maternity',
+        'Private / Deluxe / Suite': 'private_deluxe_suite',
+        'Isolation': 'isolation',
+        'HDU': 'hdu',
+        'ICU': 'icu',
+        'NICU': 'nicu',
+        'Operation Theatre': 'operation_theatre'
+    },
+
+    initialize: function() {},
+
+    /**
+     * Resolves the effective room category from the Admission's assigned room, bed's room, or requested category.
+     *
+     * @param {GlideRecord} admissionGr
+     * @returns {String}
+     */
+    resolveRoomCategory: function(admissionGr) {
+        if (!admissionGr) return '';
+
+        if (!admissionGr.room.nil()) {
+            var roomGr = admissionGr.room.getRefRecord();
+            if (roomGr.isValidRecord() && roomGr.getValue('room_category')) {
+                return String(roomGr.getValue('room_category'));
+            }
+        }
+
+        if (!admissionGr.bed.nil()) {
+            var bedGr = admissionGr.bed.getRefRecord();
+            if (bedGr.isValidRecord() && !bedGr.room.nil()) {
+                var bedRoomGr = bedGr.room.getRefRecord();
+                if (bedRoomGr.isValidRecord() && bedRoomGr.getValue('room_category')) {
+                    return String(bedRoomGr.getValue('room_category'));
+                }
+            }
+        }
+
+        return String(admissionGr.getValue('room_category') || '');
+    },
+
+    /**
+     * Looks up the per-day room rate (INR) from System Properties for the given room category.
+     *
+     * @param {String} roomCategory
+     * @returns {Number}
+     */
+    getDailyRate: function(roomCategory) {
+        var suffix = this.ROOM_RATE_SUFFIXES[String(roomCategory || '')];
+        if (!suffix) return 0;
+
+        var rawVal = gs.getProperty(this.SCOPE + '.room_rate.' + suffix, '0');
+        var rate = parseFloat(rawVal);
+        return (isNaN(rate) || rate < 0) ? 0 : rate;
+    },
+
+    /**
+     * Computes days spent (minimum 1 day) from admission_date to discharge_date,
+     * expected_discharge_date, or current date/time.
+     *
+     * @param {GlideRecord} admissionGr
+     * @returns {Number}
+     */
+    calculateDaysSpent: function(admissionGr) {
+        var startStr = admissionGr.getValue('admission_date') || admissionGr.getValue('sys_created_on');
+        if (!startStr) return 1;
+
+        var startGdt = new GlideDateTime(startStr);
+        if (!startGdt.isValid()) return 1;
+
+        var dischargeStr = admissionGr.getValue('discharge_date');
+        if (dischargeStr) {
+            var disGdt = new GlideDateTime(dischargeStr);
+            if (disGdt.isValid()) {
+                var diffDis = disGdt.getNumericValue() - startGdt.getNumericValue();
+                return Math.max(1, Math.ceil(diffDis / 86400000));
+            }
+        }
+
+        var expectedStr = admissionGr.getValue('expected_discharge_date');
+        if (expectedStr) {
+            var startDateStr = String(startGdt.getLocalDate().getValue() || '').substring(0, 10);
+            var endDateStr = String(expectedStr).substring(0, 10);
+            var dayDiff = this._diffCalendarDays(startDateStr, endDateStr);
+            return Math.max(1, dayDiff);
+        }
+
+        var nowGdt = new GlideDateTime();
+        var diffNow = nowGdt.getNumericValue() - startGdt.getNumericValue();
+        return Math.max(1, Math.ceil(diffNow / 86400000));
+    },
+
+    _diffCalendarDays: function(startYmd, endYmd) {
+        var sParts = String(startYmd || '').split('-');
+        var eParts = String(endYmd || '').split('-');
+        if (sParts.length !== 3 || eParts.length !== 3) return 1;
+
+        var sUtc = Date.UTC(parseInt(sParts[0], 10), parseInt(sParts[1], 10) - 1, parseInt(sParts[2], 10));
+        var eUtc = Date.UTC(parseInt(eParts[0], 10), parseInt(eParts[1], 10) - 1, parseInt(eParts[2], 10));
+        if (isNaN(sUtc) || isNaN(eUtc)) return 1;
+
+        return Math.round((eUtc - sUtc) / 86400000);
+    },
+
+    /**
+     * Ensures an Admission has a final invoice record and returns its sys_id.
+     *
+     * @param {GlideRecord} admissionGr
+     * @returns {String}
+     */
+    ensureFinalInvoice: function(admissionGr) {
+        var existingId = admissionGr.getValue('final_invoice');
+        if (existingId) {
+            var checkGr = new GlideRecord(this.TABLE_INVOICE);
+            if (checkGr.get(existingId)) {
+                if (String(checkGr.getValue('is_final')) !== 'true' && String(checkGr.getValue('is_final')) !== '1') {
+                    checkGr.setValue('is_final', true);
+                    checkGr.update();
+                }
+                return existingId;
+            }
+        }
+
+        var admissionId = admissionGr.getUniqueValue();
+        var lookupGr = new GlideRecord(this.TABLE_INVOICE);
+        lookupGr.addQuery('admission', admissionId);
+        lookupGr.addQuery('is_final', true);
+        lookupGr.setLimit(1);
+        lookupGr.query();
+        if (lookupGr.next()) {
+            return lookupGr.getUniqueValue();
+        }
+
+        var invGr = new GlideRecord(this.TABLE_INVOICE);
+        invGr.initialize();
+        invGr.setValue('admission', admissionId);
+        invGr.setValue('patient', admissionGr.getValue('patient'));
+        invGr.setValue('hospital', admissionGr.getValue('hospital'));
+        invGr.setValue('total_amount', 0);
+        invGr.setValue('paid_amount', 0);
+        invGr.setValue('total_balance', 0);
+        invGr.setValue('is_final', true);
+        invGr.setValue('status', 'draft');
+        invGr.setValue('patient_type', 'inpatient');
+        var newInvId = invGr.insert();
+
+        if (newInvId) {
+            var updAdm = new GlideRecord(this.TABLE_ADMISSION);
+            if (updAdm.get(admissionId)) {
+                updAdm.setValue('final_invoice', newInvId);
+                updAdm.update();
+            }
+        }
+        return newInvId || '';
+    },
+
+    /**
+     * Creates or updates the per-day room/bed charge line on the Admission's final invoice.
+     * Preserves already-paid charge lines and only adds/updates an unpaid line for any remaining balance.
+     *
+     * @param {GlideRecord} admissionGr
+     * @returns {Object}
+     */
+    syncRoomChargeLine: function(admissionGr) {
+        if (!admissionGr || !admissionGr.getUniqueValue()) {
+            return { success: false, message: 'Invalid admission record.' };
+        }
+
+        var status = String(admissionGr.getValue('status') || '');
+        if (status !== '4') {
+            return { success: false, skipped: true, message: 'Admission is not in Admitted status.' };
+        }
+
+        var category = this.resolveRoomCategory(admissionGr);
+        var dailyRate = this.getDailyRate(category);
+        if (!category || dailyRate <= 0) {
+            return { success: false, message: 'No room rate configured for category: ' + category };
+        }
+
+        var days = this.calculateDaysSpent(admissionGr);
+        var expectedTotal = days * dailyRate;
+
+        var invoiceId = this.ensureFinalInvoice(admissionGr);
+        if (!invoiceId) {
+            return { success: false, message: 'Could not resolve or create final invoice.' };
+        }
+
+        var admissionId = admissionGr.getUniqueValue();
+        var paidTotal = 0.0;
+        var unpaidGr = null;
+
+        var clGr = new GlideRecord(this.TABLE_CHARGE_LINE);
+        clGr.addQuery('source_table', this.TABLE_ADMISSION);
+        clGr.addQuery('source_record', admissionId);
+        clGr.addQuery('charge_type', 'bed_or_room');
+        clGr.addQuery('status', '!=', 'cancelled');
+        clGr.orderBy('sys_created_on');
+        clGr.query();
+
+        while (clGr.next()) {
+            var lineStatus = String(clGr.getValue('status') || '').toLowerCase();
+            if (lineStatus === 'paid') {
+                paidTotal += parseFloat(clGr.getValue('amount') || 0) || 0;
+            } else if (!unpaidGr) {
+                unpaidGr = new GlideRecord(this.TABLE_CHARGE_LINE);
+                unpaidGr.get(clGr.getUniqueValue());
+            }
+        }
+
+        var remainingAmount = expectedTotal - paidTotal;
+
+        if (remainingAmount <= 0) {
+            if (unpaidGr && unpaidGr.isValidRecord()) {
+                unpaidGr.setValue('status', 'cancelled');
+                unpaidGr.update();
+            }
+            new x_2223823_apollo_0.ApolloPaymentUtils().recalculateInvoice(invoiceId);
+            return { success: true, days: days, daily_rate: dailyRate, amount: 0, message: 'Room charges already settled.' };
+        }
+
+        var desc = 'Room/Bed Charge: ' + category + ' (' + days + ' day(s) @ ₹' + dailyRate + '/day' +
+            (paidTotal > 0 ? ', balance after ₹' + paidTotal + ' paid' : '') + ')';
+
+        if (unpaidGr && unpaidGr.isValidRecord()) {
+            var curAmt = parseFloat(unpaidGr.getValue('amount') || 0) || 0;
+            var curDesc = String(unpaidGr.getValue('description') || '');
+            var curStatus = String(unpaidGr.getValue('status') || '');
+            var curInv = String(unpaidGr.getValue('invoice') || '');
+            if (curAmt !== remainingAmount || curDesc !== desc || curStatus !== 'invoiced' || curInv !== invoiceId) {
+                unpaidGr.setValue('invoice', invoiceId);
+                unpaidGr.setValue('amount', remainingAmount);
+                unpaidGr.setValue('description', desc);
+                unpaidGr.setValue('status', 'invoiced');
+                unpaidGr.update();
+            }
+        } else {
+            var newCl = new GlideRecord(this.TABLE_CHARGE_LINE);
+            newCl.initialize();
+            newCl.setValue('hospital', admissionGr.getValue('hospital'));
+            newCl.setValue('patient', admissionGr.getValue('patient'));
+            newCl.setValue('invoice', invoiceId);
+            newCl.setValue('charge_type', 'bed_or_room');
+            newCl.setValue('status', 'invoiced');
+            newCl.setValue('amount', remainingAmount);
+            newCl.setValue('description', desc);
+            newCl.setValue('source_table', this.TABLE_ADMISSION);
+            newCl.setValue('source_record', admissionId);
+            newCl.insert();
+        }
+
+        new x_2223823_apollo_0.ApolloPaymentUtils().recalculateInvoice(invoiceId);
+
+        return {
+            success: true,
+            category: category,
+            days: days,
+            daily_rate: dailyRate,
+            amount: remainingAmount,
+            invoice_id: invoiceId
+        };
+    },
+
+    /**
+     * Daily accrual entry point for all currently Admitted ('4') admissions.
+     */
+    syncAllActiveAdmissions: function() {
+        var admGr = new GlideRecord(this.TABLE_ADMISSION);
+        admGr.addQuery('status', '4');
+        admGr.query();
+        var count = 0;
+        while (admGr.next()) {
+            var res = this.syncRoomChargeLine(admGr);
+            if (res && res.success) {
+                count++;
+            }
+        }
+        return count;
+    },
+
+    type: 'RoomBillingService'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>integration.user</sys_created_by>
+        <sys_created_on>2026-12-16 17:18:53</sys_created_on>
+        <sys_id>056ff0c047915710273a565a516d435a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RoomBillingService</sys_name>
+        <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
+        <sys_update_name>sys_script_include_056ff0c047915710273a565a516d435a</sys_update_name>
+        <sys_updated_by>integration.user</sys_updated_by>
+        <sys_updated_on>2026-12-16 17:18:53</sys_updated_on>
+    </sys_script_include>
+</record_update>

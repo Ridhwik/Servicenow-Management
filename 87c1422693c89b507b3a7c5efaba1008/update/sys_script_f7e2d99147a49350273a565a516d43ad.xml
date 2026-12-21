@@ -41,8 +41,8 @@
 
     invoice.setValue('total_amount', 0);
     invoice.setValue('paid_amount', 0);
-    invoice.setValue('balance_amount', 0);
-    invoice.setValue('final_invoice', false);
+    invoice.setValue('total_balance', 0);
+    invoice.setValue('is_final', true);
     invoice.setValue('status', 'draft');
 	invoice.setValue('patient_type', 'inpatient');
 
@@ -62,15 +62,15 @@
         <sys_domain>global</sys_domain>
         <sys_domain_path>/</sys_domain_path>
         <sys_id>f7e2d99147a49350273a565a516d43ad</sys_id>
-        <sys_mod_count>4</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>invoice creation when admission create</sys_name>
         <sys_overrides/>
         <sys_package display_value="Apollo-Hospitals" source="x_2223823_apollo_0">87c1422693c89b507b3a7c5efaba1008</sys_package>
         <sys_policy/>
         <sys_scope display_value="Apollo-Hospitals">87c1422693c89b507b3a7c5efaba1008</sys_scope>
         <sys_update_name>sys_script_f7e2d99147a49350273a565a516d43ad</sys_update_name>
-        <sys_updated_by>ayush.mangal</sys_updated_by>
-        <sys_updated_on>2026-11-18 10:35:06</sys_updated_on>
+        <sys_updated_by>integration.user</sys_updated_by>
+        <sys_updated_on>2026-12-16 17:19:22</sys_updated_on>
         <template/>
         <when>after</when>
     </sys_script>
